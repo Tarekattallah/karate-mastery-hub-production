@@ -1,10 +1,8 @@
-import { useNavigate } from "@tanstack/react-router";
-import { BookOpen, BookOpenCheck, Languages, Accessibility } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { BookOpen, BookOpenCheck, Accessibility } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function ReferencesIndex() {
-  const navigate = useNavigate();
-
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <div className="flex items-start gap-4">
@@ -25,8 +23,8 @@ export function ReferencesIndex() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <button
-          onClick={() => navigate({ to: "/references/guide-kumite-rules" })}
+        <Link
+          to="/references/guide-kumite-rules"
           className="group flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 text-left shadow-[var(--shadow-soft)] transition hover:border-primary"
         >
           <div
@@ -46,10 +44,10 @@ export function ReferencesIndex() {
           <Button className="mt-2 bg-primary text-primary-foreground">
             Open Guide
           </Button>
-        </button>
+        </Link>
 
-        <button
-          onClick={() => navigate({ to: "/references/guide-judging-system" })}
+        <Link
+          to="/references/guide-judging-system"
           className="group flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 text-left shadow-[var(--shadow-soft)] transition hover:border-primary"
         >
           <div
@@ -69,10 +67,10 @@ export function ReferencesIndex() {
           <Button className="mt-2 bg-primary text-primary-foreground">
             Open Guide
           </Button>
-        </button>
+        </Link>
 
-        <button
-          onClick={() => navigate({ to: "/references/para-karate-kata" })}
+        <Link
+          to="/references/para-karate-kata"
           className="group flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 text-left shadow-[var(--shadow-soft)] transition hover:border-primary"
         >
           <div
@@ -92,10 +90,10 @@ export function ReferencesIndex() {
           <Button className="mt-2 bg-primary text-primary-foreground">
             Open Guide
           </Button>
-        </button>
+        </Link>
 
-        <button
-          onClick={() => navigate({ to: "/references/guide-kata-rules" })}
+        <Link
+          to="/references/guide-kata-rules"
           className="group flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 text-left shadow-[var(--shadow-soft)] transition hover:border-primary"
         >
           <div
@@ -115,10 +113,10 @@ export function ReferencesIndex() {
           <Button className="mt-2 bg-primary text-primary-foreground">
             Open Guide
           </Button>
-        </button>
+        </Link>
 
-        <button
-          onClick={() => navigate({ to: "/references/guide-para-karate-rules" })}
+        <Link
+          to="/references/guide-para-karate-rules"
           className="group flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 text-left shadow-[var(--shadow-soft)] transition hover:border-primary"
         >
           <div
@@ -138,7 +136,7 @@ export function ReferencesIndex() {
           <Button className="mt-2 bg-primary text-primary-foreground">
             Open Guide
           </Button>
-        </button>
+        </Link>
       </div>
     </div>
   );
