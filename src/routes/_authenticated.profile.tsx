@@ -1,4 +1,4 @@
-﻿import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "@/lib/use-session";
 import { getCurrentUser } from "@/lib/api/auth";
@@ -166,9 +166,6 @@ function ProfilePage() {
               <p className="mt-1 text-sm text-amber-800 dark:text-amber-300 leading-relaxed">
                 The Referee Commission or the Tournament Chief Referee has the right to refuse the
                 participation of any referee who does not comply with these instructions.
-              </p>
-              <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
-                Translation: Dr. Mohamed Mahmoud Hashem — Version 2026.0
               </p>
             </div>
           </div>
