@@ -30,7 +30,7 @@ function Dashboard() {
     },
   });
 
-  const firstName = (profile?.full_name || user?.fullName || "").split(" ")[0] || "Student";
+  const firstName = (profile?.full_name || user?.fullName || "").split(" ")[0] || "Referee";
 
   const announcements = events.filter((e) => e.is_global && !e.completed);
 

@@ -14,6 +14,7 @@ import {
   StickyNote,
   CalendarDays,
   ArrowLeft,
+  Library,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
@@ -30,6 +31,14 @@ const baseNav = [
   { to: "/feedback", label: "Feedback", icon: MessageSquare },
   { to: "/notes", label: "Notes", icon: StickyNote },
   { to: "/calendar", label: "Calendar", icon: CalendarDays },
+] as const;
+
+const refNav = [
+  { to: "/ref1", label: "WKF Kumite Rules", icon: Library },
+  { to: "/ref2", label: "Kumite Rules (EN)", icon: Library },
+  { to: "/ref3", label: "Kumite Rules (AR)", icon: Library },
+  { to: "/ref4", label: "Kata Rules", icon: Library },
+  { to: "/ref5", label: "Para Karate Kata", icon: Library },
 ] as const;
 
 export function AppShell({
@@ -85,7 +94,7 @@ export function AppShell({
           <span className="font-display text-base font-bold">EKF Learning</span>
         </div>
 
-        <nav className="mt-4 space-y-1 px-3">
+        <nav className="mt-4 space-y-1 px-3 overflow-y-auto">
           {[...baseNav, ...(isAdmin ? [{ to: "/admin", label: "Admin", icon: Shield } as const] : [])].map((item) => {
             const Icon = item.icon;
             const active = pathname === item.to;
@@ -105,6 +114,31 @@ export function AppShell({
               </Link>
             );
           })}
+
+          {/* References divider */}
+          <div className="mt-4 mb-1 px-3">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-sidebar-foreground/40">References</p>
+          </div>
+          {refNav.map((item) => {
+            const Icon = item.icon;
+            const active = pathname === item.to;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  active
+                    ? "bg-[var(--gold)] text-[var(--gold-foreground)] shadow-[var(--shadow-gold)]"
+                    : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                {item.label}
+              </Link>
+            );
+          })}
+
           <button
             onClick={handleLogout}
             className="mt-4 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
@@ -152,8 +186,8 @@ export function AppShell({
           </div>
           <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block">
-              <div className="text-sm font-semibold text-primary">{userName || (isAdmin ? "Admin" : "Student")}</div>
-              <div className="text-xs text-muted-foreground">{isAdmin ? "Administrator" : "Student"}</div>
+              <div className="text-sm font-semibold text-primary">{userName || (isAdmin ? "Admin" : "Referee")}</div>
+              <div className="text-xs text-muted-foreground">{isAdmin ? "Administrator" : "Referee"}</div>
             </div>
             <Link to="/profile">
               <div className="grid h-9 w-9 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">

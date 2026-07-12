@@ -74,7 +74,7 @@ function AuthenticatedLayout() {
     );
   }
 
-  const name = profile?.full_name || session?.fullName || "Student";
+  const name = profile?.full_name || session?.fullName || "Referee";
 
   return (
     <AppShell userName={name} isAdmin={isAdmin} onLogout={signOut}>

@@ -12,6 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRef5RouteImport } from './routes/_authenticated.ref5'
+import { Route as AuthenticatedRef4RouteImport } from './routes/_authenticated.ref4'
+import { Route as AuthenticatedRef3RouteImport } from './routes/_authenticated.ref3'
+import { Route as AuthenticatedRef2RouteImport } from './routes/_authenticated.ref2'
+import { Route as AuthenticatedRef1RouteImport } from './routes/_authenticated.ref1'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated.profile'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated.notes'
 import { Route as AuthenticatedKumiteRulesRouteImport } from './routes/_authenticated.kumite-rules'
@@ -36,6 +41,31 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRef5Route = AuthenticatedRef5RouteImport.update({
+  id: '/ref5',
+  path: '/ref5',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedRef4Route = AuthenticatedRef4RouteImport.update({
+  id: '/ref4',
+  path: '/ref4',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedRef3Route = AuthenticatedRef3RouteImport.update({
+  id: '/ref3',
+  path: '/ref3',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedRef2Route = AuthenticatedRef2RouteImport.update({
+  id: '/ref2',
+  path: '/ref2',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedRef1Route = AuthenticatedRef1RouteImport.update({
+  id: '/ref1',
+  path: '/ref1',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
@@ -102,6 +132,11 @@ export interface FileRoutesByFullPath {
   '/kumite-rules': typeof AuthenticatedKumiteRulesRoute
   '/notes': typeof AuthenticatedNotesRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/ref1': typeof AuthenticatedRef1Route
+  '/ref2': typeof AuthenticatedRef2Route
+  '/ref3': typeof AuthenticatedRef3Route
+  '/ref4': typeof AuthenticatedRef4Route
+  '/ref5': typeof AuthenticatedRef5Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -116,6 +151,11 @@ export interface FileRoutesByTo {
   '/kumite-rules': typeof AuthenticatedKumiteRulesRoute
   '/notes': typeof AuthenticatedNotesRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/ref1': typeof AuthenticatedRef1Route
+  '/ref2': typeof AuthenticatedRef2Route
+  '/ref3': typeof AuthenticatedRef3Route
+  '/ref4': typeof AuthenticatedRef4Route
+  '/ref5': typeof AuthenticatedRef5Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -132,6 +172,11 @@ export interface FileRoutesById {
   '/_authenticated/kumite-rules': typeof AuthenticatedKumiteRulesRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/ref1': typeof AuthenticatedRef1Route
+  '/_authenticated/ref2': typeof AuthenticatedRef2Route
+  '/_authenticated/ref3': typeof AuthenticatedRef3Route
+  '/_authenticated/ref4': typeof AuthenticatedRef4Route
+  '/_authenticated/ref5': typeof AuthenticatedRef5Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -148,6 +193,11 @@ export interface FileRouteTypes {
     | '/kumite-rules'
     | '/notes'
     | '/profile'
+    | '/ref1'
+    | '/ref2'
+    | '/ref3'
+    | '/ref4'
+    | '/ref5'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -162,6 +212,11 @@ export interface FileRouteTypes {
     | '/kumite-rules'
     | '/notes'
     | '/profile'
+    | '/ref1'
+    | '/ref2'
+    | '/ref3'
+    | '/ref4'
+    | '/ref5'
   id:
     | '__root__'
     | '/'
@@ -177,6 +232,11 @@ export interface FileRouteTypes {
     | '/_authenticated/kumite-rules'
     | '/_authenticated/notes'
     | '/_authenticated/profile'
+    | '/_authenticated/ref1'
+    | '/_authenticated/ref2'
+    | '/_authenticated/ref3'
+    | '/_authenticated/ref4'
+    | '/_authenticated/ref5'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -207,6 +267,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/ref5': {
+      id: '/_authenticated/ref5'
+      path: '/ref5'
+      fullPath: '/ref5'
+      preLoaderRoute: typeof AuthenticatedRef5RouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/ref4': {
+      id: '/_authenticated/ref4'
+      path: '/ref4'
+      fullPath: '/ref4'
+      preLoaderRoute: typeof AuthenticatedRef4RouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/ref3': {
+      id: '/_authenticated/ref3'
+      path: '/ref3'
+      fullPath: '/ref3'
+      preLoaderRoute: typeof AuthenticatedRef3RouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/ref2': {
+      id: '/_authenticated/ref2'
+      path: '/ref2'
+      fullPath: '/ref2'
+      preLoaderRoute: typeof AuthenticatedRef2RouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/ref1': {
+      id: '/_authenticated/ref1'
+      path: '/ref1'
+      fullPath: '/ref1'
+      preLoaderRoute: typeof AuthenticatedRef1RouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
@@ -292,6 +387,11 @@ interface AuthenticatedRouteChildren {
   AuthenticatedKumiteRulesRoute: typeof AuthenticatedKumiteRulesRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedRef1Route: typeof AuthenticatedRef1Route
+  AuthenticatedRef2Route: typeof AuthenticatedRef2Route
+  AuthenticatedRef3Route: typeof AuthenticatedRef3Route
+  AuthenticatedRef4Route: typeof AuthenticatedRef4Route
+  AuthenticatedRef5Route: typeof AuthenticatedRef5Route
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -305,6 +405,11 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedKumiteRulesRoute: AuthenticatedKumiteRulesRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedRef1Route: AuthenticatedRef1Route,
+  AuthenticatedRef2Route: AuthenticatedRef2Route,
+  AuthenticatedRef3Route: AuthenticatedRef3Route,
+  AuthenticatedRef4Route: AuthenticatedRef4Route,
+  AuthenticatedRef5Route: AuthenticatedRef5Route,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
