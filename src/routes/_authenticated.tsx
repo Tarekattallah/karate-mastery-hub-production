@@ -8,18 +8,21 @@ import { getMongoose } from "@/lib/mongodb";
 import type { Session } from "@/lib/use-session";
 
 export const Route = createFileRoute("/_authenticated")({
-  beforeLoad: async () => {
-    const result = await getCurrentUser();
-    if (!result.user) {
+  beforeLoad: async ({ context }) => {
+    let session = context.queryClient.getQueryData<Session | null>(["session"]);
+
+    if (session === undefined || session === null) {
+      const result = await getCurrentUser();
+      session = result.user || null;
+      context.queryClient.setQueryData(["session"], session);
+    }
+
+    if (!session) {
       throw redirect({ to: "/auth" });
     }
+
     return {
-      serverUser: {
-        userId: result.user.userId,
-        email: result.user.email,
-        fullName: result.user.fullName,
-        role: result.user.role,
-      } satisfies Session,
+      serverUser: session,
     };
   },
   component: AuthenticatedLayout,

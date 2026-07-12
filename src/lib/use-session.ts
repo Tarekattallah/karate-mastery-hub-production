@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getCurrentUser, login as serverLogin, logout as serverLogout } from "@/lib/api/auth";
 
 export interface Session {
@@ -9,46 +9,41 @@ export interface Session {
 }
 
 export function useSession() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
 
-  useEffect(() => {
-    let cancelled = false;
-
-    async function restore() {
-      try {
-        const result = await getCurrentUser();
-        if (!cancelled) {
-          if (result.user) {
-            setSession(result.user);
-          } else {
-            setSession(null);
-          }
-        }
-      } catch (err) {
-        if (!cancelled) {
-          console.error("Failed to restore session:", err);
-          setSession(null);
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    }
-
-    restore();
-    return () => { cancelled = true; };
-  }, []);
+  const { data: session = null, isLoading } = useQuery({
+    queryKey: ["session"],
+    queryFn: async () => {
+      const result = await getCurrentUser();
+      return result.user || null;
+    },
+    staleTime: 1000 * 60 * 5, // Cache user session for 5 minutes
+    gcTime: 1000 * 60 * 30,    // Keep cache in memory for 30 minutes
+  });
 
   const signIn = async (email: string, password: string) => {
     const result = await serverLogin({ data: { email, password } });
-    setSession(result);
+    queryClient.setQueryData(["session"], result);
+    queryClient.invalidateQueries({ queryKey: ["profile"] });
     return result;
   };
 
   const signOut = async () => {
     await serverLogout();
-    setSession(null);
+    queryClient.setQueryData(["session"], null);
+    queryClient.clear(); // Clear all queries on logout to reset cache
   };
 
-  return { session, loading, user: session, signIn, signOut, setSession };
+  const setSession = (s: Session | null) => {
+    queryClient.setQueryData(["session"], s);
+  };
+
+  return {
+    session,
+    loading: isLoading,
+    user: session,
+    signIn,
+    signOut,
+    setSession,
+  };
 }

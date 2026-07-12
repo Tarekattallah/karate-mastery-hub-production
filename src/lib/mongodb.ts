@@ -1,6 +1,10 @@
 import mongoose from "mongoose";
 
-let cached = globalThis.__mongoose || { conn: null, promise: null };
+let cached = (globalThis as any).__mongoose;
+
+if (!cached) {
+  cached = (globalThis as any).__mongoose = { conn: null, promise: null };
+}
 
 export async function connectToDatabase() {
   const MONGODB_URI = process.env.MONGODB_URI;

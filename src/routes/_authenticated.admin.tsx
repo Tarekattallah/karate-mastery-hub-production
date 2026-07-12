@@ -1,7 +1,7 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useSession } from "@/lib/use-session";
+import { useSession, type Session } from "@/lib/use-session";
 import { getCurrentUser } from "@/lib/api/auth";
 import {
   listStudents,
@@ -50,9 +50,16 @@ const REFEREE_GRADES = [
 ];
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  beforeLoad: async () => {
-    const result = await getCurrentUser();
-    if (!result.user || result.user.role !== "admin") {
+  beforeLoad: async ({ context }) => {
+    let session = context.queryClient.getQueryData<Session | null>(["session"]);
+
+    if (session === undefined || session === null) {
+      const result = await getCurrentUser();
+      session = result.user || null;
+      context.queryClient.setQueryData(["session"], session);
+    }
+
+    if (!session || session.role !== "admin") {
       throw redirect({ to: "/dashboard" });
     }
   },

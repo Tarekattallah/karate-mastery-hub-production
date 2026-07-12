@@ -20,6 +20,8 @@ export const listNotes = createServerFn({ method: "GET" })
       content: n.content,
       createdAt: n.createdAt.toISOString(),
       updatedAt: n.updatedAt.toISOString(),
+      created_at: n.createdAt.toISOString(),
+      updated_at: n.updatedAt.toISOString(),
       user_id: userId,
     }));
   });
