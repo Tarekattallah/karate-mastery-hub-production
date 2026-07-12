@@ -38,3 +38,5 @@ dist-ssr
 
 # Ignore .secret-stack folder
 .secret-stack
+
+.vercel/
