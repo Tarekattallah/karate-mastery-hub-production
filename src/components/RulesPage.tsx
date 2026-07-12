@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Download, ExternalLink, BookOpen, Loader2, FileText } from "lucide-react";
 
@@ -21,6 +21,11 @@ export function RulesPage({
   const absoluteUrl = typeof window !== "undefined"
     ? new URL(pdfUrl, window.location.origin).toString()
     : pdfUrl;
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 4000);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -90,7 +95,7 @@ export function RulesPage({
             <iframe
               src={absoluteUrl}
               title={title}
-              className="h-[80vh] w-full"
+              className="h-[85vh] w-full"
               onLoad={() => setLoading(false)}
             />
           </>

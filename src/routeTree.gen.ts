@@ -12,21 +12,26 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRef5RouteImport } from './routes/_authenticated.ref5'
-import { Route as AuthenticatedRef4RouteImport } from './routes/_authenticated.ref4'
-import { Route as AuthenticatedRef3RouteImport } from './routes/_authenticated.ref3'
-import { Route as AuthenticatedRef2RouteImport } from './routes/_authenticated.ref2'
-import { Route as AuthenticatedRef1RouteImport } from './routes/_authenticated.ref1'
+import { Route as AuthenticatedReferencesRouteImport } from './routes/_authenticated.references'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated.profile'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated.notes'
+import { Route as AuthenticatedKumiteRulesEnRouteImport } from './routes/_authenticated.kumite-rules-en'
+import { Route as AuthenticatedKumiteRulesArRouteImport } from './routes/_authenticated.kumite-rules-ar'
 import { Route as AuthenticatedKumiteRulesRouteImport } from './routes/_authenticated.kumite-rules'
 import { Route as AuthenticatedKumiteExamRouteImport } from './routes/_authenticated.kumite-exam'
+import { Route as AuthenticatedKataRulesEnRouteImport } from './routes/_authenticated.kata-rules-en'
+import { Route as AuthenticatedKataRulesArRouteImport } from './routes/_authenticated.kata-rules-ar'
 import { Route as AuthenticatedKataRulesRouteImport } from './routes/_authenticated.kata-rules'
 import { Route as AuthenticatedKataExamRouteImport } from './routes/_authenticated.kata-exam'
 import { Route as AuthenticatedFeedbackRouteImport } from './routes/_authenticated.feedback'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated.calendar'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
+import { Route as AuthenticatedReferencesParaKarateKataRouteImport } from './routes/_authenticated.references.para-karate-kata'
+import { Route as AuthenticatedReferencesGuideParaKarateRulesRouteImport } from './routes/_authenticated.references.guide-para-karate-rules'
+import { Route as AuthenticatedReferencesGuideKumiteRulesRouteImport } from './routes/_authenticated.references.guide-kumite-rules'
+import { Route as AuthenticatedReferencesGuideKataRulesRouteImport } from './routes/_authenticated.references.guide-kata-rules'
+import { Route as AuthenticatedReferencesGuideJudgingSystemRouteImport } from './routes/_authenticated.references.guide-judging-system'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -42,29 +47,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRef5Route = AuthenticatedRef5RouteImport.update({
-  id: '/ref5',
-  path: '/ref5',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-const AuthenticatedRef4Route = AuthenticatedRef4RouteImport.update({
-  id: '/ref4',
-  path: '/ref4',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-const AuthenticatedRef3Route = AuthenticatedRef3RouteImport.update({
-  id: '/ref3',
-  path: '/ref3',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-const AuthenticatedRef2Route = AuthenticatedRef2RouteImport.update({
-  id: '/ref2',
-  path: '/ref2',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-const AuthenticatedRef1Route = AuthenticatedRef1RouteImport.update({
-  id: '/ref1',
-  path: '/ref1',
+const AuthenticatedReferencesRoute = AuthenticatedReferencesRouteImport.update({
+  id: '/references',
+  path: '/references',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
@@ -77,6 +62,18 @@ const AuthenticatedNotesRoute = AuthenticatedNotesRouteImport.update({
   path: '/notes',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedKumiteRulesEnRoute =
+  AuthenticatedKumiteRulesEnRouteImport.update({
+    id: '/kumite-rules-en',
+    path: '/kumite-rules-en',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedKumiteRulesArRoute =
+  AuthenticatedKumiteRulesArRouteImport.update({
+    id: '/kumite-rules-ar',
+    path: '/kumite-rules-ar',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedKumiteRulesRoute =
   AuthenticatedKumiteRulesRouteImport.update({
     id: '/kumite-rules',
@@ -88,6 +85,18 @@ const AuthenticatedKumiteExamRoute = AuthenticatedKumiteExamRouteImport.update({
   path: '/kumite-exam',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedKataRulesEnRoute =
+  AuthenticatedKataRulesEnRouteImport.update({
+    id: '/kata-rules-en',
+    path: '/kata-rules-en',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedKataRulesArRoute =
+  AuthenticatedKataRulesArRouteImport.update({
+    id: '/kata-rules-ar',
+    path: '/kata-rules-ar',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedKataRulesRoute = AuthenticatedKataRulesRouteImport.update({
   id: '/kata-rules',
   path: '/kata-rules',
@@ -118,6 +127,36 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedReferencesParaKarateKataRoute =
+  AuthenticatedReferencesParaKarateKataRouteImport.update({
+    id: '/para-karate-kata',
+    path: '/para-karate-kata',
+    getParentRoute: () => AuthenticatedReferencesRoute,
+  } as any)
+const AuthenticatedReferencesGuideParaKarateRulesRoute =
+  AuthenticatedReferencesGuideParaKarateRulesRouteImport.update({
+    id: '/guide-para-karate-rules',
+    path: '/guide-para-karate-rules',
+    getParentRoute: () => AuthenticatedReferencesRoute,
+  } as any)
+const AuthenticatedReferencesGuideKumiteRulesRoute =
+  AuthenticatedReferencesGuideKumiteRulesRouteImport.update({
+    id: '/guide-kumite-rules',
+    path: '/guide-kumite-rules',
+    getParentRoute: () => AuthenticatedReferencesRoute,
+  } as any)
+const AuthenticatedReferencesGuideKataRulesRoute =
+  AuthenticatedReferencesGuideKataRulesRouteImport.update({
+    id: '/guide-kata-rules',
+    path: '/guide-kata-rules',
+    getParentRoute: () => AuthenticatedReferencesRoute,
+  } as any)
+const AuthenticatedReferencesGuideJudgingSystemRoute =
+  AuthenticatedReferencesGuideJudgingSystemRouteImport.update({
+    id: '/guide-judging-system',
+    path: '/guide-judging-system',
+    getParentRoute: () => AuthenticatedReferencesRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -128,15 +167,20 @@ export interface FileRoutesByFullPath {
   '/feedback': typeof AuthenticatedFeedbackRoute
   '/kata-exam': typeof AuthenticatedKataExamRoute
   '/kata-rules': typeof AuthenticatedKataRulesRoute
+  '/kata-rules-ar': typeof AuthenticatedKataRulesArRoute
+  '/kata-rules-en': typeof AuthenticatedKataRulesEnRoute
   '/kumite-exam': typeof AuthenticatedKumiteExamRoute
   '/kumite-rules': typeof AuthenticatedKumiteRulesRoute
+  '/kumite-rules-ar': typeof AuthenticatedKumiteRulesArRoute
+  '/kumite-rules-en': typeof AuthenticatedKumiteRulesEnRoute
   '/notes': typeof AuthenticatedNotesRoute
   '/profile': typeof AuthenticatedProfileRoute
-  '/ref1': typeof AuthenticatedRef1Route
-  '/ref2': typeof AuthenticatedRef2Route
-  '/ref3': typeof AuthenticatedRef3Route
-  '/ref4': typeof AuthenticatedRef4Route
-  '/ref5': typeof AuthenticatedRef5Route
+  '/references': typeof AuthenticatedReferencesRouteWithChildren
+  '/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
+  '/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
+  '/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
+  '/references/guide-para-karate-rules': typeof AuthenticatedReferencesGuideParaKarateRulesRoute
+  '/references/para-karate-kata': typeof AuthenticatedReferencesParaKarateKataRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -147,15 +191,20 @@ export interface FileRoutesByTo {
   '/feedback': typeof AuthenticatedFeedbackRoute
   '/kata-exam': typeof AuthenticatedKataExamRoute
   '/kata-rules': typeof AuthenticatedKataRulesRoute
+  '/kata-rules-ar': typeof AuthenticatedKataRulesArRoute
+  '/kata-rules-en': typeof AuthenticatedKataRulesEnRoute
   '/kumite-exam': typeof AuthenticatedKumiteExamRoute
   '/kumite-rules': typeof AuthenticatedKumiteRulesRoute
+  '/kumite-rules-ar': typeof AuthenticatedKumiteRulesArRoute
+  '/kumite-rules-en': typeof AuthenticatedKumiteRulesEnRoute
   '/notes': typeof AuthenticatedNotesRoute
   '/profile': typeof AuthenticatedProfileRoute
-  '/ref1': typeof AuthenticatedRef1Route
-  '/ref2': typeof AuthenticatedRef2Route
-  '/ref3': typeof AuthenticatedRef3Route
-  '/ref4': typeof AuthenticatedRef4Route
-  '/ref5': typeof AuthenticatedRef5Route
+  '/references': typeof AuthenticatedReferencesRouteWithChildren
+  '/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
+  '/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
+  '/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
+  '/references/guide-para-karate-rules': typeof AuthenticatedReferencesGuideParaKarateRulesRoute
+  '/references/para-karate-kata': typeof AuthenticatedReferencesParaKarateKataRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -168,15 +217,20 @@ export interface FileRoutesById {
   '/_authenticated/feedback': typeof AuthenticatedFeedbackRoute
   '/_authenticated/kata-exam': typeof AuthenticatedKataExamRoute
   '/_authenticated/kata-rules': typeof AuthenticatedKataRulesRoute
+  '/_authenticated/kata-rules-ar': typeof AuthenticatedKataRulesArRoute
+  '/_authenticated/kata-rules-en': typeof AuthenticatedKataRulesEnRoute
   '/_authenticated/kumite-exam': typeof AuthenticatedKumiteExamRoute
   '/_authenticated/kumite-rules': typeof AuthenticatedKumiteRulesRoute
+  '/_authenticated/kumite-rules-ar': typeof AuthenticatedKumiteRulesArRoute
+  '/_authenticated/kumite-rules-en': typeof AuthenticatedKumiteRulesEnRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
-  '/_authenticated/ref1': typeof AuthenticatedRef1Route
-  '/_authenticated/ref2': typeof AuthenticatedRef2Route
-  '/_authenticated/ref3': typeof AuthenticatedRef3Route
-  '/_authenticated/ref4': typeof AuthenticatedRef4Route
-  '/_authenticated/ref5': typeof AuthenticatedRef5Route
+  '/_authenticated/references': typeof AuthenticatedReferencesRouteWithChildren
+  '/_authenticated/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
+  '/_authenticated/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
+  '/_authenticated/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
+  '/_authenticated/references/guide-para-karate-rules': typeof AuthenticatedReferencesGuideParaKarateRulesRoute
+  '/_authenticated/references/para-karate-kata': typeof AuthenticatedReferencesParaKarateKataRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -189,15 +243,20 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/kata-exam'
     | '/kata-rules'
+    | '/kata-rules-ar'
+    | '/kata-rules-en'
     | '/kumite-exam'
     | '/kumite-rules'
+    | '/kumite-rules-ar'
+    | '/kumite-rules-en'
     | '/notes'
     | '/profile'
-    | '/ref1'
-    | '/ref2'
-    | '/ref3'
-    | '/ref4'
-    | '/ref5'
+    | '/references'
+    | '/references/guide-judging-system'
+    | '/references/guide-kata-rules'
+    | '/references/guide-kumite-rules'
+    | '/references/guide-para-karate-rules'
+    | '/references/para-karate-kata'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -208,15 +267,20 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/kata-exam'
     | '/kata-rules'
+    | '/kata-rules-ar'
+    | '/kata-rules-en'
     | '/kumite-exam'
     | '/kumite-rules'
+    | '/kumite-rules-ar'
+    | '/kumite-rules-en'
     | '/notes'
     | '/profile'
-    | '/ref1'
-    | '/ref2'
-    | '/ref3'
-    | '/ref4'
-    | '/ref5'
+    | '/references'
+    | '/references/guide-judging-system'
+    | '/references/guide-kata-rules'
+    | '/references/guide-kumite-rules'
+    | '/references/guide-para-karate-rules'
+    | '/references/para-karate-kata'
   id:
     | '__root__'
     | '/'
@@ -228,15 +292,20 @@ export interface FileRouteTypes {
     | '/_authenticated/feedback'
     | '/_authenticated/kata-exam'
     | '/_authenticated/kata-rules'
+    | '/_authenticated/kata-rules-ar'
+    | '/_authenticated/kata-rules-en'
     | '/_authenticated/kumite-exam'
     | '/_authenticated/kumite-rules'
+    | '/_authenticated/kumite-rules-ar'
+    | '/_authenticated/kumite-rules-en'
     | '/_authenticated/notes'
     | '/_authenticated/profile'
-    | '/_authenticated/ref1'
-    | '/_authenticated/ref2'
-    | '/_authenticated/ref3'
-    | '/_authenticated/ref4'
-    | '/_authenticated/ref5'
+    | '/_authenticated/references'
+    | '/_authenticated/references/guide-judging-system'
+    | '/_authenticated/references/guide-kata-rules'
+    | '/_authenticated/references/guide-kumite-rules'
+    | '/_authenticated/references/guide-para-karate-rules'
+    | '/_authenticated/references/para-karate-kata'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -268,39 +337,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/ref5': {
-      id: '/_authenticated/ref5'
-      path: '/ref5'
-      fullPath: '/ref5'
-      preLoaderRoute: typeof AuthenticatedRef5RouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/ref4': {
-      id: '/_authenticated/ref4'
-      path: '/ref4'
-      fullPath: '/ref4'
-      preLoaderRoute: typeof AuthenticatedRef4RouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/ref3': {
-      id: '/_authenticated/ref3'
-      path: '/ref3'
-      fullPath: '/ref3'
-      preLoaderRoute: typeof AuthenticatedRef3RouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/ref2': {
-      id: '/_authenticated/ref2'
-      path: '/ref2'
-      fullPath: '/ref2'
-      preLoaderRoute: typeof AuthenticatedRef2RouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/ref1': {
-      id: '/_authenticated/ref1'
-      path: '/ref1'
-      fullPath: '/ref1'
-      preLoaderRoute: typeof AuthenticatedRef1RouteImport
+    '/_authenticated/references': {
+      id: '/_authenticated/references'
+      path: '/references'
+      fullPath: '/references'
+      preLoaderRoute: typeof AuthenticatedReferencesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/profile': {
@@ -317,6 +358,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedNotesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/kumite-rules-en': {
+      id: '/_authenticated/kumite-rules-en'
+      path: '/kumite-rules-en'
+      fullPath: '/kumite-rules-en'
+      preLoaderRoute: typeof AuthenticatedKumiteRulesEnRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/kumite-rules-ar': {
+      id: '/_authenticated/kumite-rules-ar'
+      path: '/kumite-rules-ar'
+      fullPath: '/kumite-rules-ar'
+      preLoaderRoute: typeof AuthenticatedKumiteRulesArRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/kumite-rules': {
       id: '/_authenticated/kumite-rules'
       path: '/kumite-rules'
@@ -329,6 +384,20 @@ declare module '@tanstack/react-router' {
       path: '/kumite-exam'
       fullPath: '/kumite-exam'
       preLoaderRoute: typeof AuthenticatedKumiteExamRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/kata-rules-en': {
+      id: '/_authenticated/kata-rules-en'
+      path: '/kata-rules-en'
+      fullPath: '/kata-rules-en'
+      preLoaderRoute: typeof AuthenticatedKataRulesEnRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/kata-rules-ar': {
+      id: '/_authenticated/kata-rules-ar'
+      path: '/kata-rules-ar'
+      fullPath: '/kata-rules-ar'
+      preLoaderRoute: typeof AuthenticatedKataRulesArRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/kata-rules': {
@@ -373,8 +442,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/references/para-karate-kata': {
+      id: '/_authenticated/references/para-karate-kata'
+      path: '/para-karate-kata'
+      fullPath: '/references/para-karate-kata'
+      preLoaderRoute: typeof AuthenticatedReferencesParaKarateKataRouteImport
+      parentRoute: typeof AuthenticatedReferencesRoute
+    }
+    '/_authenticated/references/guide-para-karate-rules': {
+      id: '/_authenticated/references/guide-para-karate-rules'
+      path: '/guide-para-karate-rules'
+      fullPath: '/references/guide-para-karate-rules'
+      preLoaderRoute: typeof AuthenticatedReferencesGuideParaKarateRulesRouteImport
+      parentRoute: typeof AuthenticatedReferencesRoute
+    }
+    '/_authenticated/references/guide-kumite-rules': {
+      id: '/_authenticated/references/guide-kumite-rules'
+      path: '/guide-kumite-rules'
+      fullPath: '/references/guide-kumite-rules'
+      preLoaderRoute: typeof AuthenticatedReferencesGuideKumiteRulesRouteImport
+      parentRoute: typeof AuthenticatedReferencesRoute
+    }
+    '/_authenticated/references/guide-kata-rules': {
+      id: '/_authenticated/references/guide-kata-rules'
+      path: '/guide-kata-rules'
+      fullPath: '/references/guide-kata-rules'
+      preLoaderRoute: typeof AuthenticatedReferencesGuideKataRulesRouteImport
+      parentRoute: typeof AuthenticatedReferencesRoute
+    }
+    '/_authenticated/references/guide-judging-system': {
+      id: '/_authenticated/references/guide-judging-system'
+      path: '/guide-judging-system'
+      fullPath: '/references/guide-judging-system'
+      preLoaderRoute: typeof AuthenticatedReferencesGuideJudgingSystemRouteImport
+      parentRoute: typeof AuthenticatedReferencesRoute
+    }
   }
 }
+
+interface AuthenticatedReferencesRouteChildren {
+  AuthenticatedReferencesGuideJudgingSystemRoute: typeof AuthenticatedReferencesGuideJudgingSystemRoute
+  AuthenticatedReferencesGuideKataRulesRoute: typeof AuthenticatedReferencesGuideKataRulesRoute
+  AuthenticatedReferencesGuideKumiteRulesRoute: typeof AuthenticatedReferencesGuideKumiteRulesRoute
+  AuthenticatedReferencesGuideParaKarateRulesRoute: typeof AuthenticatedReferencesGuideParaKarateRulesRoute
+  AuthenticatedReferencesParaKarateKataRoute: typeof AuthenticatedReferencesParaKarateKataRoute
+}
+
+const AuthenticatedReferencesRouteChildren: AuthenticatedReferencesRouteChildren =
+  {
+    AuthenticatedReferencesGuideJudgingSystemRoute:
+      AuthenticatedReferencesGuideJudgingSystemRoute,
+    AuthenticatedReferencesGuideKataRulesRoute:
+      AuthenticatedReferencesGuideKataRulesRoute,
+    AuthenticatedReferencesGuideKumiteRulesRoute:
+      AuthenticatedReferencesGuideKumiteRulesRoute,
+    AuthenticatedReferencesGuideParaKarateRulesRoute:
+      AuthenticatedReferencesGuideParaKarateRulesRoute,
+    AuthenticatedReferencesParaKarateKataRoute:
+      AuthenticatedReferencesParaKarateKataRoute,
+  }
+
+const AuthenticatedReferencesRouteWithChildren =
+  AuthenticatedReferencesRoute._addFileChildren(
+    AuthenticatedReferencesRouteChildren,
+  )
 
 interface AuthenticatedRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
@@ -383,15 +514,15 @@ interface AuthenticatedRouteChildren {
   AuthenticatedFeedbackRoute: typeof AuthenticatedFeedbackRoute
   AuthenticatedKataExamRoute: typeof AuthenticatedKataExamRoute
   AuthenticatedKataRulesRoute: typeof AuthenticatedKataRulesRoute
+  AuthenticatedKataRulesArRoute: typeof AuthenticatedKataRulesArRoute
+  AuthenticatedKataRulesEnRoute: typeof AuthenticatedKataRulesEnRoute
   AuthenticatedKumiteExamRoute: typeof AuthenticatedKumiteExamRoute
   AuthenticatedKumiteRulesRoute: typeof AuthenticatedKumiteRulesRoute
+  AuthenticatedKumiteRulesArRoute: typeof AuthenticatedKumiteRulesArRoute
+  AuthenticatedKumiteRulesEnRoute: typeof AuthenticatedKumiteRulesEnRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
-  AuthenticatedRef1Route: typeof AuthenticatedRef1Route
-  AuthenticatedRef2Route: typeof AuthenticatedRef2Route
-  AuthenticatedRef3Route: typeof AuthenticatedRef3Route
-  AuthenticatedRef4Route: typeof AuthenticatedRef4Route
-  AuthenticatedRef5Route: typeof AuthenticatedRef5Route
+  AuthenticatedReferencesRoute: typeof AuthenticatedReferencesRouteWithChildren
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -401,15 +532,15 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedFeedbackRoute: AuthenticatedFeedbackRoute,
   AuthenticatedKataExamRoute: AuthenticatedKataExamRoute,
   AuthenticatedKataRulesRoute: AuthenticatedKataRulesRoute,
+  AuthenticatedKataRulesArRoute: AuthenticatedKataRulesArRoute,
+  AuthenticatedKataRulesEnRoute: AuthenticatedKataRulesEnRoute,
   AuthenticatedKumiteExamRoute: AuthenticatedKumiteExamRoute,
   AuthenticatedKumiteRulesRoute: AuthenticatedKumiteRulesRoute,
+  AuthenticatedKumiteRulesArRoute: AuthenticatedKumiteRulesArRoute,
+  AuthenticatedKumiteRulesEnRoute: AuthenticatedKumiteRulesEnRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
-  AuthenticatedRef1Route: AuthenticatedRef1Route,
-  AuthenticatedRef2Route: AuthenticatedRef2Route,
-  AuthenticatedRef3Route: AuthenticatedRef3Route,
-  AuthenticatedRef4Route: AuthenticatedRef4Route,
-  AuthenticatedRef5Route: AuthenticatedRef5Route,
+  AuthenticatedReferencesRoute: AuthenticatedReferencesRouteWithChildren,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

@@ -14,7 +14,6 @@ import {
   StickyNote,
   CalendarDays,
   ArrowLeft,
-  Library,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
@@ -25,20 +24,13 @@ const baseNav = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/kata-rules", label: "Kata Rules", icon: BookOpen },
   { to: "/kumite-rules", label: "Kumite Rules", icon: Swords },
+  { to: "/references", label: "References", icon: BookOpen },
   { to: "/kata-exam", label: "Kata Exam", icon: ClipboardCheck },
   { to: "/kumite-exam", label: "Kumite Exam", icon: ClipboardCheck },
   { to: "/profile", label: "Profile", icon: User },
   { to: "/feedback", label: "Feedback", icon: MessageSquare },
   { to: "/notes", label: "Notes", icon: StickyNote },
   { to: "/calendar", label: "Calendar", icon: CalendarDays },
-] as const;
-
-const refNav = [
-  { to: "/ref1", label: "WKF Kumite Rules", icon: Library },
-  { to: "/ref2", label: "Kumite Rules (EN)", icon: Library },
-  { to: "/ref3", label: "Kumite Rules (AR)", icon: Library },
-  { to: "/ref4", label: "Kata Rules", icon: Library },
-  { to: "/ref5", label: "Para Karate Kata", icon: Library },
 ] as const;
 
 export function AppShell({
@@ -96,30 +88,6 @@ export function AppShell({
 
         <nav className="mt-4 space-y-1 px-3 overflow-y-auto">
           {[...baseNav, ...(isAdmin ? [{ to: "/admin", label: "Admin", icon: Shield } as const] : [])].map((item) => {
-            const Icon = item.icon;
-            const active = pathname === item.to;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                  active
-                    ? "bg-[var(--gold)] text-[var(--gold-foreground)] shadow-[var(--shadow-gold)]"
-                    : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                {item.label}
-              </Link>
-            );
-          })}
-
-          {/* References divider */}
-          <div className="mt-4 mb-1 px-3">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-sidebar-foreground/40">References</p>
-          </div>
-          {refNav.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.to;
             return (

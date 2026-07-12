@@ -1,11 +1,11 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { RulesPage } from "@/components/RulesPage";
 
-export const Route = createFileRoute("/_authenticated/ref2")({
+export const Route = createFileRoute("/_authenticated/kumite-rules-en")({
   component: () => (
     <RulesPage
       title="Kumite Competition Rules"
-      description="Official Kumite Competition Rules — English edition for referees and judges."
+      description="Official English edition of the WKF Kumite competition rules — 2026."
       pdfUrl="/files/ref2.pdf"
       downloadName="Kumite-Competition-Rules.pdf"
       fileSizeKb={4560}
