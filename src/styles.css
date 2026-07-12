@@ -1,0 +1,124 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --shadow-soft: 0 10px 30px -12px oklch(0.208 0.042 265.755 / 0.15);
+  --shadow-gold: 0 10px 40px -12px oklch(0.78 0.16 75 / 0.45);
+  --gradient-hero: linear-gradient(135deg, oklch(0.18 0.05 265) 0%, oklch(0.24 0.06 265) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.16 78) 0%, oklch(0.72 0.17 65) 100%);
+}
+
+:root {
+  --radius: 0.85rem;
+  --font-heading: "Playfair Display", "Cairo", serif;
+  --font-body: "Inter", "Cairo", system-ui, sans-serif;
+
+  --background: oklch(0.99 0.003 250);
+  --foreground: oklch(0.18 0.05 265);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.05 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.05 265);
+
+  --primary: oklch(0.22 0.06 265);          /* Dark navy #0F172A-ish */
+  --primary-foreground: oklch(0.98 0.005 250);
+
+  --secondary: oklch(0.96 0.01 250);
+  --secondary-foreground: oklch(0.22 0.06 265);
+
+  --muted: oklch(0.96 0.008 250);
+  --muted-foreground: oklch(0.5 0.03 260);
+
+  --accent: oklch(0.94 0.02 250);
+  --accent-foreground: oklch(0.22 0.06 265);
+
+  --gold: oklch(0.78 0.16 75);              /* #F59E0B */
+  --gold-foreground: oklch(0.18 0.05 265);
+
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.98 0.005 250);
+
+  --border: oklch(0.92 0.01 250);
+  --input: oklch(0.92 0.01 250);
+  --ring: oklch(0.78 0.16 75);
+
+  --sidebar: oklch(0.18 0.05 265);
+  --sidebar-foreground: oklch(0.92 0.01 250);
+  --sidebar-primary: oklch(0.78 0.16 75);
+  --sidebar-primary-foreground: oklch(0.18 0.05 265);
+  --sidebar-accent: oklch(0.24 0.05 265);
+  --sidebar-accent-foreground: oklch(0.98 0.005 250);
+  --sidebar-border: oklch(0.28 0.04 265);
+  --sidebar-ring: oklch(0.78 0.16 75);
+}
+
+.dark {
+  --background: oklch(0.15 0.04 265);
+  --foreground: oklch(0.98 0.005 250);
+  --card: oklch(0.2 0.05 265);
+  --card-foreground: oklch(0.98 0.005 250);
+  --popover: oklch(0.2 0.05 265);
+  --popover-foreground: oklch(0.98 0.005 250);
+  --primary: oklch(0.78 0.16 75);
+  --primary-foreground: oklch(0.18 0.05 265);
+  --secondary: oklch(0.24 0.05 265);
+  --secondary-foreground: oklch(0.98 0.005 250);
+  --muted: oklch(0.24 0.05 265);
+  --muted-foreground: oklch(0.7 0.02 260);
+  --accent: oklch(0.24 0.05 265);
+  --accent-foreground: oklch(0.98 0.005 250);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.02em; }
+  .font-cairo { font-family: "Cairo", system-ui, sans-serif; }
+}

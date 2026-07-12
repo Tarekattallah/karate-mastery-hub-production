@@ -1,0 +1,81 @@
+import { createFileRoute, Outlet, useNavigate, redirect } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useSession } from "@/lib/use-session";
+import { getCurrentUser } from "@/lib/api/auth";
+import { AppShell } from "@/components/AppShell";
+import { getMongoose } from "@/lib/mongodb";
+import type { Session } from "@/lib/use-session";
+
+export const Route = createFileRoute("/_authenticated")({
+  beforeLoad: async () => {
+    const result = await getCurrentUser();
+    if (!result.user) {
+      throw redirect({ to: "/auth" });
+    }
+    return {
+      serverUser: {
+        userId: result.user.userId,
+        email: result.user.email,
+        fullName: result.user.fullName,
+        role: result.user.role,
+      } satisfies Session,
+    };
+  },
+  component: AuthenticatedLayout,
+});
+
+function AuthenticatedLayout() {
+  const { serverUser } = Route.useRouteContext<{ serverUser?: Session }>();
+  const { session, setSession: setClientSession, loading, signOut } = useSession();
+  const navigate = useNavigate();
+  const [ready, setReady] = useState(false);
+  const [checkingRole, setCheckingRole] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    if (serverUser && !session) {
+      setClientSession(serverUser);
+    }
+  }, [serverUser, session, setClientSession]);
+
+  useEffect(() => {
+    if (loading) return;
+    if (!session) {
+      navigate({ to: "/auth", replace: true });
+    } else {
+      setReady(true);
+    }
+  }, [session, loading, navigate]);
+
+  useEffect(() => {
+    if (!ready || !session) return;
+    setIsAdmin(session.role === "admin");
+    setCheckingRole(false);
+  }, [ready, session]);
+
+  const { data: profile } = useQuery({
+    enabled: !!session,
+    queryKey: ["profile", session?.userId],
+    queryFn: async () => {
+      const result = await getCurrentUser();
+      return { full_name: result.user?.fullName, email: result.user?.email };
+    },
+  });
+
+  if (!ready || checkingRole) {
+    return (
+      <div className="grid min-h-screen place-items-center text-muted-foreground">
+        Loading...
+      </div>
+    );
+  }
+
+  const name = profile?.full_name || session?.fullName || "Student";
+
+  return (
+    <AppShell userName={name} isAdmin={isAdmin} onLogout={signOut}>
+      <Outlet />
+    </AppShell>
+  );
+}
