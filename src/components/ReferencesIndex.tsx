@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { BookOpen, BookOpenCheck, Accessibility } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export function ReferencesIndex() {
   return (
@@ -41,9 +40,9 @@ export function ReferencesIndex() {
               Comprehensive study and teaching guide for the WKF Kumite Competition Rules.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
+          <span className="mt-2 inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition group-hover:opacity-90">
             Open Guide
-          </Button>
+          </span>
         </Link>
 
         <Link
@@ -64,9 +63,9 @@ export function ReferencesIndex() {
               Reference guide for the WKF 2 Judges 1 Referee &amp; 1 Kansa Judging System.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
+          <span className="mt-2 inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition group-hover:opacity-90">
             Open Guide
-          </Button>
+          </span>
         </Link>
 
         <Link
@@ -87,9 +86,9 @@ export function ReferencesIndex() {
               Official Para Karate Kata Competition Rules — adapted regulations for Para Karate athletes.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
+          <span className="mt-2 inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition group-hover:opacity-90">
             Open Guide
-          </Button>
+          </span>
         </Link>
 
         <Link
@@ -110,9 +109,9 @@ export function ReferencesIndex() {
               Comprehensive study and teaching guide for the WKF Kata Competition Rules.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
+          <span className="mt-2 inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition group-hover:opacity-90">
             Open Guide
-          </Button>
+          </span>
         </Link>
 
         <Link
@@ -133,9 +132,9 @@ export function ReferencesIndex() {
               Reference guide for the WKF Para-Karate Competition Rules.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
+          <span className="mt-2 inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition group-hover:opacity-90">
             Open Guide
-          </Button>
+          </span>
         </Link>
       </div>
     </div>
