@@ -11,9 +11,9 @@ export const Route = createFileRoute("/")({
 
 function Landing() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col bg-background">
       {/* Nav */}
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur">
+      <header className="shrink-0 border-b border-border/60 bg-background/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
             <Logo className="h-14 w-14" />
@@ -35,7 +35,7 @@ function Landing() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden">
+      <section className="relative flex-1 overflow-hidden">
         <div
           className="absolute inset-0 -z-10 opacity-[0.06]"
           style={{ background: "var(--gradient-hero)" }}

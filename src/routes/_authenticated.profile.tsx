@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "@/lib/use-session";
 import { getCurrentUser } from "@/lib/api/auth";
+import { listExamAttempts, deleteExamAttempt } from "@/lib/api/exam-attempts";
 import { Button } from "@/components/ui/button";
 import {
   LogOut,
@@ -14,6 +16,10 @@ import {
   XCircle,
   BadgeCheck,
   Shield,
+  ClipboardCheck,
+  Trophy,
+  Clock,
+  Trash2,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/profile")({
@@ -53,6 +59,17 @@ function ProfilePage() {
     .slice(0, 2)
     .toUpperCase();
 
+  const { data: attempts = [] } = useQuery({
+    enabled: !!user,
+    queryKey: ["attempts", user?.userId],
+    queryFn: async () => {
+      const result = await listExamAttempts();
+      return result;
+    },
+  });
+
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       {/* Profile Hero */}
@@ -75,6 +92,107 @@ function ProfilePage() {
           <InfoRow icon={<CalendarDays className="h-4 w-4" />} label="Joined" value={joined} />
         </div>
       </div>
+
+      {/* Exam History */}
+      <section className="space-y-5">
+        <div className="flex items-center gap-3">
+          <div
+            className="rounded-xl p-2.5 text-white"
+            style={{ background: "var(--gradient-hero)" }}
+          >
+            <ClipboardCheck className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-bold text-primary">Exam History / سجل الامتحانات</h2>
+            <p className="text-sm text-muted-foreground">Your official exam attempts and results</p>
+          </div>
+        </div>
+
+        {attempts.length === 0 ? (
+          <div className="rounded-2xl border border-border bg-card p-10 text-center shadow-[var(--shadow-soft)]">
+            <ClipboardCheck className="mx-auto h-10 w-10 text-muted-foreground/50" />
+            <p className="mt-3 font-display text-lg font-semibold text-muted-foreground">No exams taken yet</p>
+            <p className="text-sm text-muted-foreground/70">Complete an exam to see your results here.</p>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {attempts.map((attempt: any) => {
+              const pct = attempt.percentage;
+              const passed = pct !== null && pct !== undefined && pct >= 70;
+              const date = attempt.completedAt
+                ? new Date(attempt.completedAt).toLocaleDateString(undefined, {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })
+                : "—";
+              return (
+                <div
+                  key={attempt.id}
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] transition hover:shadow-md sm:flex-nowrap"
+                >
+                  <div className="flex items-center gap-4">
+                    <div
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg ${passed ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400" : "bg-red-100 text-red-600 dark:bg-red-950/40 dark:text-red-400"}`}
+                    >
+                      {passed ? <Trophy className="h-6 w-6" /> : <XCircle className="h-6 w-6" />}
+                    </div>
+                    <div>
+                      <div className="font-display font-semibold text-primary">
+                        {attempt.exam_type === "kata" ? "Kata Exam" : "Kumite Exam"}
+                      </div>
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <Clock className="h-3 w-3" />
+                        {date}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    {pct !== null && pct !== undefined && (
+                      <div className="text-right">
+                        <div className={`text-lg font-bold ${passed ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}`}>
+                          {Math.round(pct)}%
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {attempt.score}/{attempt.totalQuestions}
+                        </div>
+                      </div>
+                    )}
+                    <div
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${passed ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400" : "bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400"}`}
+                    >
+                      {passed ? "PASSED" : "FAILED"}
+                    </div>
+                    <button
+                      onClick={async () => {
+                        if (deletingId === attempt.id) {
+                          try {
+                            await deleteExamAttempt({ data: { id: attempt.id } });
+                            qc.invalidateQueries({ queryKey: ["attempts", user?.userId] });
+                          } catch {
+                            // silent
+                          }
+                          setDeletingId(null);
+                        } else {
+                          setDeletingId(attempt.id);
+                        }
+                      }}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground/60 transition hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/30"
+                      aria-label={deletingId === attempt.id ? "Confirm delete" : "Delete attempt"}
+                    >
+                      {deletingId === attempt.id ? (
+                        <span className="text-xs font-bold text-red-600 dark:text-red-400">X</span>
+                      ) : (
+                        <Trash2 className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
       {/* Referee Dress Code */}
       <section className="space-y-5">

@@ -80,10 +80,20 @@ export function ExternalExamCard({
     if (phase !== "exam") return;
     const handler = (event: MessageEvent) => {
       if (event.data && typeof event.data === "object") {
-        const { type, score, totalQuestions, percentage } = event.data as any;
+        const { type, score, totalQuestions, percentage, wrong, passed, examType: msgExamType, startedAt: msgStartedAt, completedAt: msgCompletedAt, examMode } = event.data as any;
         if (type === "EXAM_COMPLETE" || type === "exam-complete") {
           stopTimer();
-          finishExam({ score, totalQuestions, percentage });
+          finishExam({
+            score,
+            totalQuestions,
+            percentage,
+            wrong,
+            passed,
+            examType: msgExamType,
+            startedAt: msgStartedAt,
+            completedAt: msgCompletedAt,
+            examMode,
+          });
         }
       }
     };
@@ -95,10 +105,16 @@ export function ExternalExamCard({
     score?: number;
     totalQuestions?: number;
     percentage?: number;
+    wrong?: number;
+    passed?: boolean;
+    examType?: string;
+    startedAt?: string;
+    completedAt?: string;
+    examMode?: string;
   }) {
     stopTimer();
     setSavingResult(true);
-    const completedAt = new Date();
+    const completedAt = result?.completedAt ? new Date(result.completedAt) : new Date();
     const pct = result?.percentage ?? null;
     if (pct !== null) setSavedScore(Math.round(pct));
 
@@ -111,7 +127,7 @@ export function ExternalExamCard({
           score: result?.score ?? null,
           totalQuestions: result?.totalQuestions ?? questionCount,
           percentage: pct,
-          startedAt: startedAt.toISOString(),
+          startedAt: result?.startedAt ?? startedAt.toISOString(),
           completedAt: completedAt.toISOString(),
         },
       });
