@@ -14,11 +14,15 @@ import {
   StickyNote,
   CalendarDays,
   ArrowLeft,
+  MessageCircle,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { Logo } from "@/components/Logo";
 import { CreditFooter } from "@/components/CreditFooter";
+import { useTheme } from "@/lib/use-theme";
 
 const baseNav = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -27,11 +31,27 @@ const baseNav = [
   { to: "/references", label: "References", icon: BookOpen },
   { to: "/kata-exam", label: "Kata Exam", icon: ClipboardCheck },
   { to: "/kumite-exam", label: "Kumite Exam", icon: ClipboardCheck },
+  { to: "/chat", label: "Chat", icon: MessageCircle },
   { to: "/profile", label: "Profile", icon: User },
   { to: "/feedback", label: "Feedback", icon: MessageSquare },
   { to: "/notes", label: "Notes", icon: StickyNote },
   { to: "/calendar", label: "Calendar", icon: CalendarDays },
 ] as const;
+
+function ThemeToggle() {
+  const { resolved, toggleTheme } = useTheme();
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggleTheme}
+      aria-label={resolved === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      className="text-muted-foreground hover:text-foreground"
+    >
+      {resolved === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+    </Button>
+  );
+}
 
 export function AppShell({
   children,
@@ -77,7 +97,7 @@ export function AppShell({
     <div className="flex min-h-screen bg-background">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-transform md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-transform md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -125,7 +145,7 @@ export function AppShell({
       )}
 
       {/* Main */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col md:ml-64">
         {/* Navbar */}
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur md:px-8">
           <div className="flex items-center gap-3">
@@ -152,7 +172,8 @@ export function AppShell({
               Egyptian Karate Learning Platform
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
             <div className="hidden text-right sm:block">
               <div className="text-sm font-semibold text-primary">{userName || (isAdmin ? "Admin" : "Referee")}</div>
               <div className="text-xs text-muted-foreground">{isAdmin ? "Administrator" : "Referee"}</div>
@@ -165,7 +186,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 md:p-8">{children}</main>
+        <main className="flex-1 overflow-y-auto p-4 md:p-8">{children}</main>
       </div>
     </div>
   );

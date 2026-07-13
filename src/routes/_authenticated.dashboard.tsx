@@ -1,14 +1,34 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
 import { useSession } from "@/lib/use-session";
 import { getCurrentUser } from "@/lib/api/auth";
 import { listCalendarEvents } from "@/lib/api/calendar";
-import { BookOpen, Swords, ClipboardCheck, ArrowRight, Megaphone } from "lucide-react";
+import { listIncomingRequests } from "@/lib/api/chat";
+import { BookOpen, Swords, ClipboardCheck, ArrowRight, Megaphone, MessageCircle, Clock, Check, X, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,
 });
+
+function ClockWidget() {
+  const [time, setTime] = useState(new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <div className="text-center">
+      <div className="font-display text-3xl font-bold text-primary md:text-4xl tracking-tight">
+        {time.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })}
+      </div>
+      <div className="mt-1 text-sm text-muted-foreground">
+        {time.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+      </div>
+    </div>
+  );
+}
 
 function Dashboard() {
   const { user } = useSession();
@@ -30,6 +50,13 @@ function Dashboard() {
     },
   });
 
+  const { data: incoming = [] } = useQuery({
+    enabled: !!user,
+    queryKey: ["incomingRequests", user?.userId],
+    queryFn: listIncomingRequests,
+    refetchInterval: 5000,
+  });
+
   const firstName = (profile?.full_name || user?.fullName || "").split(" ")[0] || "Referee";
 
   const announcements = events.filter((e) => e.is_global && !e.completed);
@@ -43,6 +70,60 @@ function Dashboard() {
         <p className="mt-2 text-muted-foreground">
           Continue your training. Study the rules or take an official exam.
         </p>
+      </div>
+
+      {/* Clock & Incoming Messages Row */}
+      <div className="grid gap-3 sm:grid-cols-2">
+        {/* Clock Card */}
+        <div className="rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-soft)]">
+          <div className="flex items-center gap-2 mb-2">
+            <Clock className="h-4 w-4 text-[var(--gold)]" />
+            <h3 className="font-display text-sm font-semibold text-primary">Current Time</h3>
+          </div>
+          <ClockWidget />
+        </div>
+
+        {/* Incoming Messages Card */}
+        <div className="rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-soft)]">
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2">
+              <MessageCircle className="h-4 w-4 text-[var(--gold)]" />
+              <h3 className="font-display text-sm font-semibold text-primary">Incoming</h3>
+            </div>
+            {incoming.length > 0 && (
+              <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                {incoming.length}
+              </span>
+            )}
+          </div>
+          {incoming.length === 0 ? (
+            <p className="text-xs text-muted-foreground text-center py-2">No pending requests</p>
+          ) : (
+            <div className="space-y-1 max-h-28 overflow-y-auto">
+              {incoming.map((req: any) => (
+                <div
+                  key={req.id}
+                  className="flex items-center justify-between rounded-lg border border-border bg-muted/50 p-2"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
+                      {req.fromName.charAt(0).toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-primary truncate">{req.fromName}</div>
+                      <div className="text-[10px] text-muted-foreground">{req.fromGrade}</div>
+                    </div>
+                  </div>
+                  <Link to="/chat">
+                    <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-green-500 hover:text-green-600">
+                      <Check className="h-3 w-3" />
+                    </Button>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Announcements Banner */}

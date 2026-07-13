@@ -9,6 +9,7 @@ export interface IUser extends Document {
   role: UserRole;
   governorate?: string;
   refereeGrade?: string;
+  lastActive?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -21,6 +22,7 @@ const UserSchema = new Schema<IUser>(
     role: { type: String, enum: ["admin", "student"], required: true, default: "student" },
     governorate: { type: String },
     refereeGrade: { type: String },
+    lastActive: { type: Date },
   },
   { timestamps: true, collection: "users" },
 );

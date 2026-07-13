@@ -1,4 +1,4 @@
-﻿import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { useSession } from "@/lib/use-session";
@@ -220,7 +220,7 @@ function AuthPage() {
         <div className="text-xs text-white/60">
           <div>© {new Date().getFullYear()} EKF Learning Platform</div>
           <div className="mt-2">
-            Built by <span className="font-semibold text-white">Eng. Al-Tarek Attallah</span> · +20 106 125 8009
+            Built by <span className="font-semibold text-white">EKF Development Team</span>
           </div>
         </div>
       </div>

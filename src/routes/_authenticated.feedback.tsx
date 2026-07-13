@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useSession } from "@/lib/use-session";
 import { toast } from "sonner";
-import avatar from "@/assets/111.jpg";
+import { MessageSquare, MessageCircle } from "lucide-react";
 import { submitFeedback } from "@/lib/api/feedback";
 
 export const Route = createFileRoute("/_authenticated/feedback")({
@@ -42,52 +42,34 @@ function FeedbackPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <h1 className="font-display text-3xl font-bold text-primary md:text-4xl">Feedback</h1>
-
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] md:p-8">
-        <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:gap-8">
-          <img
-            src={avatar}
-            alt="Altarek Mohamed Alsaied Tawfiek"
-            className="w-[120px] rounded-full border-4 border-[var(--gold)] object-cover shadow-md md:w-[180px]"
-          />
-
-          <div className="text-center md:text-left">
-            <h2 className="font-display text-2xl font-bold text-primary md:text-3xl">
-              Altarek Mohamed Alsaied Tawfiek
-            </h2>
-            <a
-              href="tel:+201061258009"
-              className="mt-1 inline-block text-lg font-medium text-[var(--gold)] hover:underline"
-            >
-              +201061258009
-            </a>
-
-            <div className="mt-6 space-y-2">
-              <p className="text-center font-display text-base leading-relaxed text-foreground md:text-left md:text-lg">
-                Karate is measured not only by what we know, but by how deeply we understand it.
-              </p>
-              <p className="text-center font-display text-base leading-relaxed text-foreground md:text-left md:text-lg">
-                This platform was not built to shorten the journey, but to bring greater clarity to every step along the way.
-              </p>
-              <p className="text-center font-display text-base font-semibold text-primary md:text-left md:text-lg">
-                Rules are the foundation.
-              </p>
-              <p className="text-center font-display text-base font-semibold text-primary md:text-left md:text-lg">
-                Understanding is a responsibility.
-              </p>
-              <p className="text-center font-display text-base font-semibold text-primary md:text-left md:text-lg">
-                Excellence belongs to those who master the details.
-              </p>
-              <p className="text-center font-display text-base leading-relaxed text-foreground md:text-left md:text-lg">
-                We do not simply prepare for the moment... We prepare to be worthy of it.
-              </p>
-            </div>
-
-            <p className="mt-4 text-sm italic text-muted-foreground">
-              Altarek Attallah - Karate Referee
+      {/* Hero */}
+      <div
+        className="overflow-hidden rounded-3xl p-8 text-white shadow-[var(--shadow-soft)] md:p-10"
+        style={{ background: "var(--gradient-hero)" }}
+      >
+        <div className="flex items-center gap-4">
+          <div className="flex-shrink-0 rounded-2xl bg-white/15 p-4">
+            <MessageSquare className="h-8 w-8 text-[var(--gold)]" />
+          </div>
+          <div>
+            <h1 className="font-display text-3xl font-bold md:text-4xl">Feedback</h1>
+            <p className="mt-1 text-white/80">
+              Your voice helps shape a better learning experience.
             </p>
           </div>
+        </div>
+      </div>
+
+      {/* Quote */}
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] md:p-8">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <div className="rounded-full bg-muted p-3">
+            <MessageCircle className="h-6 w-6 text-primary" />
+          </div>
+          <blockquote className="font-display text-lg italic text-primary md:text-xl">
+            "Every rule you master brings you closer to truth. Every question you ask deepens your understanding."
+          </blockquote>
+          <p className="text-sm text-muted-foreground">— EKF Learning Platform</p>
         </div>
       </div>
 
