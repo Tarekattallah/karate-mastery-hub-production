@@ -33,6 +33,7 @@ import { Route as AuthenticatedReferencesGuideParaKarateRulesRouteImport } from 
 import { Route as AuthenticatedReferencesGuideKumiteRulesRouteImport } from './routes/_authenticated.references.guide-kumite-rules'
 import { Route as AuthenticatedReferencesGuideKataRulesRouteImport } from './routes/_authenticated.references.guide-kata-rules'
 import { Route as AuthenticatedReferencesGuideJudgingSystemRouteImport } from './routes/_authenticated.references.guide-judging-system'
+import { Route as AuthenticatedAdminActivityLogsRouteImport } from './routes/_authenticated.admin.activity-logs'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -163,11 +164,17 @@ const AuthenticatedReferencesGuideJudgingSystemRoute =
     path: '/guide-judging-system',
     getParentRoute: () => AuthenticatedReferencesRoute,
   } as any)
+const AuthenticatedAdminActivityLogsRoute =
+  AuthenticatedAdminActivityLogsRouteImport.update({
+    id: '/activity-logs',
+    path: '/activity-logs',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/admin': typeof AuthenticatedAdminRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRoute
   '/chat': typeof AuthenticatedChatRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -183,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/notes': typeof AuthenticatedNotesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/references': typeof AuthenticatedReferencesRouteWithChildren
+  '/admin/activity-logs': typeof AuthenticatedAdminActivityLogsRoute
   '/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
   '/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
   '/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
@@ -192,7 +200,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/admin': typeof AuthenticatedAdminRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRoute
   '/chat': typeof AuthenticatedChatRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -208,6 +216,7 @@ export interface FileRoutesByTo {
   '/notes': typeof AuthenticatedNotesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/references': typeof AuthenticatedReferencesRouteWithChildren
+  '/admin/activity-logs': typeof AuthenticatedAdminActivityLogsRoute
   '/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
   '/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
   '/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
@@ -219,7 +228,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/auth': typeof AuthRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
   '/_authenticated/chat': typeof AuthenticatedChatRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -235,6 +244,7 @@ export interface FileRoutesById {
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/references': typeof AuthenticatedReferencesRouteWithChildren
+  '/_authenticated/admin/activity-logs': typeof AuthenticatedAdminActivityLogsRoute
   '/_authenticated/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
   '/_authenticated/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
   '/_authenticated/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
@@ -262,6 +272,7 @@ export interface FileRouteTypes {
     | '/notes'
     | '/profile'
     | '/references'
+    | '/admin/activity-logs'
     | '/references/guide-judging-system'
     | '/references/guide-kata-rules'
     | '/references/guide-kumite-rules'
@@ -287,6 +298,7 @@ export interface FileRouteTypes {
     | '/notes'
     | '/profile'
     | '/references'
+    | '/admin/activity-logs'
     | '/references/guide-judging-system'
     | '/references/guide-kata-rules'
     | '/references/guide-kumite-rules'
@@ -313,6 +325,7 @@ export interface FileRouteTypes {
     | '/_authenticated/notes'
     | '/_authenticated/profile'
     | '/_authenticated/references'
+    | '/_authenticated/admin/activity-logs'
     | '/_authenticated/references/guide-judging-system'
     | '/_authenticated/references/guide-kata-rules'
     | '/_authenticated/references/guide-kumite-rules'
@@ -496,8 +509,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedReferencesGuideJudgingSystemRouteImport
       parentRoute: typeof AuthenticatedReferencesRoute
     }
+    '/_authenticated/admin/activity-logs': {
+      id: '/_authenticated/admin/activity-logs'
+      path: '/activity-logs'
+      fullPath: '/admin/activity-logs'
+      preLoaderRoute: typeof AuthenticatedAdminActivityLogsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
+
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminActivityLogsRoute: typeof AuthenticatedAdminActivityLogsRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminActivityLogsRoute: AuthenticatedAdminActivityLogsRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
 
 interface AuthenticatedReferencesRouteChildren {
   AuthenticatedReferencesGuideJudgingSystemRoute: typeof AuthenticatedReferencesGuideJudgingSystemRoute
@@ -527,7 +558,7 @@ const AuthenticatedReferencesRouteWithChildren =
   )
 
 interface AuthenticatedRouteChildren {
-  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
   AuthenticatedChatRoute: typeof AuthenticatedChatRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
@@ -546,7 +577,7 @@ interface AuthenticatedRouteChildren {
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
   AuthenticatedChatRoute: AuthenticatedChatRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,

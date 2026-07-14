@@ -138,3 +138,52 @@
   h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.02em; }
   .font-cairo { font-family: "Cairo", system-ui, sans-serif; }
 }
+
+/* RTL support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+/* Keep icons LTR even in RTL context */
+[dir="rtl"] .lucide,
+[dir="rtl"] svg:not([dir="ltr"] svg) {
+  display: inline-block;
+}
+
+/* Ensure table headers align properly in RTL */
+[dir="rtl"] th,
+[dir="rtl"] td {
+  text-align: right;
+}
+
+/* Adjust flex-direction for RTL button groups */
+[dir="rtl"] .flex-row-reverse {
+  flex-direction: row-reverse;
+}
+
+/* Professional clock font */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive table improvements */
+@media (max-width: 640px) {
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    font-size: 0.75rem;
+  }
+  th, td {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}

@@ -1,4 +1,4 @@
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, redirect, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession, type Session } from "@/lib/use-session";
@@ -13,7 +13,7 @@ import {
 } from "@/lib/api/admin";
 import { getMongoose } from "@/lib/mongodb";
 import { User } from "@/models/User";
-import { Shield, MessageSquare, ClipboardCheck, Users, Plus, Pencil, Trash2 } from "lucide-react";
+import { Shield, MessageSquare, ClipboardCheck, Users, Plus, Pencil, Trash2, RefreshCw, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -246,22 +246,28 @@ function AdminPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
-      <div className="flex items-center gap-3">
-        <Shield className="h-7 w-7 text-[var(--gold-foreground)]" />
-        <h1 className="font-display text-3xl font-bold text-primary">Admin Panel</h1>
+    <div className="mx-auto max-w-6xl space-y-8" dir="ltr">
+      {/* Header with clock */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <Shield className="h-7 w-7 text-[var(--gold-foreground)] shrink-0" />
+          <h1 className="font-display text-3xl font-bold text-primary">Admin Panel</h1>
+        </div>
+        <div className="flex items-center gap-3">
+          <ClockWidget />
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
         <Stat icon={<Users className="h-5 w-5" />} label="Students" value={students?.length ?? 0} />
         <Stat
           icon={<ClipboardCheck className="h-5 w-5" />}
-          label="Exam attempts"
+          label="Exam Attempts"
           value={attempts?.length ?? 0}
         />
         <Stat
           icon={<MessageSquare className="h-5 w-5" />}
-          label="Feedback messages"
+          label="Feedback Messages"
           value={feedback?.length ?? 0}
         />
       </div>
@@ -280,7 +286,7 @@ function AdminPage() {
             s.governorate || "—",
             s.referee_grade || "—",
             <div key={s.id} className="flex items-center gap-2">
-              <span>{new Date(s.created_at).toLocaleDateString()}</span>
+              <span className="whitespace-nowrap">{new Date(s.created_at).toLocaleDateString()}</span>
               <div className="ml-auto flex gap-1">
                 <Button variant="ghost" size="icon" onClick={() => openEdit(s as Student)}>
                   <Pencil className="h-4 w-4" />
@@ -300,12 +306,26 @@ function AdminPage() {
           rows={(feedback ?? []).map((f: any) => [
             nameById.get(f.user_id) ?? f.user_id?.slice(0, 8),
             f.message,
-            new Date(f.created_at).toLocaleString(),
+            <span className="whitespace-nowrap" key={f._id || f.id}>{new Date(f.created_at).toLocaleString()}</span>,
           ])}
         />
       </Section>
 
-      <Section title="Exam attempts">
+      <Section title="Activity Logs">
+        <div className="flex justify-end p-4 pb-0">
+          <Link to="/admin/activity-logs">
+            <Button variant="outline" className="gap-2">
+              <RefreshCw className="h-4 w-4" />
+              View Activity Logs
+            </Button>
+          </Link>
+        </div>
+        <div className="p-6 text-sm text-muted-foreground">
+          Track all user activity including logins, exam attempts, and account changes.
+        </div>
+      </Section>
+
+      <Section title="Exam Attempts">
         <Table
           headers={["Student", "Exam", "Score", "Passed", "Date"]}
           rows={(attempts ?? []).map((a: any) => [
@@ -313,7 +333,7 @@ function AdminPage() {
             a.exam_type,
             a.score?.toString() ?? "—",
             a.passed ? "✅" : a.passed === false ? "❌" : "—",
-            new Date(a.created_at).toLocaleString(),
+            <span className="whitespace-nowrap" key={a._id || a.id}>{new Date(a.created_at).toLocaleString()}</span>,
           ])}
         />
       </Section>
@@ -520,6 +540,47 @@ function AdminPage() {
   );
 }
 
+function ClockWidget() {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatTime = (d: Date) => {
+    return d.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    });
+  };
+
+  const formatDate = (d: Date) => {
+    return d.toLocaleDateString("en-US", {
+      weekday: "short",
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  };
+
+  return (
+    <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 shadow-[var(--shadow-soft)]">
+      <Clock className="h-5 w-5 text-[var(--gold)]" />
+      <div className="flex flex-col">
+        <span className="font-mono text-sm font-bold text-primary tracking-wider tabular-nums">
+          {formatTime(time)}
+        </span>
+        <span className="text-[10px] text-muted-foreground leading-tight">
+          {formatDate(time)}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
@@ -553,7 +614,7 @@ function Table({ headers, rows }: { headers: string[]; rows: React.ReactNode[][]
         <thead className="bg-muted/50 text-left text-xs uppercase tracking-wider text-muted-foreground">
           <tr>
             {headers.map((h) => (
-              <th key={h} className="px-4 py-3 font-semibold">
+              <th key={h} className="px-4 py-3 font-semibold whitespace-nowrap">
                 {h}
               </th>
             ))}

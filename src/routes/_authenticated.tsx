@@ -5,6 +5,7 @@ import { useSession } from "@/lib/use-session";
 import { getCurrentUser } from "@/lib/api/auth";
 import { AppShell } from "@/components/AppShell";
 import { getMongoose } from "@/lib/mongodb";
+import { LanguageProvider } from "@/lib/language-provider";
 import type { Session } from "@/lib/use-session";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -77,8 +78,10 @@ function AuthenticatedLayout() {
   const name = profile?.full_name || session?.fullName || "Referee";
 
   return (
-    <AppShell userName={name} isAdmin={isAdmin} onLogout={signOut}>
-      <Outlet />
-    </AppShell>
+    <LanguageProvider>
+      <AppShell userName={name} isAdmin={isAdmin} onLogout={signOut}>
+        <Outlet />
+      </AppShell>
+    </LanguageProvider>
   );
 }

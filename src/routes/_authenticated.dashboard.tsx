@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { useSession } from "@/lib/use-session";
@@ -32,6 +32,10 @@ function ClockWidget() {
 
 function Dashboard() {
   const { user } = useSession();
+  const navigate = useNavigate();
+
+
+
   const { data: profile } = useQuery({
     enabled: !!user,
     queryKey: ["profile", user?.userId],
@@ -56,6 +60,8 @@ function Dashboard() {
     queryFn: listIncomingRequests,
     refetchInterval: 5000,
   });
+
+
 
   const firstName = (profile?.full_name || user?.fullName || "").split(" ")[0] || "Referee";
 
