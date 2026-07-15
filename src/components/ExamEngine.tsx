@@ -11,16 +11,15 @@ import {
   GraduationCap,
   Swords,
   Loader2,
+  FileStack,
 } from "lucide-react";
 import { useLanguage } from "@/lib/language-provider";
 import { loadQuestions } from "@/lib/questions-data";
 import { TrainingMode } from "./TrainingMode";
 import { SimulationMode } from "./SimulationMode";
+import { FullExamMode } from "./FullExamMode";
 import type { Question, ExamType } from "@/lib/exam-types";
-import {
-  TRAINING_TIME_PER_QUESTION,
-  SIMULATION_QUESTION_COUNT,
-} from "@/lib/exam-types";
+import { TRAINING_TIME_PER_QUESTION, SIMULATION_QUESTION_COUNT } from "@/lib/exam-types";
 
 interface ExamEngineProps {
   examType: ExamType;
@@ -31,7 +30,7 @@ interface ExamEngineProps {
 
 export function ExamEngine({ examType, title, description, emoji }: ExamEngineProps) {
   const { language } = useLanguage();
-  const [phase, setPhase] = useState<"menu" | "training" | "simulation">("menu");
+  const [phase, setPhase] = useState<"menu" | "training" | "simulation" | "full">("menu");
   const [questions, setQuestions] = useState<Question[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -89,8 +88,9 @@ export function ExamEngine({ examType, title, description, emoji }: ExamEnginePr
           </p>
           <p className="text-sm text-muted-foreground">{error}</p>
           <Button
-            onClick={() => window.location.reload()}
+            className="w-full gap-2"
             variant="outline"
+            onClick={() => window.location.reload()}
           >
             {t("إعادة المحاولة", "Retry")}
           </Button>
@@ -100,37 +100,27 @@ export function ExamEngine({ examType, title, description, emoji }: ExamEnginePr
   }
 
   if (phase === "training") {
-    return (
-      <TrainingMode
-        questions={questions}
-        examType={examType}
-        onBack={handleBack}
-      />
-    );
+    return <TrainingMode questions={questions} examType={examType} onBack={handleBack} />;
   }
 
   if (phase === "simulation") {
-    return (
-      <SimulationMode
-        questions={questions}
-        examType={examType}
-        onBack={handleBack}
-      />
-    );
+    return <SimulationMode questions={questions} examType={examType} onBack={handleBack} />;
+  }
+
+  if (phase === "full") {
+    return <FullExamMode questions={questions} examType={examType} onBack={handleBack} />;
   }
 
   // Menu Phase
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       {/* Header */}
       <div
         className="overflow-hidden rounded-3xl p-8 text-white shadow-[var(--shadow-soft)]"
         style={{ background: "var(--gradient-hero)" }}
       >
         <div className="flex items-start gap-4">
-          <div className="flex-shrink-0 rounded-2xl bg-white/15 p-4 text-4xl">
-            {emoji}
-          </div>
+          <div className="flex-shrink-0 rounded-2xl bg-white/15 p-4 text-4xl">{emoji}</div>
           <div className="flex-1">
             <h1 className="font-display text-3xl font-bold md:text-4xl">{title}</h1>
             <p className="mt-2 text-white/80">{description}</p>
@@ -152,7 +142,7 @@ export function ExamEngine({ examType, title, description, emoji }: ExamEnginePr
       </div>
 
       {/* Mode Selection */}
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-3">
         {/* Training Mode */}
         <Card
           className="group cursor-pointer border-border shadow-[var(--shadow-soft)] transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
@@ -185,7 +175,10 @@ export function ExamEngine({ examType, title, description, emoji }: ExamEnginePr
               <ul className="space-y-1.5 text-sm text-muted-foreground">
                 <li className="flex items-center gap-2">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-                  {t("عرض الإجابة والشرح والمرجع فوراً", "Show answer, explanation & reference instantly")}
+                  {t(
+                    "عرض الإجابة والشرح والمرجع فوراً",
+                    "Show answer, explanation & reference instantly",
+                  )}
                 </li>
                 <li className="flex items-center gap-2">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
@@ -198,10 +191,7 @@ export function ExamEngine({ examType, title, description, emoji }: ExamEnginePr
               </ul>
             </div>
 
-            <Button
-              className="w-full gap-2"
-              variant="outline"
-            >
+            <Button className="w-full gap-2" variant="outline" onClick={() => setPhase("training")}>
               <GraduationCap className="h-4 w-4" />
               {t("ابدأ التدريب", "Start Training")}
             </Button>
@@ -254,11 +244,63 @@ export function ExamEngine({ examType, title, description, emoji }: ExamEnginePr
             </div>
 
             <Button
-              className="w-full gap-2 font-bold"
-              style={{ backgroundColor: "var(--gold)", color: "var(--gold-foreground)" }}
+              className="w-full gap-2"
+              variant="outline"
+              onClick={() => setPhase("simulation")}
             >
               <Target className="h-4 w-4" />
               {t("ابدأ الاختبار", "Start Exam")}
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card
+          className="group cursor-pointer border-border shadow-[var(--shadow-soft)] transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+          onClick={() => setPhase("full")}
+        >
+          <CardContent className="p-6 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="rounded-xl bg-emerald-100 p-3 dark:bg-emerald-950/50">
+                <FileStack className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+              </div>
+              <div>
+                <h3 className="font-display text-xl font-bold text-primary">
+                  {t("الامتحان الشامل", "Full Exam")}
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  {t("جميع الأسئلة مع التنقل الحر", "All questions with free navigation")}
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <Badge variant="secondary" className="text-xs">
+                  {questions.length} {t("سؤال", "questions")}
+                </Badge>
+                <Badge variant="secondary" className="text-xs">
+                  {t("حرية التنقل", "Free navigation")}
+                </Badge>
+              </div>
+              <ul className="space-y-1.5 text-sm text-muted-foreground">
+                <li className="flex items-center gap-2">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                  {t("التنقل بين الأسئلة بحرية", "Navigate freely between questions")}
+                </li>
+                <li className="flex items-center gap-2">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                  {t("لوحة تنقل سريع للأسئلة", "Quick navigation grid")}
+                </li>
+                <li className="flex items-center gap-2">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                  {t("عرض الإجابة والشرح والمرجع", "Show answer, explanation & reference")}
+                </li>
+              </ul>
+            </div>
+
+            <Button className="w-full gap-2" variant="outline" onClick={() => setPhase("full")}>
+              <FileStack className="h-4 w-4" />
+              {t("ابدأ الامتحان", "Start Exam")}
             </Button>
           </CardContent>
         </Card>

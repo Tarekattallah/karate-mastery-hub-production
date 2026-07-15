@@ -76,7 +76,7 @@ export function TrainingMode({ questions, examType, onBack }: TrainingModeProps)
       setAnswers((prev) => [...prev, record]);
       answersRef.current = [...answersRef.current, record];
     },
-    [stopTimer]
+    [stopTimer],
   );
 
   const handleSubmitAnswerRef = useRef(handleSubmitAnswer);
@@ -293,12 +293,7 @@ export function TrainingMode({ questions, examType, onBack }: TrainingModeProps)
           <BookOpen className="h-3.5 w-3.5 mr-1.5" />
           {t("تدريب", "Training")}
         </Badge>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={handleFinish}
-          className="gap-2 text-xs"
-        >
+        <Button variant="outline" size="sm" onClick={handleFinish} className="gap-2 text-xs">
           {t("إنهاء", "Finish")}
         </Button>
       </div>
@@ -359,18 +354,22 @@ export function TrainingMode({ questions, examType, onBack }: TrainingModeProps)
           {/* Answer Buttons */}
           <div className="grid grid-cols-2 gap-4">
             {currentQuestion.options.map((option, idx) => {
-              const isCorrect = idx === 0 ? currentQuestion.correctAnswer : !currentQuestion.correctAnswer;
-              const isSelected = selectedAnswer !== null && (idx === 0 ? true : false) === (selectedAnswer === true);
-              let buttonClass =
-                "h-20 text-lg font-bold border-2 transition-all duration-200 ";
+              const isCorrect =
+                idx === 0 ? currentQuestion.correctAnswer : !currentQuestion.correctAnswer;
+              const isSelected =
+                selectedAnswer !== null &&
+                ((idx === 0 && selectedAnswer === true) || (idx === 1 && selectedAnswer === false));
+              let buttonClass = "h-20 text-lg font-bold border-2 transition-all duration-200 ";
 
               if (!showResult) {
                 buttonClass += "hover:border-primary/50 hover:bg-primary/5";
               } else {
                 if (isCorrect) {
-                  buttonClass += "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400";
+                  buttonClass +=
+                    "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400";
                 } else if (isSelected) {
-                  buttonClass += "border-red-500 bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-400";
+                  buttonClass +=
+                    "border-red-500 bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-400";
                 } else {
                   buttonClass += "border-border opacity-50";
                 }
@@ -427,7 +426,11 @@ export function TrainingMode({ questions, examType, onBack }: TrainingModeProps)
                       {currentQuestion.explanation}
                     </p>
                     <div className="h-px bg-border/30" />
-                    <p className="text-sm text-muted-foreground leading-relaxed" dir="ltr" lang="en">
+                    <p
+                      className="text-sm text-muted-foreground leading-relaxed"
+                      dir="ltr"
+                      lang="en"
+                    >
                       {currentQuestion.english}
                     </p>
                   </div>
@@ -451,14 +454,23 @@ export function TrainingMode({ questions, examType, onBack }: TrainingModeProps)
 
       {/* Navigation */}
       <div className="flex items-center justify-between gap-4">
-        <Button variant="outline" onClick={handlePrev} disabled={currentIndex === 0} className="gap-2">
+        <Button
+          variant="outline"
+          onClick={handlePrev}
+          disabled={currentIndex === 0}
+          className="gap-2"
+        >
           <ArrowLeft className="h-4 w-4" />
           {t("السابق", "Previous")}
         </Button>
 
         {showResult ? (
           isLastQuestion ? (
-            <Button onClick={handleFinish} className="gap-2" style={{ backgroundColor: "var(--gold)", color: "var(--gold-foreground)" }}>
+            <Button
+              onClick={handleFinish}
+              className="gap-2"
+              style={{ backgroundColor: "var(--gold)", color: "var(--gold-foreground)" }}
+            >
               <CheckCircle2 className="h-4 w-4" />
               {t("إنهاء التدريب", "Finish Training")}
             </Button>

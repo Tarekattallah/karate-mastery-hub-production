@@ -10,15 +10,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "لا يشترط الاتحاد الدولي أن يرتدي أعضاء فريق الكاتا بدلات من العلامة التجارية نفسها.",
+    "explanation": "لا يشترط قانون WKF أن يرتدي أعضاء فريق الكاتا نفس العلامة التجارية لبدلة الكاراتيه. جميع البدل يجب فقط أن تكون معتمدة ومطابقة للاشتراطات.",
     "reference": {
-      "article": "2.2.1(1)",
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "2.2.1(a)",
       "page": "4"
     }
   },
   {
     "id": 2,
-    "arabic": "إجمالى الوقت المسموح به لأداء الكاتا والبونكاى معا هو ستة دقائق.",
+    "arabic": "إجمالى الوقت المسموح به لأداء الكاتا والبونكاي معا هو ستة دقائق.",
     "english": "The total time allowed for the Kata and BUNKAI demonstration combined, is six minutes.",
     "type": "boolean",
     "options": [
@@ -27,10 +28,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الحد الإجمالي لأداء الكاتا والبونكاي معًا هو خمس دقائق، وليس ست دقائق.",
+    "explanation": "الزمن الإجمالي المسموح لأداء الكاتا والبونكاي معًا هو 5 دقائق، وليس 6 دقائق.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.5.6",
-      "page": "7"
+      "page": "9"
     }
   },
   {
@@ -44,10 +46,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يسمح بالتغييرات الطفيفة التي يقرها أسلوب اللاعب (Ryu-ha).",
+    "explanation": "يسمح بالاختلافات البسيطة التي يعلّمها أسلوب اللاعب (Ryu-ha)، بشرط بقاء الكاتا معروفة ومطابقة لقواعد الأداء.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.3.2",
-      "page": "11"
+      "page": "14"
     }
   },
   {
@@ -61,10 +64,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "الأصل أن النظارات ممنوعة، مع السماح بالنظارات الرياضية الموصوفة طبيًا أو العدسات اللينة على مسؤولية اللاعب.",
+    "explanation": "النظارات العادية ممنوعة في منافسات الكاتا. ويستثنى من ذلك النظارات الرياضية الطبية أو العدسات اللاصقة اللينة، وتستخدم على مسؤولية اللاعب.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "2.2.4",
-      "page": "5"
+      "page": "6"
     }
   },
   {
@@ -78,10 +82,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "يسمح برباط مطاطي غير ظاهر واحد أو اثنين على ذيل حصان واحد، وليس بواحد فقط.",
+    "explanation": "يسمح برباط مطاطي غير ظاهر واحد أو اثنين على ذيل حصان واحد، وليس رباطًا واحدًا فقط.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "2.2.6",
-      "page": "5"
+      "page": "6"
     }
   },
   {
@@ -95,10 +100,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "التوزيع يكون لأعلى اللاعبين المصنفين الحاضرين ولا ينتقل تلقائيًا إلى مراكز أدنى بصيغة السؤال.",
+    "explanation": "قانون 2026 يحدد أصحاب التوزيع بأنهم أعلى أربعة لاعبين مصنفين والحاضرين وفق التصنيف في اليوم السابق، ولا ينص على انتقال مستقل لحق التوزيع إلى مراكز أدنى بسبب غياب لاعب مؤهل.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.4.1",
-      "page": "7"
+      "page": "9"
     }
   },
   {
@@ -112,15 +118,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يمكن تنظيم منافسات الكاتا بأكثر من نظام تنافسي.",
+    "explanation": "يمكن تنظيم منافسات الكاتا بعدة أنظمة: الإقصاء مع الترضية، دوري المجموعات ثم الإقصاء، أو نظام دوري المجموعتين.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.3.1",
-      "page": "6-7"
+      "page": "8"
     }
   },
   {
     "id": 8,
-    "arabic": "فى كل أنظمة المنافسات لايمكن أن يزيد عدد اللاعبين عن ۸.",
+    "arabic": "فى كل أنظمة المنافسات لا يمكن أن يزيد عدد اللاعبين عن 8.",
     "english": "In all competition formats, the number of Athletes cannot exceed 8.",
     "type": "boolean",
     "options": [
@@ -129,10 +136,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "عدد المشاركين قد يتجاوز ثمانية بحسب نظام المنافسة وعدد المجموعات.",
+    "explanation": "عدد اللاعبين ليس محدودًا بثمانية في جميع الأنظمة؛ فمثلًا قد يصل عدد المشاركين في نظام الدوري إلى 32 لاعبًا موزعين على مجموعات.",
     "reference": {
-      "article": "3.7.2-3.7.3",
-      "page": "8"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "3.7.2, 3.7.9",
+      "page": "10-11"
     }
   },
   {
@@ -146,15 +154,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "التقييم يتعلق بصحة الكيهون وفق أسلوب اللاعب (Ryu-ha)، وليس مجرد المدرسة المؤداة بصيغة السؤال.",
+    "explanation": "معيار التوافق في قانون 2026 هو الثبات في أداء الـKihon، وليس تقييم “مدرسة” مستقلة بوصفها معيارًا منفصلًا.",
     "reference": {
-      "article": "5.6(7)",
-      "page": "12"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.6",
+      "page": "15"
     }
   },
   {
     "id": 10,
-    "arabic": "تتكون مباريات الفرق من منافسة بين فرق مكونة من ۳ أو ٤ لاعبين بحيث يتنافس ۳ لاعبين فى كل مرة.",
+    "arabic": "تتكون مباريات الفرق من منافسة بين فرق مكونة من 3 أو 4 لاعبين، بحيث يتنافس 3 لاعبين في كل مرة.",
     "english": "Team matches consist of competition between teams of 3 or 4 Athletes of which 3 compete at the time.",
     "type": "boolean",
     "options": [
@@ -163,15 +172,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "فريق الكاتا يتكون من ثلاثة أو أربعة لاعبين، ويتنافس ثلاثة في كل دور.",
+    "explanation": "مباراة الفرق تكون بين فرق من 3 أو 4 لاعبين، ويشارك 3 لاعبين في كل دور.",
     "reference": {
-      "article": "3.3.2; 3.5.1",
-      "page": "7"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "3.3.2, 3.5.1",
+      "page": "8-9"
     }
   },
   {
     "id": 11,
-    "arabic": "التوافق هو التطابق فى الأداء مع أساسيات الأسلوب (Ryu-ha) المستخدم للكاتا.",
+    "arabic": "التوافق هو الاتساق في أداء أساسيات الأسلوب (Ryu-ha) المستخدم في الكاتا.",
     "english": "Conformance is a consistency in the performance of the Kihon of the style (Ryu-ha) in the Kata.",
     "type": "boolean",
     "options": [
@@ -180,15 +190,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "التوافق هو اتساق أداء الكيهون الخاص بالأسلوب (Ryu-ha) في الكاتا.",
+    "explanation": "التوافق يعني الاتساق في أداء أساسيات الكاتا (KIHON) الخاصة بأسلوب اللاعب، مع السماح بالاختلافات البسيطة التي يقرها أسلوبه (Ryu-ha).",
     "reference": {
-      "article": "5.6(7)",
-      "page": "12"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.3.2; 5.6(7)",
+      "page": "14-15"
     }
   },
   {
     "id": 12,
-    "arabic": "إذا حدث أى تعارض بين رقم وإسم الكاتا المسجلة للأداء فسيتم العمل بإسم الكاتا كما هى فى قائمة الإتحاد الدولى للكاراتيه الرسمية للكاتا.",
+    "arabic": "إذا حدث أي تعارض بين رقم واسم الكاتا المسجلة للأداء، فسيتم العمل باسم الكاتا كما هو في قائمة الاتحاد الدولي للكاراتيه الرسمية للكاتا.",
     "english": "Should there be any discrepancy between the number and the name of the Kata registered for performance, the name, as per the official WKF Kata list will prevail.",
     "type": "boolean",
     "options": [
@@ -197,15 +208,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "عند التعارض بين رقم الكاتا واسمها يكون الرقم المسجل هو المعتمد وفق القائمة الرسمية.",
+    "explanation": "عند التعارض بين رقم الكاتا واسمها، يُعتد بالرقم الوارد في قائمة WKF الرسمية، وليس بالاسم.",
     "reference": {
-      "article": "6.3",
-      "page": "14"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "6.3; Appendix 1",
+      "page": "19, 27"
     }
   },
   {
     "id": 13,
-    "arabic": "عندما يتكون الفريق من ٤ لاعبين فيمكن استخدام كل ال٤ لاعبين فى أى دور.",
+    "arabic": "عندما يتكون الفريق من 4 لاعبين، فيمكن استخدام اللاعبين الأربعة جميعًا في أي دور.",
     "english": "When a team has 4 competitors, all 4 may be used for any round.",
     "type": "boolean",
     "options": [
@@ -214,15 +226,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "عند وجود أربعة لاعبين يستخدم الفريق أي ثلاثة منهم في الدور، وليس الأربعة معًا.",
+    "explanation": "إذا كان الفريق مكوّنًا من 4 لاعبين، يمكن اختيار أي 3 منهم لكل دور، ولا يشارك الأربعة معًا في الدور الواحد.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.5.1",
-      "page": "7"
+      "page": "9"
     }
   },
   {
     "id": 14,
-    "arabic": "إعطاء أوامر لبداية ونهاية الكاتا من أحد أعضاء الفريق لايعتبر مؤثرا خارجيا.",
+    "arabic": "إعطاء أوامر لبداية ونهاية الكاتا من أحد أعضاء الفريق لا يعتبر مؤثرا خارجيا.",
     "english": "Giving a command to start and finish the Kata by a team member is not considered to be an external cue.",
     "type": "boolean",
     "options": [
@@ -231,10 +244,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الأمر الصوتي من عضو بالفريق لبدء الأداء أو إنهائه يعد مؤثرًا خارجيًا/صوتيًا.",
+    "explanation": "إعطاء أوامر لبداية أو نهاية الكاتا من عضو في الفريق يعد مؤثرًا صوتيًا خارجيًا، ويؤخذ كخطأ في التقييم.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(5)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
@@ -248,8 +262,9 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "القانون يحدد مساحة البساط المعتمدة ولا يشترط أن يكون السطح كله بلون واحد.",
+    "explanation": "القانون يشترط بساطًا مربعًا معتمدًا من WKF، ولا يشترط أن يكون سطح البساط كله بلون موحد.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "1.1",
       "page": "3"
     }
@@ -257,7 +272,7 @@
   {
     "id": 16,
     "arabic": "ينبغى على القضاة أن ينظروا للأساسيات الصحيحة طبقا لأسلوب اللاعب (Ryu-ha) الذى يتم أداؤه.",
-    "english": "Judges should look for correct Kihon of the Athlete´s style (Ryu-ha) being demonstrated.",
+    "english": "Judges should look for correct Kihon of the Athlete's style (Ryu-ha) being demonstrated.",
     "type": "boolean",
     "options": [
       "صحيح",
@@ -265,10 +280,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "ينظر القضاة إلى الكيهون الصحيح لأسلوب اللاعب (Ryu-ha) الذي يؤديه.",
+    "explanation": "ينبغي مراعاة الـKihon الصحيح مع السماح بالاختلافات البسيطة الخاصة بأسلوب اللاعب Ryu-ha عند تقييم التوافق.",
     "reference": {
-      "article": "5.6(7)",
-      "page": "12"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.3.2, 5.6",
+      "page": "14-15"
     }
   },
   {
@@ -280,17 +296,18 @@
       "صحيح",
       "خطأ"
     ],
-    "correctAnswer": false,
-    "correctAnswerArabic": "خطأ",
-    "explanation": "يجب أن يبقى طاقم القضاة ثابتًا لجميع أداءات المجموعة في الدور الواحد، ولا يغير داخله.",
+    "correctAnswer": true,
+    "correctAnswerArabic": "صحيح",
+    "explanation": "يُختار طاقم الحكام لكل دور من أدوار دوري المجموعات بالاختيار العشوائي؛ لذلك يمكن أن يتغير الطاقم من دور إلى آخر.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "4.1",
-      "page": "10"
+      "page": "13"
     }
   },
   {
     "id": 18,
-    "arabic": "إجمالى الوقت المسموح به لأداء الكاتا وشرح البونكاى هو ٥ دقائق.",
+    "arabic": "إجمالى الوقت المسموح به لأداء الكاتا وشرح البونكاي هو 5 دقائق.",
     "english": "The total time allowed for the Kata & BUNKAI demonstration combined, is 5 minutes.",
     "type": "boolean",
     "options": [
@@ -299,15 +316,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "الوقت الإجمالي للكاتا والبونكاي معًا خمس دقائق.",
+    "explanation": "إجمالي زمن الكاتا والبونكاي في مباريات ميداليات الفرق هو 5 دقائق.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.5.6",
-      "page": "7"
+      "page": "9"
     }
   },
   {
     "id": 19,
-    "arabic": "فى منافسات الكاتا لايمكن ثني أكمام جاكت بدلة الكاراتيه.",
+    "arabic": "فى منافسات الكاتا لا يمكن ثني أكمام جاكت بدلة الكاراتيه.",
     "english": "In Kata competition the sleeves of the Karate-gi jacket may not be rolled up.",
     "type": "boolean",
     "options": [
@@ -316,32 +334,34 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "لا يسمح بثني أكمام جاكت بدلة الكاراتيه.",
+    "explanation": "لا يجوز ثني أو لف أكمام جاكت بدلة الكاراتيه.",
     "reference": {
-      "article": "2.2.1(11)",
-      "page": "5"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "2.2.1(k)",
+      "page": "6"
     }
   },
   {
     "id": 20,
-    "arabic": "إنها مسؤولية المدرب أو اللاعب أن يسجل اسم ورقم الكاتا عند منضدة التسجيل أو المسجل المعين قبل كل دور.",
+    "arabic": "إنها مسؤولية المدرب أو اللاعب أن يسجل اسم ورقم الكاتا عند منضدة التسجيل أو المسجل المعيّن قبل كل دور.",
     "english": "It is the responsibility of the coach or Athlete to notify the name and the number of the Kata to the score table/runner prior each round.",
     "type": "boolean",
     "options": [
       "صحيح",
       "خطأ"
     ],
-    "correctAnswer": false,
-    "correctAnswerArabic": "خطأ",
-    "explanation": "تسجل الكاتا المختارة لدى المسجلين، ومسؤولية المدرب أو اللاعب هي التأكد من ملاءمتها للدور؛ وليست الصيغة المذكورة صحيحة بالكامل.",
+    "correctAnswer": true,
+    "correctAnswerArabic": "صحيح",
+    "explanation": "قبل كل دور يجب تقديم الكاتا المختارة إلى الـRunner، ومسؤولية صحة الإبلاغ تقع على المدرب أو اللاعب/الفريق عند غياب المدرب؛ كما يعتمد القانون الرقم عند اختلافه عن الاسم.",
     "reference": {
-      "article": "6.1-6.2",
-      "page": "14"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "6.1-6.3",
+      "page": "19"
     }
   },
   {
     "id": 21,
-    "arabic": "يمكن أن يقل عدد القضاة فى الطاقم إلى خمس قضاة فى أى منافسة.",
+    "arabic": "يمكن أن يقل عدد القضاة فى الطاقم إلى خمسة قضاة فى أى منافسة.",
     "english": "The number of Judges per panel may be reduced to five for any competition.",
     "type": "boolean",
     "options": [
@@ -350,10 +370,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "عدد القضاة لا يخفض إلى خمسة في أي منافسة على إطلاقه؛ الخمسة ترتبط بنظام التحكيم اليدوي المحدد.",
+    "explanation": "في مسابقات WKF الرسمية يستخدم 7 قضاة في دوري المجموعات و5 في الإقصائيات؛ لذلك لا يصح القول إن العدد يمكن خفضه إلى 5 في أي منافسة على إطلاقه.",
     "reference": {
-      "article": "4.1; 4.9",
-      "page": "10"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "4.1, 4.9",
+      "page": "13"
     }
   },
   {
@@ -367,10 +388,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "يمكن تكرار كاتا سابقة في حالات أخرى يحددها القانون، وليس فقط لكسر التعادل.",
+    "explanation": "يمكن تكرار الكاتا وفق ضوابط قانون 2026: لا تؤدى مرتين متتاليتين، ولا أكثر من مرتين خلال البطولة؛ وليس التكرار مقصورًا على كسر التعادل.",
     "reference": {
-      "article": "5.2.1",
-      "page": "11"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.2.1-5.2.3",
+      "page": "14"
     }
   },
   {
@@ -384,10 +406,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "يجب أن يغطي البنطلون ثلثي قصبة الساق على الأقل، فلا يكفي نصفها.",
+    "explanation": "يجب أن يغطي البنطلون ثلثي قصبة الساق على الأقل، وليس نصفها فقط.",
     "reference": {
-      "article": "2.2.1(12)",
-      "page": "5"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "2.2.1(l)",
+      "page": "6"
     }
   },
   {
@@ -401,15 +424,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الخمس دقائق حد مشترك للكاتا والبونكاي، وليست مدة الكاتا وحدها.",
+    "explanation": "لا يوجد حد عام مقداره 5 دقائق لأداء الكاتا منفردة؛ حد الخمس دقائق يخص الكاتا والبونكاي معًا في مباريات ميداليات الفرق.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.5.6",
-      "page": "7"
+      "page": "9"
     }
   },
   {
     "id": 25,
-    "arabic": "إذا كان عدد اللاعبين ۳ أو أقل فستؤدى كاتا واحدة لتحديد المراكز من الأول إلى الثالث.",
+    "arabic": "إذا كان عدد اللاعبين 3 أو أقل فستؤدى كاتا واحدة لتحديد المراكز من الأول إلى الثالث.",
     "english": "In the event that there are 3 or less Athletes a single Kata is performed to determine 1st through 3rd place.",
     "type": "boolean",
     "options": [
@@ -418,15 +442,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "وجود ثلاثة لاعبين أو أقل لا يعني دائمًا أداء كاتا واحدة لتحديد المراكز الثلاثة في كل أنظمة المنافسة.",
+    "explanation": "عند وجود 3 لاعبين يُنظمون في مجموعة واحدة، ثم تقام مباراة نهائية بين الأول والثاني ومباراة برونزية واحدة؛ لا تُحسم المراكز الثلاثة بكاتا واحدة فقط.",
     "reference": {
-      "article": "3.7.9-3.7.10",
-      "page": "9"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "3.7.9",
+      "page": "11"
     }
   },
   {
     "id": 26,
-    "arabic": "لايمكن للقضاة فى مباراة الكاتا أن يكون لهم نفس جنسية أى من اللاعبين.",
+    "arabic": "لا يمكن للقضاة فى مباراة الكاتا أن يكون لهم نفس جنسية أى من اللاعبين.",
     "english": "The Judges of a Kata bout may not have the same nationality as either of the contestants.",
     "type": "boolean",
     "options": [
@@ -435,10 +460,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "لا يجوز أن يكون أي قاضٍ من جنسية أي من المتنافسين أو لديه تضارب مصالح.",
+    "explanation": "لا يجوز أن يحمل قضاة مباراة الكاتا جنسية أي من المشاركين أو ينتموا إلى الاتحاد الوطني نفسه لأي منهما.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "4.8",
-      "page": "10"
+      "page": "13"
     }
   },
   {
@@ -452,15 +478,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الأربطة والزينة الأخرى للشعر ممنوعة في الكاتا أيضًا.",
+    "explanation": "الأشرطة والخرز وزينة الشعر ممنوعة في الكاتا أيضًا.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "2.2.6",
-      "page": "5"
+      "page": "6"
     }
   },
   {
     "id": 28,
-    "arabic": "فى مباريات الميداليات فى منفسات الكاتا الجماعى ستؤدى الفرق شرحا لمعانى الكاتا (بونكاى).",
+    "arabic": "في مباريات الميداليات في منافسات الكاتا الجماعي ستؤدي الفرق شرحًا لمعاني الكاتا (بونكاي).",
     "english": "In the bouts for medals in Team Kata competition, teams will perform a demonstration of the meaning of the Kata (BUNKAI).",
     "type": "boolean",
     "options": [
@@ -469,15 +496,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "في مباريات الميداليات للكاتا الجماعي تؤدي الفرق البونكاي بعد الكاتا.",
+    "explanation": "في مباريات الميداليات للكاتا الجماعي تؤدي الفرق الكاتا المختارة ثم تقدم البونكاي لشرح معناها.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.5.4",
-      "page": "7"
+      "page": "9"
     }
   },
   {
     "id": 29,
-    "arabic": "لايمكن تكرار الكاتا فى الإقصاء بنظام الدورى.",
+    "arabic": "لا يمكن تكرار الكاتا فى الإقصاء بنظام الدورى.",
     "english": "It is not possible to repeat a Kata in the Round-robin elimination system.",
     "type": "boolean",
     "options": [
@@ -486,15 +514,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "يمكن تكرار الكاتا في دوري المجموعات عند استيفاء شروط التكرار الواردة بالقانون.",
+    "explanation": "يمكن تكرار الكاتا في نظام دوري المجموعات وفق القيود: لا تتكرر في دورين متتاليين ولا تؤدى أكثر من مرتين في البطولة.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.2.1",
-      "page": "11"
+      "page": "14"
     }
   },
   {
     "id": 30,
-    "arabic": "للبطولات التى لاتحتسب فى تصنيف الإتحاد الدولى للكاراتيه ولاتؤهل للأوليمبياد يمكن أن يقل عدد القضاة إلى ٥.",
+    "arabic": "للبطولات التي لا تُحتسب في تصنيف الاتحاد الدولي للكاراتيه ولا تؤهل للأولمبياد، يمكن أن يقل عدد القضاة إلى 5.",
     "english": "For competitions not counting for WKF World Ranking or Olympic standing, the number of judges may be reduced to 5.",
     "type": "boolean",
     "options": [
@@ -503,15 +532,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "خفض الطاقم إلى خمسة لا يعتمد على كون البطولة غير محتسبة في التصنيف أو الأولمبياد.",
+    "explanation": "قانون 2026 يجعل عدد القضاة 7 لدوري المجموعات و5 للإقصائيات في مسابقات WKF الرسمية؛ عدم احتساب البطولة في التصنيف ليس هو الشرط المذكور لتخفيض العدد.",
     "reference": {
-      "article": "4.1; 4.9",
-      "page": "10"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "4.1; 9.1",
+      "page": "13, 25"
     }
   },
   {
     "id": 31,
-    "arabic": "لايمكن أداء الكاتا مرتين متتابعتين فى نظام الدوري.",
+    "arabic": "لا يمكن أداء الكاتا مرتين متتابعتين فى نظام الدوري.",
     "english": "The same Kata may never be performed twice in a row in the Round-robin system.",
     "type": "boolean",
     "options": [
@@ -520,16 +550,17 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "لا يجوز أداء الكاتا نفسها في جولتين متتاليتين في نظام دوري المجموعات.",
+    "explanation": "لا يجوز أداء الكاتا نفسها في دورين متتاليين.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.2.1",
-      "page": "11"
+      "page": "14"
     }
   },
   {
     "id": 32,
-    "arabic": "إذا تم طرد فريق تأهل بالفعل إلى النهائيات فى نهاية دور الدوري (بقرار شيكاكو لسوء السلوك) فسيتأهل خصمه الذى كان سينافسه فى نصف النهائي إلى مباراة النهائي مباشرة (باي) لعدم وجود خصم.",
-    "english": "If an already qualified Team is disqualified for misconduct at the end of the Roundrobin round (SHIKKAKU): The semi-final opponent will access to the final by bye.",
+    "arabic": "إذا تم طرد فريق تأهل بالفعل إلى النهائيات في نهاية دور الدوري بقرار شيكاكو لسوء السلوك، فسيتأهل خصمه الذي كان سينافسه في نصف النهائي إلى المباراة النهائية مباشرة بنظام الباي لعدم وجود خصم.",
+    "english": "If an already qualified Team is disqualified for misconduct at the end of the Round-robin round (SHIKKAKU): The semi-final opponent will access to the final by bye.",
     "type": "boolean",
     "options": [
       "صحيح",
@@ -537,15 +568,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "عند شيكاكو يتقدم الخصم المقرر في أول دور إقصائي إلى الدور التالي بالـBye؛ وليس بالضرورة من نصف النهائي إلى النهائي.",
+    "explanation": "عند شيكاكو بعد دوري المجموعات يتأهل الخصم المقرر في أول دور إقصائي إلى الدور التالي بالـbye؛ وليس بالضرورة أن يكون ذلك من نصف النهائي إلى النهائي.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.7.8",
-      "page": "8"
+      "page": "10"
     }
   },
   {
     "id": 33,
-    "arabic": "يجب على المتسابقات الإناث إرتداء تي شيرت أبيض سادة تحت جاكت بدلة الكاراتيه.",
+    "arabic": "يجب على المتسابقات الإناث ارتداء تي شيرت أبيض سادة تحت جاكت بدلة الكاراتيه.",
     "english": "Female Athletes must wear a plain white T-shirt beneath the Karate jacket.",
     "type": "boolean",
     "options": [
@@ -554,15 +586,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "ارتداء القميص الأبيض تحت الجاكت اختياري للاعبات وليس إلزاميًا.",
+    "explanation": "ارتداء اللاعبة تيشيرت أبيض سادة تحت الجاكت اختياري وليس إلزاميًا.",
     "reference": {
-      "article": "2.2.1(8)",
-      "page": "5"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "2.2.1(h)",
+      "page": "6"
     }
   },
   {
     "id": 34,
-    "arabic": "يمكن للمتسابقات الإناث إذا كان لهم رغبة فى ذلك إرتداء تي شيرت أبيض سادة تحت جاكت بدلة الكاراتيه.",
+    "arabic": "يمكن للمتسابقات الإناث إذا كان لهم رغبة فى ذلك ارتداء تي شيرت أبيض سادة تحت جاكت بدلة الكاراتيه.",
     "english": "Female Athletes can, if they want, wear a plain white T-shirt beneath the Karate jacket.",
     "type": "boolean",
     "options": [
@@ -571,15 +604,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يمكن للاعبات اختيار ارتداء قميص أبيض سادة تحت جاكت البدلة.",
+    "explanation": "يسمح للاعبات، حسب اختيارهن، بارتداء تيشيرت أبيض سادة تحت جاكت الكاراتيه.",
     "reference": {
-      "article": "2.2.1(8)",
-      "page": "5"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "2.2.1(h)",
+      "page": "6"
     }
   },
   {
     "id": 35,
-    "arabic": "ممنوع إرتداء أى أجهزة أو أدوات أو ملابس غير معتمدة.",
+    "arabic": "ممنوع ارتداء أى أجهزة أو أدوات أو ملابس غير معتمدة.",
     "english": "The wearing of unauthorised apparel, clothing or equipment is forbidden.",
     "type": "boolean",
     "options": [
@@ -588,10 +622,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يحظر ارتداء الملابس أو الأدوات أو المعدات غير المعتمدة.",
+    "explanation": "يحظر ارتداء أي ملابس أو أدوات أو معدات غير مصرح بها.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "2.2.7",
-      "page": "5"
+      "page": "7"
     }
   },
   {
@@ -605,15 +640,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "القانون يجيز رباطًا مطاطيًا غير ظاهرًا واحدًا أو اثنين، ولا يذكر مثبت ذيل الحصان بصيغة السؤال.",
+    "explanation": "القانون يذكر السماح برباط مطاطي غير ظاهر واحد أو اثنين على ذيل حصان واحد، لكنه لا يذكر «مثبت ذيل الحصان» كأداة مستقلة مسموح بها؛ لذلك العبارة بصيغة البديلين ليست صحيحة بالكامل.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "2.2.6",
-      "page": "5"
+      "page": "6"
     }
   },
   {
     "id": 37,
-    "arabic": "بساط منطقة منافسات الكوميتيه لايصلح لمنافسات الكاتا.",
+    "arabic": "بساط منطقة منافسات الكوميتيه لا يصلح لمنافسات الكاتا.",
     "english": "The matted Kumite areas are not suitable for Kata competition.",
     "type": "boolean",
     "options": [
@@ -622,8 +658,9 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "يمكن استخدام بساط الكوميتيه المعتمد لمنافسات الكاتا متى استوفى أبعاد المنطقة.",
+    "explanation": "منطقة الكاتا تحتاج بساطًا مربعًا معتمدًا من WKF؛ ولا يقرر القانون أن بساط الكوميتيه المعتمد غير صالح بذاته للكاتا.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "1.1",
       "page": "3"
     }
@@ -639,27 +676,29 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "لا يجوز خلع جاكت بدلة الكاراتيه أثناء الأداء.",
+    "explanation": "يجب أداء الكاتا ببدلة الكاراتيه المطابقة، ولا يجوز خلع الجاكت أثناء الأداء.",
     "reference": {
-      "article": "2.2.1",
-      "page": "4-5"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "2.2.1, 2.2.7",
+      "page": "4-7"
     }
   },
   {
     "id": 39,
-    "arabic": "يعاقب اللاعب على المؤثرات الصوتية بنفس درجة عقوبته على فقد الإتزان المؤقت.",
+    "arabic": "يعاقب اللاعب على المؤثرات الصوتية بنفس درجة عقوبته على فقد الاتزان المؤقت.",
     "english": "Audible cues are on the same level as one would penalize a temporary loss of balance.",
     "type": "boolean",
     "options": [
       "صحيح",
       "خطأ"
     ],
-    "correctAnswer": true,
-    "correctAnswerArabic": "صحيح",
-    "explanation": "المؤثرات الصوتية تعامل كخطأ جسيم على مستوى فقد الاتزان المؤقت.",
+    "correctAnswer": false,
+    "correctAnswerArabic": "خطأ",
+    "explanation": "المؤثرات الصوتية الصادرة من شخص آخر تُعد خطأ، لكن قانون 2026 يساوي السلوكيات المسرحية بفقدان اتزان كبير، وليس المؤثرات الصوتية بفقدان اتزان مؤقت.",
     "reference": {
-      "article": "5.7(5)",
-      "page": "12"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.7(5)-(6)",
+      "page": "16"
     }
   },
   {
@@ -673,10 +712,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "يسمح بالتغييرات التي يقرها أسلوب اللاعب (Ryu-ha)، لذلك عبارة المنع المطلق غير صحيحة.",
+    "explanation": "يسمح القانون بالاختلافات البسيطة التي يعلّمها أسلوب اللاعب Ryu-ha.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.3.2",
-      "page": "11"
+      "page": "14"
     }
   },
   {
@@ -690,15 +730,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "التسجيل يتم لدى المسجلين/الـRunner وليس مجرد إخطار منضدة النتائج بصيغة السؤال.",
+    "explanation": "في قانون 2026 تُقدّم الكاتا المختارة إلى الـRunner الذي ينقلها إلى فني النظام الإلكتروني، وليس هناك نص يلزم إخطار “منضدة التسجيل” بهذه الصياغة.",
     "reference": {
-      "article": "6.1",
-      "page": "14"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "4.7; 6.1",
+      "page": "13, 19"
     }
   },
   {
     "id": 42,
-    "arabic": "الفريق الذى لايؤدى التحية عند نهاية أداء البونكاي سيتم إقصاؤه.",
+    "arabic": "الفريق الذى لا يؤدي التحية عند نهاية أداء البونكاي سيتم إقصاؤه.",
     "english": "A team which does not perform the bow at the completion of the BUNKAI performance will be disqualified.",
     "type": "boolean",
     "options": [
@@ -707,10 +748,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "عدم أداء التحية في نهاية البونكاي يؤدي إلى الإقصاء.",
+    "explanation": "عدم أداء التحية في نهاية الأداء، الذي يشمل البونكاي، سبب للإقصاء.",
     "reference": {
-      "article": "5.8(2)",
-      "page": "12"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "3.5.7; 5.8(2)",
+      "page": "9, 16"
     }
   },
   {
@@ -724,16 +766,17 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "عدد الكاتات اللازمة يتحدد وفق عدد اللاعبين أو الفرق ونظام المنافسة.",
+    "explanation": "عدد الكاتات المطلوب يرتبط بعدد الأدوار الناتج عن عدد المشاركين ونظام البطولة، مع حد أقصى عام قدره خمس كاتات مختلفة.",
     "reference": {
-      "article": "5.2.1",
-      "page": "11"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "3.7.9; 5.2.1",
+      "page": "11, 14"
     }
   },
   {
     "id": 44,
-    "arabic": "إذا تم طرد لاعب تأهل بالفعل إلى النهائيات فى نهاية دور الدوري (بقرار شيكاكو لسوء السلوك) فسيتم منح الميدالية البرونزية.",
-    "english": "If an already qualified Athlete is disqualified for misconduct at the end of the Roundrobin round (SHIKKAKU): the bronze medal will be awarded.",
+    "arabic": "إذا تم طرد لاعب تأهل بالفعل إلى النهائيات في نهاية دور الدوري بقرار شيكاكو لسوء السلوك، فسيتم منح الميدالية البرونزية.",
+    "english": "If an already qualified Athlete is disqualified for misconduct at the end of the Round-robin round (SHIKKAKU): the bronze medal will be awarded.",
     "type": "boolean",
     "options": [
       "صحيح",
@@ -741,10 +784,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الشيكاكو بعد دوري المجموعات لا يمنح اللاعب الميدالية البرونزية تلقائيًا.",
+    "explanation": "الشيكاكو بعد دوري المجموعات لا يمنح البرونزية تلقائيًا؛ الخصم المقرر في أول دور إقصائي يتقدم بالـbye.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.7.8",
-      "page": "8"
+      "page": "10"
     }
   },
   {
@@ -758,15 +802,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يقيم القضاة الأداء باستخدام جميع معايير التقييم المحددة.",
+    "explanation": "يقيّم القضاة الأداء بالاستناد إلى جميع معايير التقييم الواردة للكاتا، وللبونكاي عند تطبيقه.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.6",
-      "page": "12"
+      "page": "15"
     }
   },
   {
     "id": 46,
-    "arabic": "ليس هناك إختلافات خاصة للاعبين تحت ۱٤ سنة عن القانون الأصلى لتحكيم الكاتا ولكن يمكن أن يتم تقليل قائمة الكاتا للكاتات الأقل صعوبة.",
+    "arabic": "ليس هناك اختلافات خاصة للاعبين تحت 14 سنة عن القانون الأصلي لتحكيم الكاتا، ولكن يمكن تقليل قائمة الكاتا إلى الكاتات الأقل صعوبة.",
     "english": "There are no specific deviations for those under 14 years of age from the standard rules, but a limitation to the Kata list to less advanced Kata may be used.",
     "type": "boolean",
     "options": [
@@ -775,15 +820,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "لا توجد تعديلات خاصة لتحت 14 سنة، مع إمكان تقييد القائمة بكاتات أقل تقدمًا.",
+    "explanation": "لا توجد تعديلات خاصة عامة لمن هم دون 14 عامًا، لكن يمكن قصر قائمة الكاتا على كاتات أقل تقدمًا.",
     "reference": {
-      "article": "3.9.1",
-      "page": "10"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "3.9",
+      "page": "11"
     }
   },
   {
     "id": 47,
-    "arabic": "إحداث إصابة خلال أداء البونكاى نتيجة لقلة التحكم فى التكنيكات يعتبر من الأخطاء.",
+    "arabic": "إحداث إصابة خلال أداء البونكاي نتيجة لقلة التحكم فى التكنيكات يعتبر من الأخطاء.",
     "english": "Causing injury by lack of controlled technique during BUNKAI is considered a foul.",
     "type": "boolean",
     "options": [
@@ -792,15 +838,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "إحداث إصابة بسبب ضعف التحكم أثناء البونكاي يعد خطأ.",
+    "explanation": "إحداث إصابة بسبب عدم التحكم في التقنية أثناء البونكاي يعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(10)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 48,
-    "arabic": "فى مباريات الميداليات لايمكن أن يكون أحد القضاة من نفس جنسية أحد من اللاعبين.",
+    "arabic": "فى مباريات الميداليات لا يمكن أن يكون أحد القضاة من نفس جنسية أحد من اللاعبين.",
     "english": "For medal bouts, none of the Judges may have the same nationality, as the Athletes.",
     "type": "boolean",
     "options": [
@@ -809,15 +856,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "في مباريات الميداليات لا يكون أي قاضٍ من جنسية اللاعبين.",
+    "explanation": "عدم تطابق جنسية القضاة أو اتحادهم الوطني مع المشاركين مطلوب في كل مباريات الكاتا، ومنها مباريات الميداليات.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "4.8",
-      "page": "10"
+      "page": "13"
     }
   },
   {
     "id": 49,
-    "arabic": "يقيم الأداء بدرجة من ٥٫۰ إلى ۱۰٫۰ بزيادة عشرية بمقدار ۰٫۱.",
+    "arabic": "يُقيَّم الأداء بدرجة من 5.0 إلى 10.0 بزيادة عشرية مقدارها 0.1.",
     "english": "Performances are given a score using a scale from 5.0 to 10.0 in increments of 0.1.",
     "type": "boolean",
     "options": [
@@ -826,10 +874,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "تمنح الدرجات من 5.0 إلى 10.0 بزيادات قدرها 0.1.",
+    "explanation": "تعطى الدرجات من 5.0 إلى 10.0 بزيادات قدرها 0.1، ويشار إلى الإقصاء بدرجة 0.0.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.4.1",
-      "page": "11"
+      "page": "14"
     }
   },
   {
@@ -843,15 +892,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "القرعة بالعملة ليست المعيار الأول لكسر التعادل وفق ترتيب المعايير الحالي.",
+    "explanation": "القرعة بالعملة ليست أول وسيلة لكسر التعادل؛ توجد معايير مرتبة تبدأ بنقاط الفوز أو نتائج المواجهة بحسب النظام.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.11-5.13",
-      "page": "13"
+      "page": "17-18"
     }
   },
   {
     "id": 51,
-    "arabic": "هناك ٦ طرق لكسر التعادل فى الإقصاء بنظام دورى المجموعات المكونة من ٤ لاعبين.",
+    "arabic": "هناك 6 طرق لكسر التعادل في الإقصاء بنظام دوري المجموعات المكونة من 4 لاعبين.",
     "english": "There are 6 ways to resolve a tie In Round-robin Elimination System with 4 Athletes.",
     "type": "boolean",
     "options": [
@@ -860,10 +910,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "عدد معايير كسر التعادل في دوري المجموعة المكونة من أربعة ليس ستة.",
+    "explanation": "كسر تعادل الفردي في دوري المجموعات يتم بخمسة معايير مرتبة، وليس ستة.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.11",
-      "page": "13"
+      "page": "17"
     }
   },
   {
@@ -877,15 +928,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "القوة أحد معايير تقييم الكاتا.",
+    "explanation": "القوة أحد معايير تقييم أداء الكاتا والبونكاي.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.6",
-      "page": "12"
+      "page": "15"
     }
   },
   {
     "id": 53,
-    "arabic": "هناك ٦ طرق لكسر التعادل فى نظام الإقصاء وعدد اللاعبين ۸.",
+    "arabic": "هناك 6 طرق لكسر التعادل في نظام الإقصاء عندما يكون عدد اللاعبين 8.",
     "english": "There are 6 ways to resolve a tie when having elimination system with 8 Athletes.",
     "type": "boolean",
     "options": [
@@ -894,15 +946,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "نظام الإقصاء لثمانية لاعبين لا يشتمل على ست وسائل لكسر التعادل بهذه الصيغة.",
+    "explanation": "في نظام الإقصاء يحدد الفائز بأغلبية أصوات القضاة، ولا توجد ست وسائل لكسر التعادل لثمانية لاعبين.",
     "reference": {
-      "article": "5.10",
-      "page": "13"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.10.1; Appendix 4",
+      "page": "17, 30"
     }
   },
   {
     "id": 54,
-    "arabic": "هناك ۱۰ معايير لتقييم الكاتا.",
+    "arabic": "هناك 10 معايير لتقييم الكاتا.",
     "english": "There are 10 criteria for Kata evaluation.",
     "type": "boolean",
     "options": [
@@ -911,15 +964,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "توجد عشرة معايير لتقييم الكاتا.",
+    "explanation": "يوجد عشرة معايير لتقييم أداء الكاتا.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.6",
-      "page": "12"
+      "page": "15"
     }
   },
   {
     "id": 55,
-    "arabic": "الحركات الإنتقالية أحد معايير تقييم الكاتا ولكنها ليست من معايير تقييم البونكاى.",
+    "arabic": "الحركات الانتقالية أحد معايير تقييم الكاتا ولكنها ليست من معايير تقييم البونكاي.",
     "english": "Transitional movement is one of the Criteria for evaluation for Kata Performance but not for BUNKAI.",
     "type": "boolean",
     "options": [
@@ -928,15 +982,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الحركات الانتقالية تدخل في تقييم الكاتا والبونكاي، وليست مقصورة على الكاتا.",
+    "explanation": "الحركات الانتقالية معيار في كل من الكاتا والبونكاي.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.6",
-      "page": "12"
+      "page": "15"
     }
   },
   {
     "id": 56,
-    "arabic": "الحركات الإنتقالية والتحكم جزء من معايير تقييم البونكاى.",
+    "arabic": "الحركات الانتقالية والتحكم جزء من معايير تقييم البونكاي.",
     "english": "In BUNKAI performance, transitional movements and control are part of the evaluation.",
     "type": "boolean",
     "options": [
@@ -945,15 +1000,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "الحركات الانتقالية والتحكم من عناصر تقييم البونكاي.",
+    "explanation": "الحركات الانتقالية والتحكم مدرجان ضمن معايير تقييم البونكاي.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.6",
-      "page": "12"
+      "page": "15"
     }
   },
   {
     "id": 57,
-    "arabic": "القوة والسرعة والإتزان هى بعض معايير التقييم للكاتا والبونكاى.",
+    "arabic": "القوة والسرعة والاتزان هي بعض معايير التقييم للكاتا والبونكاي.",
     "english": "Strength, Speed and Balance are some of the criteria of evaluation for Kata and BUNKAI.",
     "type": "boolean",
     "options": [
@@ -962,10 +1018,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "القوة والسرعة والاتزان من معايير تقييم الكاتا والبونكاي.",
+    "explanation": "القوة والسرعة والاتزان معايير مشتركة في تقييم الكاتا والبونكاي.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.6",
-      "page": "12"
+      "page": "15"
     }
   },
   {
@@ -979,15 +1036,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "تمثيل فقد الوعي لأكثر من ثانيتين في البونكاي يعد خطأ.",
+    "explanation": "تمثيل فقدان الوعي لأكثر من ثانيتين أثناء البونكاي يعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(11)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 59,
-    "arabic": "البونكاى يكون له أهمية مساوية للكاتا نفسها.",
+    "arabic": "البونكاي يكون له أهمية مساوية للكاتا نفسها.",
     "english": "BUNKAI are to be given equal importance as the Kata itself.",
     "type": "boolean",
     "options": [
@@ -996,15 +1054,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يعطى البونكاي أهمية مساوية للكاتا نفسها في التقييم.",
+    "explanation": "يعطى البونكاي في مباريات ميداليات الفرق أهمية مساوية للكاتا نفسها.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.4.3",
-      "page": "11"
+      "page": "15"
     }
   },
   {
     "id": 60,
-    "arabic": "التحية الزائدة قبل بدابة الأداء تعتبر من الأخطاء.",
+    "arabic": "التحية الزائدة قبل بداية الأداء تعتبر من الأخطاء.",
     "english": "Excessive bowing before starting the performance is considered a foul.",
     "type": "boolean",
     "options": [
@@ -1013,15 +1072,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "التحية المفرطة قبل الأداء من صور إضاعة الوقت وتعد خطأ.",
+    "explanation": "الإطالة غير المبررة في التحية قبل بدء الأداء تعد إضاعة للوقت وخطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(9)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 61,
-    "arabic": "إحداث إصابة خلال أداء البونكاى نتيجة لقلة التحكم فى التكنيكات هو من حالات الإقصاء.",
+    "arabic": "إحداث إصابة خلال أداء البونكاي نتيجة لقلة التحكم فى التكنيكات هو من حالات الإقصاء.",
     "english": "Causing injury by lack of controlled technique during BUNKAI is a disqualification.",
     "type": "boolean",
     "options": [
@@ -1030,15 +1090,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الإصابة الناتجة عن ضعف التحكم في البونكاي خطأ، لكنها ليست إقصاءً تلقائيًا.",
+    "explanation": "إحداث إصابة لعدم التحكم أثناء البونكاي مصنف كخطأ، وليس سبب إقصاء تلقائيًا.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(10)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 62,
-    "arabic": "عدم إعلان اسم الكاتا لايعتبر من حالات الإقصاء.",
+    "arabic": "عدم إعلان اسم الكاتا لا يعتبر من حالات الإقصاء.",
     "english": "Not announcing the Kata, is not considered as disqualification.",
     "type": "boolean",
     "options": [
@@ -1047,10 +1108,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "عدم إعلان اسم الكاتا من حالات الإقصاء وفق القانون الحالي.",
+    "explanation": "عدم إعلان اسم الكاتا سبب للإقصاء.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(1)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
@@ -1064,15 +1126,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "إعلان كاتا خاطئة أو أداء كاتا غير المسجلة يؤدي إلى الإقصاء.",
+    "explanation": "إعلان كاتا خاطئة أو أداء كاتا غير المعلنة يؤدي إلى الإقصاء.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(1)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 64,
-    "arabic": "خبط الأرض بالقدم، لطم الصدر، الأذرع أو بدلة الكاراتيه سوف تؤخذ فى اعتبار القضاة عند الوصول لقرار.",
+    "arabic": "خبط الأرض بالقدم، ولطم الصدر أو الأذرع أو بدلة الكاراتيه، سيؤخذ في اعتبار القضاة عند الوصول إلى القرار.",
     "english": "Stamping the feet, slapping the chest, arms, or Karate-gi, will be taken into account by the Judges when arriving at a decision.",
     "type": "boolean",
     "options": [
@@ -1081,10 +1144,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "الخبط واللطم والحركات المسرحية تؤخذ في الاعتبار كأخطاء جسيمة عند التقييم.",
+    "explanation": "الدوس المتعمد وصفع الصدر أو الذراعين أو البدلة سلوكيات مسرحية خطيرة يجب أن يراعيها القضاة في التقييم.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(6)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
@@ -1098,15 +1162,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "التوقف الواضح أو التوقف عدة ثوانٍ يؤدي إلى الإقصاء.",
+    "explanation": "التوقف أو الوقفة الواضحة أثناء الأداء سبب للإقصاء.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(4)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 66,
-    "arabic": "البونكاى ليس له أهمية مساوية للكاتا نفسها.",
+    "arabic": "البونكاي ليس له أهمية مساوية للكاتا نفسها.",
     "english": "BUNKAI are not to be given equal importance as the Kata itself.",
     "type": "boolean",
     "options": [
@@ -1115,10 +1180,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "البونكاي له أهمية مساوية للكاتا، لذلك العبارة غير صحيحة.",
+    "explanation": "البونكاي يعطى أهمية مساوية للكاتا في مباريات ميداليات الفرق.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.4.3",
-      "page": "11"
+      "page": "15"
     }
   },
   {
@@ -1132,15 +1198,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يجب أن يبدأ اللاعب أو الفريق الكاتا في مواجهة القضاة.",
+    "explanation": "يجب أن يبدأ اللاعب أو الفريق الكاتا وهو مواجه للقضاة.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(3)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 68,
-    "arabic": "إستعمال مؤثرات الصوتية من أى شخص آخر بما فيهم أعضاء الفريق الآخرين يعتبر من الأخطاء.",
+    "arabic": "استعمال المؤثرات الصوتية من أي شخص آخر، بما في ذلك أعضاء الفريق الآخرون، يعتبر من الأخطاء.",
     "english": "The use of audible cues from any other person, including other team members is considered a foul.",
     "type": "boolean",
     "options": [
@@ -1149,10 +1216,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "المؤثر الصوتي الصادر من أي شخص، بما في ذلك أعضاء الفريق، يعد خطأ.",
+    "explanation": "استخدام مؤثرات صوتية من أي شخص آخر، بما في ذلك أعضاء الفريق، لتوجيه الإيقاع يعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(5)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
@@ -1168,13 +1236,14 @@
     "correctAnswerArabic": "صحيح",
     "explanation": "سقوط الحزام بالكامل أثناء الأداء يؤدي إلى الإقصاء.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(8)",
-      "page": "13"
+      "page": "17"
     }
   },
   {
     "id": 70,
-    "arabic": "عدم إطاعة أوامر القاضى رقم ۱ أو أى سوء سلوك آخر يعتبر من الأخطاء.",
+    "arabic": "عدم إطاعة أوامر القاضي رقم 1 أو أي سوء سلوك آخر يعتبر من الأخطاء.",
     "english": "Failure to follow the instructions of the Judge nr1 or other misconduct is considered a foul.",
     "type": "boolean",
     "options": [
@@ -1183,15 +1252,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "عدم اتباع تعليمات القاضي الرئيسي أو سوء السلوك من حالات الإقصاء وليس مجرد خطأ تقييم.",
+    "explanation": "عدم اتباع تعليمات القاضي الرئيسي أو سوء السلوك ليس مجرد خطأ تقييم؛ بل هو سبب للإقصاء/شيكاكو.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(11)",
-      "page": "13"
+      "page": "17"
     }
   },
   {
     "id": 71,
-    "arabic": "عدم إطاعة أوامر القاضى رقم ۱ أو أى إساءة أخرى يؤدى إلى الإقصاء.",
+    "arabic": "عدم إطاعة أوامر القاضي رقم 1 أو أي إساءة أخرى يؤدي إلى الإقصاء.",
     "english": "Failure to follow the instructions of the Judge nr1 or other misconduct leads to disqualification.",
     "type": "boolean",
     "options": [
@@ -1200,15 +1270,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "عدم اتباع تعليمات القاضي الرئيسي أو سوء السلوك يؤدي إلى الإقصاء.",
+    "explanation": "عدم اتباع تعليمات القاضي الرئيسي أو سوء السلوك يؤدي إلى الإقصاء وقد يطبق شيكاكو.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(11)",
-      "page": "13"
+      "page": "17"
     }
   },
   {
     "id": 72,
-    "arabic": "الزيادة عن حد الوقت الجمالى وهو ٥ دقائق لأداء الكاتا والبونكاى يعتبر من الأخطاء.",
+    "arabic": "الزيادة عن حد الوقت الإجمالي وهو 5 دقائق لأداء الكاتا والبونكاي يعتبر من الأخطاء.",
     "english": "Exceeding the total time limit of 5 minutes duration for Kata and BUNKAI is considered a foul.",
     "type": "boolean",
     "options": [
@@ -1217,15 +1288,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "تجاوز حد الخمس دقائق يؤدي إلى الإقصاء، وليس مجرد احتساب خطأ.",
+    "explanation": "تجاوز حد الخمس دقائق للكاتا والبونكاي سبب للإقصاء، وليس مجرد خطأ في التقييم.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(9)",
-      "page": "13"
+      "page": "17"
     }
   },
   {
     "id": 73,
-    "arabic": "فى الكاتا الجماعى يجب على أعضاء الفريق الثلاثة بدء الكاتا ونهايتها فى نفس الإتجاه وفى مواجهة القضاة.",
+    "arabic": "في الكاتا الجماعي يجب على أعضاء الفريق الثلاثة بدء الكاتا وإنهاؤها في الاتجاه نفسه وفي مواجهة القضاة.",
     "english": "In Team Kata, all three team members must start and finish the Kata facing in the same direction and towards the Judges.",
     "type": "boolean",
     "options": [
@@ -1234,10 +1306,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "يشترط أن يبدأ أعضاء الفريق في الاتجاه نفسه ومواجهة القضاة، ولا يشترط أن ينهوا الكاتا في الاتجاه نفسه.",
+    "explanation": "يشترط أن يبدأ أعضاء الفريق الثلاثة في الاتجاه نفسه ومواجهين للقضاة؛ القانون لا يشترط هذه العبارة نفسها عند نهاية الكاتا.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.5.2",
-      "page": "7"
+      "page": "9"
     }
   },
   {
@@ -1251,15 +1324,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يجب أن يكون الأداء واقعيًا قتاليًا ويظهر التركيز والقوة والتأثير المحتمل للتقنيات.",
+    "explanation": "يجب أن تكون الكاتا واقعية قتاليًا وتظهر التركيز والقوة والتأثير المحتمل للتقنيات.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.1.1",
-      "page": "6"
+      "page": "8"
     }
   },
   {
     "id": 75,
-    "arabic": "إحداث إصابة خلال أداء البونكاى نتيجة لقلة التحكم فى التكنيكات لايعتبر من الأخطاء.",
+    "arabic": "إحداث إصابة خلال أداء البونكاي نتيجة لقلة التحكم فى التكنيكات لا يعتبر من الأخطاء.",
     "english": "Causing injury by lack of controlled technique during BUNKAI is not considered a foul.",
     "type": "boolean",
     "options": [
@@ -1268,15 +1342,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الإصابة الناتجة عن ضعف التحكم أثناء البونكاي تعد خطأ.",
+    "explanation": "إحداث إصابة بسبب عدم التحكم في البونكاي يعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(10)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 76,
-    "arabic": "فقد الإتزان البسيط لايجب أن يوضع فى الإعتبار عند تقييم أداء الكاتا.",
+    "arabic": "فقد الاتزان البسيط لا يجب أن يوضع في الاعتبار عند تقييم أداء الكاتا.",
     "english": "Minor loss of balance must not be considered in the evaluation of the Kata performance.",
     "type": "boolean",
     "options": [
@@ -1285,15 +1360,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "فقد الاتزان البسيط يدخل في تقييم الأداء.",
+    "explanation": "فقدان الاتزان البسيط يجب أخذه في الاعتبار كخطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(2)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 77,
-    "arabic": "الزيادة عن حد الوقت الإجمالى وهو ٥ دقائق لأداء الكاتا والبونكاى يؤدي إلى الإقصاء.",
+    "arabic": "الزيادة عن حد الوقت الإجمالي وهو 5 دقائق لأداء الكاتا والبونكاي يؤدي إلى الإقصاء.",
     "english": "Exceeding the total time limit of 5 minutes duration for Kata and BUNKAI leads to disqualification.",
     "type": "boolean",
     "options": [
@@ -1302,15 +1378,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "تجاوز الوقت الإجمالي المحدد للكاتا والبونكاي يؤدي إلى الإقصاء.",
+    "explanation": "تجاوز إجمالي 5 دقائق للكاتا والبونكاي يؤدي إلى الإقصاء.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(9)",
-      "page": "13"
+      "page": "17"
     }
   },
   {
     "id": 78,
-    "arabic": "أداء الكاتا يجب أن يوضح القوة والإتزان والسرعة.",
+    "arabic": "يجب أن يوضح أداء الكاتا القوة والاتزان والسرعة.",
     "english": "Kata performance must demonstrate strength, balance, and speed.",
     "type": "boolean",
     "options": [
@@ -1319,15 +1396,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يجب أن يظهر أداء الكاتا القوة والاتزان والسرعة.",
+    "explanation": "يجب أن يظهر الأداء القوة والسرعة والاتزان، إلى جانب باقي الصفات المطلوبة.",
     "reference": {
-      "article": "5.6",
-      "page": "12"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "3.1.1",
+      "page": "8"
     }
   },
   {
     "id": 79,
-    "arabic": "فقد الإتزان البسيط يجب أن يوضع فى الإعتبار عند تقييم أداء الكاتا.",
+    "arabic": "يجب وضع فقد الاتزان البسيط في الاعتبار عند تقييم أداء الكاتا.",
     "english": "Minor loss of balance must be considered in the evaluation of the Kata performance.",
     "type": "boolean",
     "options": [
@@ -1336,10 +1414,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "فقد الاتزان البسيط يجب أن يؤخذ في الاعتبار عند التقييم.",
+    "explanation": "فقدان الاتزان البسيط مدرج ضمن الأخطاء التي يراعيها القضاة.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(2)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
@@ -1353,15 +1432,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "الحركة غير المتزامنة، مثل تنفيذ التقنية قبل اكتمال انتقال الجسم، تعد خطأ.",
+    "explanation": "عدم التزامن، مثل تنفيذ التقنية قبل اكتمال انتقال الجسم، يعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(4)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 81,
-    "arabic": "التنفس الغير صحيح سوف يؤخذ فى اعتبار القضاة عند الوصول لقرار.",
+    "arabic": "التنفس غير الصحيح سيؤخذ في اعتبار القضاة عند الوصول إلى القرار.",
     "english": "Inappropriate exhalation will be taken into account by the Judges when arriving at a decision.",
     "type": "boolean",
     "options": [
@@ -1370,15 +1450,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "الزفير غير المناسب يؤخذ في الاعتبار كحركة مسرحية وخطأ جسيم.",
+    "explanation": "الزفير غير المناسب يعد من السلوكيات المسرحية الخطيرة التي تؤثر في التقييم.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(6)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 82,
-    "arabic": "فى الكاتا الجماعى عدم توحيد الحركة لايعتبر من الأخطاء.",
+    "arabic": "فى الكاتا الجماعي عدم توحيد الحركة لا يعتبر من الأخطاء.",
     "english": "In team Kata, failing to do a movement in unison is not considered a foul.",
     "type": "boolean",
     "options": [
@@ -1387,10 +1468,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "عدم توحيد الحركة في الكاتا الجماعي يعد خطأ.",
+    "explanation": "فشل أعضاء الفريق في تنفيذ الحركة في توقيت موحد يعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(4)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
@@ -1404,15 +1486,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "تنفيذ حركة بطريقة غير صحيحة أو غير مكتملة يعد خطأ.",
+    "explanation": "تنفيذ حركة بصورة خاطئة أو غير مكتملة يعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(3)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 84,
-    "arabic": "إضاعة الوقت بما فى ذلك إطالة الدخول الى الملعب والتحية الزائدة أو الإنتظار طويلا قبل بداية الأداء تعتبر من الأخطاء.",
+    "arabic": "إضاعة الوقت، بما في ذلك إطالة الدخول إلى الملعب والتحية الزائدة أو الانتظار طويلًا قبل بداية الأداء، تعتبر من الأخطاء.",
     "english": "Time wasting, including prolonged marching, excessive bowing or prolonged pause before starting the performance is considered a foul.",
     "type": "boolean",
     "options": [
@@ -1421,15 +1504,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "إضاعة الوقت، بما فيها الدخول المطول والتحية الزائدة والتأخر قبل البدء، تعد خطأ.",
+    "explanation": "إضاعة الوقت، ومنها المشي الطويل والتحية المبالغ فيها والتوقف المطول قبل البدء، تعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(9)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 85,
-    "arabic": "خبط الأرض بالقدم، لطم الصدر، الأذرع أو بدلة الكاراتيه هى مؤثرات صوتيه.",
+    "arabic": "خبط الأرض بالقدم، ولطم الصدر أو الأذرع أو بدلة الكاراتيه، هي مؤثرات صوتية.",
     "english": "Stamping the feet, slapping the chest, arms, or Karate-gi, are audible cues.",
     "type": "boolean",
     "options": [
@@ -1438,15 +1522,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الخبط واللطم ليست مؤثرات صوتية بالمعنى المحدد، بل حركات مسرحية.",
+    "explanation": "الدوس وصفع الصدر أو الذراعين أو البدلة مصنف كسلوك مسرحي؛ أما المؤثر الصوتي فهو إشارة صادرة من شخص آخر لتوجيه الإيقاع.",
     "reference": {
-      "article": "5.7(6)",
-      "page": "12"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.7(5)-(6)",
+      "page": "16"
     }
   },
   {
     "id": 86,
-    "arabic": "استعمال المؤثرات الصوتية لايعتبر من الأخطاء.",
+    "arabic": "استعمال المؤثرات الصوتية لا يعتبر من الأخطاء.",
     "english": "The use of audible cues is not considered a foul.",
     "type": "boolean",
     "options": [
@@ -1455,15 +1540,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "استخدام المؤثرات الصوتية يعد خطأ جسيمًا.",
+    "explanation": "استخدام المؤثرات الصوتية الخارجية لتوجيه الإيقاع يعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(5)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 87,
-    "arabic": "التنفس الغير صحيح لايعتبر من المؤثرات الصوتية.",
+    "arabic": "التنفس غير الصحيح لا يعتبر من المؤثرات الصوتية.",
     "english": "Inappropriate exhalation is not an audible cue.",
     "type": "boolean",
     "options": [
@@ -1472,15 +1558,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "الزفير غير المناسب مصنف كحركة مسرحية وليس مؤثرًا صوتيًا.",
+    "explanation": "الزفير غير المناسب مصنف ضمن السلوكيات المسرحية، وليس ضمن المؤثرات الصوتية الخارجية الصادرة من شخص آخر.",
     "reference": {
-      "article": "5.7(6)",
-      "page": "12"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.7(5)-(6)",
+      "page": "16"
     }
   },
   {
     "id": 88,
-    "arabic": "الفشل فى أداء الدفاع بشكل كامل أواللكم خارج الهدف يعتبر من الأخطاء.",
+    "arabic": "الفشل في أداء الدفاع بشكل كامل أو اللكم خارج الهدف يعتبر من الأخطاء.",
     "english": "Failure to fully execute a block or punching off target is considered a foul.",
     "type": "boolean",
     "options": [
@@ -1489,15 +1576,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "عدم إكمال الدفاع أو اللكم خارج الهدف يعد خطأ.",
+    "explanation": "عدم إكمال الصد أو توجيه اللكمة بعيدًا عن الهدف مثالان صريحان للحركة الخاطئة أو غير المكتملة.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(3)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 89,
-    "arabic": "إحداث إصابة خلال أداء البونكاى نتيجة لقلة التحكم فى التكنيكات مسموح به.",
+    "arabic": "إحداث إصابة خلال أداء البونكاي نتيجة لقلة التحكم فى التكنيكات مسموح به.",
     "english": "Causing injury by lack of controlled technique during BUNKAI is allowed.",
     "type": "boolean",
     "options": [
@@ -1506,10 +1594,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "لا يسمح بإحداث إصابة بسبب ضعف التحكم في البونكاي؛ بل يعد ذلك خطأ.",
+    "explanation": "إحداث إصابة بسبب ضعف التحكم في البونكاي غير مسموح ويعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(10)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
@@ -1523,15 +1612,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يجب أن يظهر أعضاء الفريق الكفاءة في جميع جوانب الكاتا إلى جانب التزامن.",
+    "explanation": "يجب أن يظهر أعضاء الفريق الكفاءة في جميع جوانب الأداء، إضافة إلى التزامن.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.5.3",
-      "page": "7"
+      "page": "9"
     }
   },
   {
     "id": 91,
-    "arabic": "الأوامر لبدء أو توقف الأداء ستؤخذ فى الإعتبار عند القضاة عند الوصول لقرار.",
+    "arabic": "الأوامر لبدء الأداء أو إيقافه ستؤخذ في اعتبار القضاة عند الوصول إلى القرار.",
     "english": "Commands to start and stop the performance will be taken into account by the Judges when arriving at a decision.",
     "type": "boolean",
     "options": [
@@ -1540,15 +1630,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "أوامر بدء الأداء أو إيقافه تؤخذ في الاعتبار بوصفها مؤثرات صوتية.",
+    "explanation": "الأوامر الصوتية لبداية الأداء أو إيقافه من عضو الفريق تُؤخذ كمؤثرات صوتية خارجية وتؤثر في التقييم.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(5)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 92,
-    "arabic": "إنها مسؤولية رئيس الإتحاد الوطنى التأكد من أن الكاتا المسجلة عند منضدة التسجيل مناسبة لهذا الدور تحديدا.",
+    "arabic": "إنها مسؤولية رئيس الاتحاد الوطنى التأكد من أن الكاتا المسجلة عند منضدة التسجيل مناسبة لهذا الدور تحديدا.",
     "english": "It is the responsibility of the President of the National Federation to ensure that the Kata as notified to the score table is appropriate for that particular round.",
     "type": "boolean",
     "options": [
@@ -1557,10 +1648,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "المسؤولية تقع على المدرب أو اللاعب/الفريق، وليست على رئيس الاتحاد الوطني.",
+    "explanation": "المسؤولية تقع على المدرب، أو اللاعب/الفريق في غياب المدرب، وليست على رئيس الاتحاد الوطني.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "6.2",
-      "page": "14"
+      "page": "19"
     }
   },
   {
@@ -1574,10 +1666,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "بعد السقوط في البونكاي يجب الاعتدال على ركبة واحدة أو الوقوف خلال ثانيتين.",
+    "explanation": "بعد إسقاط اللاعب في البونكاي يجب أن يرتفع إلى ركبة واحدة أو يقف خلال ثانيتين.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "3.5.8",
-      "page": "8"
+      "page": "9"
     }
   },
   {
@@ -1591,15 +1684,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "حذف أو إضافة الحركات أو تغيير الكاتا جذريًا عن أصلها يؤدي إلى الإقصاء.",
+    "explanation": "حذف أو إضافة حركات أو تغيير الأداء بصورة جوهرية عن الأصل يؤدي إلى الإقصاء.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(5)",
-      "page": "12"
+      "page": "17"
     }
   },
   {
     "id": 95,
-    "arabic": "الإحتفال الزائد أو أداء التعبير السياسي أو الديني يعتبر من حالات الإقصاء فى الكوميتيه ولكن لايعتبر كذلك فى الكاتا.",
+    "arabic": "الاحتفال الزائد أو أداء تعبير سياسي أو ديني يعتبر من حالات الإقصاء في الكوميتيه، ولكنه لا يعتبر كذلك في الكاتا.",
     "english": "Excessive celebration and political or religious demonstrations is considered as disqualification for kumite but not for Kata.",
     "type": "boolean",
     "options": [
@@ -1608,10 +1702,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الاحتفال المفرط أو التعبيرات السياسية والدينية قد تستوجب إجراءً أو إقصاءً في الكاتا أيضًا، فلا يصح استثناؤها مطلقًا.",
+    "explanation": "الاحتفال الزائد والتعبيرات السياسية أو الدينية ممنوعة في الكاتا، لكنها تستوجب غرامة وفق النص وليست قاعدة تفريق تقول إنها إقصاء في الكوميتيه فقط.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.9.1",
-      "page": "13"
+      "page": "17"
     }
   },
   {
@@ -1625,10 +1720,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "ينتظر اللاعب على البساط حتى إعلان التقييم بعد انتهاء الأداء.",
+    "explanation": "بعد نهاية الأداء يعود اللاعب إلى نهاية منطقة المنافسة وينتظر إعلان الفائز.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "6.10",
-      "page": "14"
+      "page": "19"
     }
   },
   {
@@ -1642,15 +1738,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يمكن اختيار أي كاتا من القائمة الرسمية مع مراعاة قواعد التكرار الخاصة بالدور.",
+    "explanation": "يختار اللاعب أي كاتا من القائمة الرسمية، بشرط مراعاة قواعد الإعلان والتكرار الخاصة بكل دور.",
     "reference": {
-      "article": "5.1.1; 5.2.3",
-      "page": "10-11"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.1.1, 5.2.3",
+      "page": "14"
     }
   },
   {
     "id": 98,
-    "arabic": "الفريق الذى لايؤدى التحية عند بداية ونهاية الأداء سيتم إقصاؤه.",
+    "arabic": "الفريق الذى لا يؤدي التحية عند بداية ونهاية الأداء سيتم إقصاؤه.",
     "english": "A team which does not perform the bow at the beginning and completion of the performance will be disqualified.",
     "type": "boolean",
     "options": [
@@ -1659,15 +1756,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "عدم التحية في بداية الأداء ونهايته يؤدي إلى الإقصاء.",
+    "explanation": "عدم أداء التحية في بداية الأداء أو نهايته يؤدي إلى الإقصاء.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.8(2)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
     "id": 99,
-    "arabic": "إستعمال الأسلحة والمعدات والأدوات التقليدية مسموح به.",
+    "arabic": "استعمال الأسلحة والمعدات والأدوات التقليدية مسموح به.",
     "english": "The use of traditional weapons, ancillary equipment or additional apparel is allowed.",
     "type": "boolean",
     "options": [
@@ -1676,10 +1774,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الأسلحة والمعدات الإضافية والملابس غير المعتمدة ممنوعة.",
+    "explanation": "لا يسمح بالأسلحة التقليدية أو المعدات المساعدة أو الملابس الإضافية ما لم تكن مصرحًا بها صراحة؛ المعدات غير المعتمدة ممنوعة.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "2.2.7",
-      "page": "5"
+      "page": "7"
     }
   },
   {
@@ -1693,10 +1792,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يقيم أداء الكاتا الفردي من تحية البداية حتى تحية النهاية.",
+    "explanation": "في الفردي يبدأ التقييم من تحية بدء الكاتا وينتهي بتحية نهاية الكاتا.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.3.1",
-      "page": "11"
+      "page": "14"
     }
   },
   {
@@ -1710,10 +1810,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "ارتخاء الحزام حتى يهبط عن الوركين يعد خطأ.",
+    "explanation": "ارتخاء الحزام إلى درجة اقترابه من الخروج عن الوركين يعد خطأ.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.7(8)",
-      "page": "12"
+      "page": "16"
     }
   },
   {
@@ -1727,15 +1828,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "ارتخاء الحزام بهذه الدرجة خطأ وليس حالة إقصاء.",
+    "explanation": "ارتخاء الحزام قرب خروجه عن الوركين خطأ فقط؛ الإقصاء يكون عند سقوط الحزام بالكامل.",
     "reference": {
-      "article": "5.7(8)",
-      "page": "12"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.7(8); 5.8(8)",
+      "page": "16-17"
     }
   },
   {
     "id": 103,
-    "arabic": "بعد أداء التحية يجب أن يقوم اللاعب بإعلان إسم الكاتا التى سيؤديها بوضوح وبعدها يبدأ الأداء.",
+    "arabic": "بعد أداء التحية يجب أن يقوم اللاعب بإعلان اسم الكاتا التى سيؤديها بوضوح وبعدها يبدأ الأداء.",
     "english": "After the bow the Athlete must clearly announce the name of the Kata that is to be performed and then start the performance.",
     "type": "boolean",
     "options": [
@@ -1746,13 +1848,14 @@
     "correctAnswerArabic": "صحيح",
     "explanation": "بعد التحية يجب إعلان اسم الكاتا بوضوح ثم بدء الأداء.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "6.7",
-      "page": "14"
+      "page": "19"
     }
   },
   {
     "id": 104,
-    "arabic": "هناك ۹ معايير فى كل تقييم للكاتا.",
+    "arabic": "هناك 9 معايير فى كل تقييم للكاتا.",
     "english": "There are 9 criteria in each Kata evaluation.",
     "type": "boolean",
     "options": [
@@ -1761,15 +1864,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "معايير تقييم الكاتا عشرة، وليست تسعة.",
+    "explanation": "عدد معايير تقييم الكاتا عشرة، وليس تسعة.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "5.6",
-      "page": "12"
+      "page": "15"
     }
   },
   {
     "id": 105,
-    "arabic": "بالرغم من أن اداء الإسقاط بحركة المقص (كانى بسامى) ممنوعة على الرقبة خلال أداء البونكاى فإن أداء المقص على الجسم مسموح به.",
+    "arabic": "بالرغم من أن أداء الإسقاط بحركة المقص (كاني بسامي) على منطقة الرقبة ممنوع أثناء البونكاي، فإن أداء المقص على الجسم مسموح به.",
     "english": "Although performing a scissor takedown technique (KANI BASAMI) to the neck area in performing BUNKAI is prohibited, a scissor takedown to the body is permitted.",
     "type": "boolean",
     "options": [
@@ -1778,15 +1882,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يحظر كاني باسامي حول الرقبة في البونكاي، ويجوز حول الجسم أو الساقين.",
+    "explanation": "يحظر Kani Basami على الرقبة أثناء البونكاي، بينما يسمح به على الجسم أو الساقين.",
     "reference": {
-      "article": "3.5.9",
-      "page": "8"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "3.5.9; 5.8(10)",
+      "page": "9, 17"
     }
   },
   {
     "id": 106,
-    "arabic": "اداء الإسقاط بحركة المقص (كانى بسامى) على الرقبة فى البونكاى غير ممنوعة.",
+    "arabic": "أداء الإسقاط بحركة المقص (كاني بسامي) على منطقة الرقبة في البونكاي غير ممنوع.",
     "english": "Performing a scissor takedown technique (KANI BASAMI) to the neck area in BUNKAI is not prohibited.",
     "type": "boolean",
     "options": [
@@ -1795,32 +1900,34 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "حركة كاني باسامي حول الرقبة ممنوعة في البونكاي.",
+    "explanation": "تنفيذ Kani Basami على منطقة الرقبة في البونكاي محظور ويؤدي إلى الإقصاء.",
     "reference": {
-      "article": "3.5.9",
-      "page": "8"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "3.5.9; 5.8(10)",
+      "page": "9, 17"
     }
   },
   {
     "id": 107,
-    "arabic": "يجب على القضاة إعتبار المؤثرات الصوتية كأخطاء خطيرة جدا أثناء تقييمهم لأداء الكاتا.",
+    "arabic": "يجب على القضاة اعتبار المؤثرات الصوتية أخطاء خطيرة جدًا أثناء تقييم أداء الكاتا.",
     "english": "Audible cues must be considered very serious fouls by the judges in their evaluation of the performance of the Kata.",
     "type": "boolean",
     "options": [
       "صحيح",
       "خطأ"
     ],
-    "correctAnswer": true,
-    "correctAnswerArabic": "صحيح",
-    "explanation": "المؤثرات الصوتية تعد أخطاء شديدة الجسامة في التقييم.",
+    "correctAnswer": false,
+    "correctAnswerArabic": "خطأ",
+    "explanation": "في قانون 2026 تُعد المؤثرات الصوتية الخارجية خطأ، أما وصف «خطأ خطير جدًا» فمخصص للسلوكيات المسرحية مثل خبط الأرض ولطم الجسم أو البدلة والزفير غير المناسب.",
     "reference": {
-      "article": "5.7(5)",
-      "page": "12"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "5.7(5)-(6)",
+      "page": "16"
     }
   },
   {
     "id": 108,
-    "arabic": "يمكن أن يقدم المدرب الإعتراض إلى ممثل لجنة الإعتراضات.",
+    "arabic": "يمكن للمدرب تقديم الاعتراض إلى ممثل لجنة الاستئناف.",
     "english": "The protest can be submitted to a representative of the Appeals Jury by the coach.",
     "type": "boolean",
     "options": [
@@ -1829,15 +1936,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "يقدم المدرب الاعتراض إلى مدير البساط/المسؤول المختص، وليس مباشرة إلى ممثل لجنة الاعتراضات.",
+    "explanation": "المدرب أو ممثل الاتحاد يسلم الاحتجاج إلى مدير البساط؛ ومدير البساط هو الذي يقدمه إلى ممثل لجنة الاستئناف.",
     "reference": {
-      "article": "7.1.5-7.1.7",
-      "page": "15"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "7.1.5, 7.1.10",
+      "page": "20"
     }
   },
   {
     "id": 109,
-    "arabic": "إنها مسؤولية مدير البساط إستلام الإعتراض لتتجمع لجنة الإعتراضات وإيداع رسم الإعتراض لدى الإتحاد الدولى للكاراتيه إذا تم رفض الإعتراض.",
+    "arabic": "تقع على مدير البساط الذي يتسلم الاعتراض مسؤولية جمع لجنة الاستئناف وإيداع رسم الاعتراض لدى الاتحاد الدولي للكاراتيه إذا رُفض الاعتراض.",
     "english": "It is the responsibility of the Tatami Manager receiving the protest to gather the Appeals Jury and deposit the protest sum with WKF for any declined protest.",
     "type": "boolean",
     "options": [
@@ -1846,15 +1954,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يتولى مدير البساط استلام الاعتراض وجمع لجنة الاعتراضات وإجراءات الرسم عند رفضه.",
+    "explanation": "مدير البساط الذي يتلقى الاحتجاج مسؤول عن جمع لجنة الاستئناف وإيداع قيمة الاحتجاج لدى WKF إذا رُفض.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "7.3.1",
-      "page": "15"
+      "page": "21"
     }
   },
   {
     "id": 110,
-    "arabic": "كل عضو من أعضاء لجنة الإعتراضات الثلاثة ملزم بإعطاء رأيه فى صحة الإعتراض. الإمتناع عن القرار غير مقبول.",
+    "arabic": "كل عضو من أعضاء لجنة الاستئناف الثلاثة ملزم بإعطاء رأيه في صحة الاعتراض، ولا يُقبل الامتناع عن القرار.",
     "english": "Each of the three members of Appeal Jury is obliged to give his/her verdict as to the validity of the protest. Abstentions are not acceptable.",
     "type": "boolean",
     "options": [
@@ -1863,10 +1972,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "كل عضو من أعضاء لجنة الاعتراضات الثلاثة ملزم بالتصويت ولا يسمح بالامتناع.",
+    "explanation": "كل عضو من الأعضاء الثلاثة ملزم بإصدار حكمه في صحة الاحتجاج، ولا يسمح بالامتناع.",
     "reference": {
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
       "article": "7.3.3",
-      "page": "16"
+      "page": "21"
     }
   },
   {
@@ -1880,15 +1990,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الإعلانات على مسند ظهر الكرسي المتحرك محظورة.",
+    "explanation": "يحظر وضع شعارات الرعاة أو الإعلانات على مسند ظهر الكرسي المتحرك؛ يسمح بالإعلان على العجلات الرئيسية وفق الضوابط.",
     "reference": {
-      "article": "Para-Karate 4.6.22",
-      "page": "17"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "4.6.8, 4.6.11",
+      "page": "14"
     }
   },
   {
     "id": 112,
-    "arabic": "إذا تم قبول الإعتراض فستقوم لجنة الإعتراضات بتكليف أحد أعضائها بإبلاغ المعترض شفويا بقبول الإعتراض.",
+    "arabic": "إذا تم قبول الاعتراض فستكلف لجنة الاستئناف أحد أعضائها بإبلاغ مقدم الاعتراض شفهيًا بقبوله.",
     "english": "If the protest is accepted, the Appeals Jury will appoint one of its members who will verbally notify the protester that the protest has been accepted.",
     "type": "boolean",
     "options": [
@@ -1897,32 +2008,34 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "عند قبول الاعتراض تكلف اللجنة أحد أعضائها بإبلاغ المعترض شفهيًا.",
+    "explanation": "عند قبول الاعتراض تعيّن لجنة الاستئناف أحد أعضائها لإبلاغ مقدم الاعتراض شفهيًا بقبوله.",
     "reference": {
-      "article": "7.4.2",
-      "page": "16"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "9.4.2",
+      "page": "29"
     }
   },
   {
     "id": 113,
-    "arabic": "يوجد ثلاثة أقسام عامة فى منافسات الكاراتيه لذوى الهمم: الإعاقة البصرية والإعاقة الذهنية ومستخدمى الكرسي المتحرك.",
-    "english": "There are three general Categories in Para-Karate competitions: Visually-Impaired, Intellectually- Impaired and Wheelchair Users.",
+    "arabic": "توجد ثلاثة أقسام عامة في منافسات الكاراتيه لذوي الهمم: الإعاقة البصرية، والإعاقة الذهنية، ومستخدمو الكراسي المتحركة.",
+    "english": "There are three general Categories in Para-Karate competitions: Visually-Impaired, Intellectually-Impaired and Wheelchair Users.",
     "type": "boolean",
     "options": [
       "صحيح",
       "خطأ"
     ],
-    "correctAnswer": true,
-    "correctAnswerArabic": "صحيح",
-    "explanation": "الفئات العامة للبارا-كاراتيه هي الإعاقة البصرية والإعاقة الذهنية والإعاقة البدنية لمستخدمي الكراسي المتحركة.",
+    "correctAnswer": false,
+    "correctAnswerArabic": "خطأ",
+    "explanation": "الفئات الرسمية في قانون 2026 هي الإعاقة البصرية K10، والإعاقة الذهنية K21 وK22، والإعاقة البدنية K30. لذلك تسمية الفئة الثالثة في العبارة بـ«مستخدمي الكراسي المتحركة» بدل الاسم الرسمي «الإعاقة البدنية» تجعلها غير دقيقة.",
     "reference": {
-      "article": "Para-Karate 2.1.1",
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "2.1.1",
       "page": "5"
     }
   },
   {
     "id": 114,
-    "arabic": "فى منافسات ذوي الهمم الأطراف الصناعية والعصى والعكازات والأدوات الأخرى المستخدمة للدعم الجسدى مسموح بها فى منافسات الكاراتيه لذوى الهمم.",
+    "arabic": "في منافسات ذوي الهمم، الأطراف الصناعية والعصي والعكازات والأدوات الأخرى المستخدمة للدعم الجسدي مسموح بها.",
     "english": "In Para-Karate prostheses, canes, crutches, and other equipment used for physical support are allowed in Para-Karate competitions.",
     "type": "boolean",
     "options": [
@@ -1931,15 +2044,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الأطراف الصناعية والعصي والعكازات وأدوات الدعم الجسدي غير مسموح بها أثناء المنافسة.",
+    "explanation": "الأطراف الصناعية -عدا العين- والعصي والعكازات وأدوات الدعم البدني الأخرى غير مسموح بها في المنافسة والتصنيف.",
     "reference": {
-      "article": "Para-Karate 4.4.2-4.4.3",
-      "page": "14"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "4.4.4-4.4.5",
+      "page": "11"
     }
   },
   {
     "id": 115,
-    "arabic": "اللاعبين الذين تم تصنيف إعاقتهم أنها غير مؤهلة للمنافسة أو الذين لاعتبرون جديرين بالمنافسة أو الذين انتهكوا قوانين المنافسات هم جميعا غير مؤهلين للمنافسة فى منافسات الكاراتيه لذوى الهمم.",
+    "arabic": "اللاعبون الذين صُنفت إعاقتهم على أنها غير مؤهلة، أو الذين اعتُبروا غير ممتثلين أو مخالفين لقواعد المنافسة، غير مؤهلين للمشاركة في منافسات البارا كاراتيه التابعة للاتحاد الدولي للكاراتيه.",
     "english": "Those Athletes whose disabilities have been classified as Ineligible or who have been considered non-compliant or in violation of competition rules are non-eligible to compete in WKF Para-Karate.",
     "type": "boolean",
     "options": [
@@ -1948,10 +2062,11 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "من صنفت إعاقته غير مؤهلة أو خالف متطلبات الأهلية لا يحق له المنافسة.",
+    "explanation": "الأهلية للمنافسة تتطلب استيفاء متطلبات التصنيف والالتزام بالقواعد؛ والتصنيف غير المؤهل أو عدم التعاون المتعمد مع التصنيف أو مخالفة القواعد المؤثرة يمنع المشاركة أو يؤدي إلى الاستبعاد.",
     "reference": {
-      "article": "Para-Karate 2.1.1-2.2",
-      "page": "5-6"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "Introduction; 1.1-1.2; 7.9(12)",
+      "page": "3-4, 23"
     }
   },
   {
@@ -1963,17 +2078,18 @@
       "صحيح",
       "خطأ"
     ],
-    "correctAnswer": true,
-    "correctAnswerArabic": "صحيح",
-    "explanation": "القضاة يقيمون أداء الكاتا، أما أثر الإعاقة ونقاط التعويض فتحددها لجنة التصنيف.",
+    "correctAnswer": false,
+    "correctAnswerArabic": "خطأ",
+    "explanation": "القضاة يقيّمون أداء الكاتا وفق المعايير، أما أثر الإعاقة ودرجة التعويض فتحددها لجنة التصنيف وتضاف لاحقًا إلى درجات القضاة.",
     "reference": {
-      "article": "Para-Karate 6.1; 7.4.2",
-      "page": "24-26"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "2.1.4; 7.4.2; 7.6",
+      "page": "5, 21-22"
     }
   },
   {
     "id": 117,
-    "arabic": "منافسات الكاراتيه لذوى الهمم تتكون منافسات الكاتا والكوميتيه.",
+    "arabic": "تتكون منافسات الكاراتيه لذوي الهمم من منافسات الكاتا والكوميتيه معًا.",
     "english": "Para-Karate competitions consist of both Kata and Kumite.",
     "type": "boolean",
     "options": [
@@ -1982,15 +2098,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "منافسات البارا-كاراتيه المعنية تقتصر على الكاتا الفردي ولا تشمل الكوميتيه.",
+    "explanation": "منافسات البارا كاراتيه وفق هذا القانون تشمل الكاتا الفردي فقط، وليس الكوميتيه.",
     "reference": {
-      "article": "Para-Karate 2.1.1",
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "2.1.1",
       "page": "5"
     }
   },
   {
     "id": 118,
-    "arabic": "الكراسي المتحركة المزودة بعجلات ضد الإنقلاب مسموح بها فى منافسات كاراتيه ذوى الهمم.",
+    "arabic": "الكراسي المتحركة المزودة بعجلات ضد الإنقلاب مسموح بها فى منافسات كاراتيه ذوي الهمم.",
     "english": "Wheelchairs with anti-tip wheels are allowed in Para-Karate competitions.",
     "type": "boolean",
     "options": [
@@ -1999,32 +2116,34 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يسمح بوسائل منع انقلاب الكرسي المتحرك المعتمدة لأغراض السلامة.",
+    "explanation": "يسمح بتركيب عجلة أو عجلتين خلفيتين مانعتين للانقلاب وفق المواصفات الفنية المحددة.",
     "reference": {
-      "article": "Para-Karate 4.6.12",
-      "page": "16"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "4.6.7",
+      "page": "13"
     }
   },
   {
     "id": 119,
-    "arabic": "التصنيف فى كاراتيه ذوى الهمم يتكون من نظام التعويض عن طريق نقطة إضافية ويعتمد على تأثير الإعاقة الخاصة بكل لاعب على أدائه للكاتا.",
+    "arabic": "يتكون التصنيف في البارا كاراتيه من تعويض بنقاط إضافية يعتمد على تأثير إعاقة اللاعب الخاصة في أدائه للكاتا.",
     "english": "Classification in Para-Karate consists of extra point compensation depending on the influence of the particular impairment when performing the Kata.",
     "type": "boolean",
     "options": [
       "صحيح",
       "خطأ"
     ],
-    "correctAnswer": true,
-    "correctAnswerArabic": "صحيح",
-    "explanation": "التصنيف يحدد نقاط تعويض إضافية بحسب أثر الإعاقة على أداء الكاتا.",
+    "correctAnswer": false,
+    "correctAnswerArabic": "خطأ",
+    "explanation": "درجة التعويض لا تُستخدم في جميع فئات البارا كاراتيه؛ فهي مخصصة للفئتين K10 وK30 فقط، بينما لا تحصل الفئتان K21 وK22 على درجة تعويض. لذلك التعميم الوارد في العبارة خطأ.",
     "reference": {
-      "article": "Para-Karate 2.1.4",
-      "page": "5"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "2.1.4; 2.2; 7.4.2",
+      "page": "5, 21"
     }
   },
   {
     "id": 120,
-    "arabic": "فى منافسات ذوي الهمم الوثائق التشخيصية الطبية التى تثبت أهلية إعاقة اللاعب بالإضافة إلى الاختبارات الوظيفية فى المنافسة هى وسائل لتقديم تصنيف أكثر دقة للاعبين.",
+    "arabic": "في منافسات ذوي الهمم، تثبت نماذج التشخيص الطبي أهلية إعاقة اللاعب، وتُستخدم مع الاختبارات الوظيفية في المنافسة لتقديم تصنيف أدق للاعب.",
     "english": "In Para-Karate, Medical Diagnostic Forms prove the eligibility of the Athlete’s impairment and are, together with functional testing at the competition, a tool to provide a more accurate classification of the Athlete.",
     "type": "boolean",
     "options": [
@@ -2033,15 +2152,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "نماذج التشخيص الطبي والاختبارات/التقييمات الوظيفية تستخدم لإثبات الأهلية ودقة التصنيف.",
+    "explanation": "النماذج الطبية تثبت طبيعة الإعاقة المؤهلة، وتستخدم مع التقييم الوظيفي ضمن عملية التصنيف للوصول إلى فئة رياضية أدق؛ وتفاصيل الإجراء تحكمها قواعد تصنيف البارا كاراتيه.",
     "reference": {
-      "article": "Para-Karate Classification Rules 2.1-2.2",
-      "page": "5"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "Introduction; 2.1.2-2.1.4 (Classification)",
+      "page": "3, 5"
     }
   },
   {
     "id": 121,
-    "arabic": "مسموح لكل لاعبى منافسات الكاراتيه لذوى الهمم إرتداء حذاء رياضى أبيض.",
+    "arabic": "يسمح لجميع لاعبي منافسات الكاراتيه لذوي الهمم بارتداء حذاء رياضي أبيض.",
     "english": "All Para Karate competitors are allowed to wear white sport shoes.",
     "type": "boolean",
     "options": [
@@ -2050,15 +2170,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "لا يسمح لجميع لاعبي البارا-كاراتيه بالحذاء الرياضي الأبيض على إطلاقه.",
+    "explanation": "لا يوجد إذن عام لكل لاعبي البارا كاراتيه بارتداء أحذية رياضية بيضاء؛ الزي والمعدات المسموحة ترتبط بالفئة والتصنيف والموافقة المسبقة.",
     "reference": {
-      "article": "Para-Karate 4.4.1",
-      "page": "14"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "4.2, 4.4",
+      "page": "9-11"
     }
   },
   {
     "id": 122,
-    "arabic": "فى منافسات ذوي الهمم فى حالة حدوث اختبارات تصنيف إضافية، كشف عن المنشطات، حريق أو أى سبب للإخلاء الطارئ فالمدرب الوطني هو المسؤل المباشر عن الإخلاء الآمن للاعبين.",
+    "arabic": "فى منافسات ذوي الهمم فى حالة حدوث اختبارات تصنيف إضافية، كشف عن المنشطات، حريق أو أى سبب للإخلاء الطارئ فالمدرب الوطني هو المسؤول المباشر عن الإخلاء الآمن للاعبين.",
     "english": "In Para-Karate, in case of additional Classification testing, Doping Control, fire or other need for emergency evacuation, the national coaches are directly responsible for safe removal of the Athletes.",
     "type": "boolean",
     "options": [
@@ -2067,15 +2188,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "المدربون الوطنيون مسؤولون مباشرة عن الإخلاء الآمن للاعبين في حالات الطوارئ المذكورة.",
+    "explanation": "في الاختبارات الإضافية للتصنيف أو فحص المنشطات أو الحريق أو أي إخلاء طارئ، يكون المدربون الوطنيون مسؤولين مباشرة عن الإخراج الآمن للاعبين.",
     "reference": {
-      "article": "Para-Karate 4.8.5",
-      "page": "19"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "4.8.5",
+      "page": "15"
     }
   },
   {
     "id": 123,
-    "arabic": "فى منافسات ذوي الهمم اللاعبين متحدى الإعاقة الذهنية يمكن لهم أداء نفس الكاتا فى كل دور.",
+    "arabic": "في منافسات ذوي الهمم، يمكن للاعبي فئة الإعاقة الذهنية أداء الكاتا نفسها في كل دور.",
     "english": "In Para-Karate, contestants from the Intellectually Impaired category may perform the same Kata in each round.",
     "type": "boolean",
     "options": [
@@ -2084,15 +2206,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يسمح لفئتي الإعاقة الذهنية K21 وK22 بتكرار الكاتا نفسها في كل دور.",
+    "explanation": "يسمح للاعبي الإعاقة الذهنية في الفئتين K21 وK22 بأداء الكاتا نفسها في كل دور.",
     "reference": {
-      "article": "Para-Karate 7.2.2",
-      "page": "25"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "7.2.2",
+      "page": "21"
     }
   },
   {
     "id": 124,
-    "arabic": "غير مسموح لحيوانات الخدمة المدربة والمعتمدة لكشف الحالات المرضية المهددة للحياة أن تكون على الحافة الخارجية لمنطقة المنافسات فى منافسات ذوي الهمم.",
+    "arabic": "لا يسمح لحيوانات الخدمة المدربة والمعتمدة لكشف الحالات المهددة للحياة بالبقاء عند الحافة الخارجية لمنطقة المنافسات في البارا كاراتيه.",
     "english": "Service animals trained and certified to detect life-threatening conditions are not allowed at the external perimeter of the competition area in Para-Karate.",
     "type": "boolean",
     "options": [
@@ -2101,15 +2224,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "حيوانات الخدمة المعتمدة لكشف الحالات المهددة للحياة مسموح بها عند المحيط الخارجي، وليس داخل منطقة الأداء.",
+    "explanation": "يسمح لحيوانات الخدمة الطبية المدربة والمعتمدة لاكتشاف الحالات المهددة للحياة بالبقاء عند المحيط الخارجي لمنطقة المنافسة، لكنها لا تدخل منطقة المنافسة.",
     "reference": {
-      "article": "Para-Karate 4.7.2",
-      "page": "18"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "4.7.4",
+      "page": "14"
     }
   },
   {
     "id": 125,
-    "arabic": "يجب أن تقوم لجنة الإعتراضات بعمل تقرير حالة بسيط عن الإعتراض تصف فيه بدقة ماتوصلت إليه وسبب أو أسباب قبول أو رفض الإعتراض.",
+    "arabic": "يجب على لجنة الاستئناف إعداد تقرير بسيط عن واقعة الاعتراض، يصف ما توصلت إليه ويذكر أسباب قبول الاعتراض أو رفضه.",
     "english": "The Appeals Jury must elaborate a simple protest incident report, describing their findings and state their reason(s) for accepting or rejecting the protest.",
     "type": "boolean",
     "options": [
@@ -2118,15 +2242,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "يجب على لجنة الاعتراضات إعداد تقرير موجز يوضح النتائج وأسباب القبول أو الرفض.",
+    "explanation": "يجب على لجنة الاستئناف إعداد تقرير بسيط عن الواقعة يوضح ما توصلت إليه وأسباب قبول الاعتراض أو رفضه.",
     "reference": {
-      "article": "Para-Karate 9.5.1",
-      "page": "34"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "9.5.1",
+      "page": "30"
     }
   },
   {
     "id": 126,
-    "arabic": "هناك ۱۰۰ كاتا فى قائمة الكاتا الرسمية.",
+    "arabic": "توجد 100 كاتا في قائمة الكاتا الرسمية.",
     "english": "There is 100 Kata on the official Kata list.",
     "type": "boolean",
     "options": [
@@ -2135,15 +2260,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "القائمة الرسمية الحالية تضم 102 كاتا، وليس 100.",
+    "explanation": "القائمة الرسمية في ملحق 1 تحتوي على 102 كاتا، وليست 100.",
     "reference": {
-      "article": "Para-Karate Appendix 1",
-      "page": "37"
+      "rulebook": "WKF Kata Competition Rules 2026 (English)",
+      "article": "Appendix 1: Official Kata List",
+      "page": "27"
     }
   },
   {
     "id": 127,
-    "arabic": "كسر التعادلات فى منافسات ذوي الهمم ستتبع قانون الاتحاد الدولى للكاراتيه لمنافسات الكاتا.",
+    "arabic": "كسر التعادل في منافسات ذوي الهمم سيتبع قانون الاتحاد الدولي للكاراتيه لمنافسات الكاتا.",
     "english": "Resolution for ties in Para-Karate will follow the WKF Kata Competition Rules.",
     "type": "boolean",
     "options": [
@@ -2152,10 +2278,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "للبارا-كاراتيه ترتيب خاص لكسر التعادل، ولا يطبق قانون الكاتا العام وحده كما ورد في العبارة.",
+    "explanation": "قانون البارا كاراتيه 2026 يضع خطوات مستقلة ومحددة لكسر التعادل في المادة 7.7، لذلك لا يكتفي بإحالة عامة إلى قانون الكاتا العادي.",
     "reference": {
-      "article": "Para-Karate 7.7",
-      "page": "27"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "7.7",
+      "page": "22"
     }
   },
   {
@@ -2169,15 +2296,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "الحيوانات العلاجية أو حيوانات الدعم العاطفي غير مسموح بها في المنطقة أو محيطها.",
+    "explanation": "حيوانات العلاج أو الدعم العاطفي والحيوانات الأليفة غير مسموح بها في منطقة المنافسة أو محيطها.",
     "reference": {
-      "article": "Para-Karate 4.7.3",
-      "page": "18"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "4.7.5",
+      "page": "14"
     }
   },
   {
     "id": 129,
-    "arabic": "فى منافسات ذوي الهمم مسموح للاعبين متحدى الإعاقة البصرية إرتداء أربطة عين عليها شعارات أو علامات من الرعاة الرسميين أو من المصنعين.",
+    "arabic": "في منافسات ذوي الهمم يسمح للاعبي فئة الإعاقة البصرية بارتداء عصابات عين عليها شعارات أو علامات للرعاة أو المصنعين.",
     "english": "In Para-Karate, it is allowed for Athletes of Visually Impaired Classes to wear blindfolds with logos or markings from sponsors or manufacturers.",
     "type": "boolean",
     "options": [
@@ -2186,15 +2314,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "عصابة العين يجب أن تكون داكنة وبسيطة ومن دون شعارات أو علامات.",
+    "explanation": "يجب أن تكون عصابة العين داكنة وغير لافتة، ولا يجوز أن تحمل شعارات أو علامات للرعاة.",
     "reference": {
-      "article": "Para-Karate 4.5.2",
-      "page": "14"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "4.5.4",
+      "page": "12"
     }
   },
   {
     "id": 130,
-    "arabic": "الأحزمة التى تثبت أرجل اللاعبين فى الكراسي المتحركة يجب أن تكون بيضاء اللون وبدون أى شعار.",
+    "arabic": "يجب أن تكون الأحزمة المستخدمة لتثبيت أرجل لاعبي الكراسي المتحركة بيضاء اللون ومن دون أي شعار.",
     "english": "The straps to fix the legs of wheelchair Athletes in Para-Karate must be of white color and without logos.",
     "type": "boolean",
     "options": [
@@ -2203,15 +2332,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "أحزمة تثبيت أرجل مستخدمي الكراسي يجب أن تكون بيضاء ومن دون شعارات.",
+    "explanation": "أحزمة تثبيت أرجل لاعبي الكراسي المتحركة مسموحة بشرط أن تكون بيضاء وخالية من الشعارات وغير مطاطية.",
     "reference": {
-      "article": "Para-Karate 4.6.7",
-      "page": "15"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "4.6.6",
+      "page": "13"
     }
   },
   {
     "id": 131,
-    "arabic": "فى منافسات ذوي الهمم نظام التعويض باستخدام نقاط تعويضية يجب أن يعطيه طاقم القضاة لتأثير إعاقة اللاعب الخاصة به.",
+    "arabic": "في منافسات ذوي الهمم، يجب أن يمنح طاقم القضاة نظام التعويض بالنقاط الإضافية وفق تأثير إعاقة اللاعب الخاصة.",
     "english": "In Para-Karate, score compensation system by means of Extra Points, must be given by the judging panel to the influence of his or her particular impairment.",
     "type": "boolean",
     "options": [
@@ -2220,15 +2350,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "نقاط التعويض تصدرها لجنة التصنيف، وليست من تقدير طاقم القضاة.",
+    "explanation": "درجة التعويض تصدر من لجنة التصنيف، ثم تضاف إلى درجات القضاة؛ ولا يمنحها طاقم القضاة.",
     "reference": {
-      "article": "Para-Karate 7.4.2",
-      "page": "26"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "2.1.4; 7.4.2",
+      "page": "5, 21"
     }
   },
   {
     "id": 132,
-    "arabic": "هناك ثلاثة أقسام رياضية فى منافسات الكاتا الفردي لذوى الهمم.",
+    "arabic": "توجد ثلاث فئات رياضية في منافسات الكاتا الفردي لذوي الهمم.",
     "english": "There are three Sport Classes in Individual Para-Karate Kata Competition.",
     "type": "boolean",
     "options": [
@@ -2237,15 +2368,16 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "المنافسة الفردية تضم أربع فئات رياضية K10 وK21 وK22 وK30، وليست ثلاثًا.",
+    "explanation": "توجد أربع فئات رياضية فردية في البارا كاراتيه: K10 وK21 وK22 وK30، وليست ثلاثًا.",
     "reference": {
-      "article": "Para-Karate 2.1.1-2.2",
-      "page": "5-6"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "2.1.1; 2.2",
+      "page": "5"
     }
   },
   {
     "id": 133,
-    "arabic": "منافسات اللاعبين متحدي الإعاقة البصرية تنقسم إلى فئتين.",
+    "arabic": "تنقسم منافسات اللاعبين ذوي الإعاقة البصرية إلى فئتين.",
     "english": "Visually Impaired Athletes competition is divided in two categories.",
     "type": "boolean",
     "options": [
@@ -2254,32 +2386,34 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "فئة الإعاقة البصرية الرسمية هي K10 واحدة، وليست مقسمة إلى فئتين في المنافسات الرسمية.",
+    "explanation": "الإعاقة البصرية في منافسات WKF الحالية لها فئة رياضية واحدة هي K10، وليست مقسمة إلى فئتين.",
     "reference": {
-      "article": "Para-Karate 2.1.1",
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "2.1.1; 2.2",
       "page": "5"
     }
   },
   {
     "id": 134,
-    "arabic": "الأقسام الرياضية للناشئين والأشبال موصى بها لتطوير كاراتيه ذوى الهمم.",
+    "arabic": "الفئات الرياضية للناشئين والأشبال موصى بها لتطوير البارا كاراتيه.",
     "english": "Juniors/cadets Sport Classes are recommended for Para-Karate development.",
     "type": "boolean",
     "options": [
       "صحيح",
       "خطأ"
     ],
-    "correctAnswer": true,
-    "correctAnswerArabic": "صحيح",
-    "explanation": "توصي قواعد تطوير البارا-كاراتيه بفئات للناشئين والأشبال على المستوى التطويري.",
+    "correctAnswer": false,
+    "correctAnswerArabic": "خطأ",
+    "explanation": "قانون 2026 ينص على أن بطولة العالم للبارا كاراتيه تُقام لفئات الكبار فقط وبحد أدنى 16 سنة، ولا يتضمن توصية بفئات الناشئين أو الأشبال كما وردت في نسخ أقدم.",
     "reference": {
-      "article": "Para-Karate 2.3.2",
-      "page": "5"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "2.3.2",
+      "page": "6"
     }
   },
   {
     "id": 135,
-    "arabic": "فى منافسات ذوي الهمم أربطة العين إجبارية لكل لاعبي متحدى الإعاقة البصرية أثناء الأداء.",
+    "arabic": "في منافسات ذوي الهمم، عصابات العين إجبارية لجميع لاعبي الإعاقة البصرية أثناء الأداء.",
     "english": "In Para-Karate competitions, blindfolds are required for all Visually Impaired Athletes during the performance.",
     "type": "boolean",
     "options": [
@@ -2288,15 +2422,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "عصابة العين إلزامية لجميع لاعبي فئة الإعاقة البصرية أثناء الأداء.",
+    "explanation": "ارتداء عصابة عين تحجب الرؤية بالكامل إلزامي لجميع لاعبي فئة الإعاقة البصرية K10 أثناء أداء الكاتا.",
     "reference": {
-      "article": "Para-Karate 2.2; 4.5.1",
-      "page": "6, 14"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "2.2 (K10); 4.5.3",
+      "page": "5, 12"
     }
   },
   {
     "id": 136,
-    "arabic": "سيؤدى لاعبوا متحدى الإعاقة الذهنية الكاتا فى منافسات ذوي الهمم من وضع الوقوف.",
+    "arabic": "يؤدي لاعبو الإعاقة الذهنية الكاتا في منافسات ذوي الهمم من وضع الوقوف.",
     "english": "Intellectual impaired Athletes, in Para-Karate, will perform the Kata standing up.",
     "type": "boolean",
     "options": [
@@ -2305,15 +2440,16 @@
     ],
     "correctAnswer": true,
     "correctAnswerArabic": "صحيح",
-    "explanation": "لاعبو الإعاقة الذهنية يؤدون الكاتا من وضع الوقوف.",
+    "explanation": "لاعبو فئتي الإعاقة الذهنية K21 وK22 يؤدون الكاتا من وضع الوقوف.",
     "reference": {
-      "article": "Para-Karate 2.2",
-      "page": "6"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "2.2 (K21-K22)",
+      "page": "5"
     }
   },
   {
     "id": 137,
-    "arabic": "لايمكن لمتحدى الإعاقة الذهنية فى منافسات ذوي الهمم تكرار الكاتا.",
+    "arabic": "لا يستطيع لاعبو الإعاقة الذهنية في منافسات ذوي الهمم تكرار الكاتا.",
     "english": "Intellectual impaired Athletes, in Para-Karate, cannot repeat the Kata.",
     "type": "boolean",
     "options": [
@@ -2322,10 +2458,11 @@
     ],
     "correctAnswer": false,
     "correctAnswerArabic": "خطأ",
-    "explanation": "يسمح للاعبي الإعاقة الذهنية بتكرار الكاتا، لذلك عبارة المنع غير صحيحة.",
+    "explanation": "يسمح للاعبي فئتي الإعاقة الذهنية K21 وK22 بتكرار الكاتا نفسها في كل دور؛ لذلك القول إنهم لا يستطيعون التكرار خطأ.",
     "reference": {
-      "article": "Para-Karate 7.2.2",
-      "page": "25"
+      "rulebook": "WKF Para Karate Kata Competition Rules 2026 (English)",
+      "article": "7.2.2",
+      "page": "21"
     }
   }
 ]
