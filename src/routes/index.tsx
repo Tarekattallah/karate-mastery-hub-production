@@ -17,7 +17,7 @@ function Landing() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
             <Logo className="h-14 w-14" />
-            <span className="font-display text-lg font-bold text-primary">EKF Learning</span>
+            <span className="font-display text-lg font-bold text-primary">Karate Learning</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -43,13 +43,13 @@ function Landing() {
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-2 md:items-center">
           <div>
             <span className="inline-block rounded-full bg-[var(--gold)]/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--gold-foreground)]">
-              Egyptian Karate Federation
+              Karate Learning
             </span>
             <h1 className="mt-5 font-display text-5xl font-bold leading-tight text-primary md:text-6xl">
               Master the rules. <span className="text-[var(--gold)]">Earn the belt.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-              Study the official WKF Kata and Kumite rules, then prove your knowledge
+              Study the official Kata and Kumite rules, then prove your knowledge
               through official referee and coach examinations.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

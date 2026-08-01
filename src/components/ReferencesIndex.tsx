@@ -37,10 +37,10 @@ export function ReferencesIndex() {
           </div>
           <div>
             <h2 className="font-display text-xl font-semibold text-primary">
-              Guide for studying or teaching the WKF Kumite Competition Rules
+              Guide for studying or teaching the Kumite Competition Rules
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Comprehensive study and teaching guide for the WKF Kumite Competition Rules.
+              Comprehensive study and teaching guide for the Kumite Competition Rules.
             </p>
           </div>
           <Button className="mt-2 bg-primary text-primary-foreground">
@@ -60,10 +60,10 @@ export function ReferencesIndex() {
           </div>
           <div>
             <h2 className="font-display text-xl font-semibold text-primary">
-              Guide for studying or teaching the WKF 2 Judges 1 Referee &amp; 1 Kansa Judging System
+              Guide for studying or teaching the 2 Judges 1 Referee &amp; 1 Kansa Judging System
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Reference guide for the WKF 2 Judges 1 Referee &amp; 1 Kansa Judging System.
+              Reference guide for the 2 Judges 1 Referee &amp; 1 Kansa Judging System.
             </p>
           </div>
           <Button className="mt-2 bg-primary text-primary-foreground">
@@ -106,10 +106,10 @@ export function ReferencesIndex() {
           </div>
           <div>
             <h2 className="font-display text-xl font-semibold text-primary">
-              Guide for studying or teaching the WKF Kata Competition Rules
+              Guide for studying or teaching the Kata Competition Rules
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Comprehensive study and teaching guide for the WKF Kata Competition Rules.
+              Comprehensive study and teaching guide for the Kata Competition Rules.
             </p>
           </div>
           <Button className="mt-2 bg-primary text-primary-foreground">

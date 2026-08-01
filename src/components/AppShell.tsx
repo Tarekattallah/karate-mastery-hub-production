@@ -101,9 +101,9 @@ export function AppShell({
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex h-20 items-center gap-3 px-6">
-          <Logo className="h-12 w-12" />
-          <span className="font-display text-base font-bold">EKF Learning</span>
+        <div className="flex h-24 items-center gap-4 px-6">
+          <Logo className="h-16 w-16" />
+          <span className="font-display text-lg font-bold">Karate Learning</span>
         </div>
 
         <nav className="mt-4 space-y-1 px-3 overflow-y-auto">
@@ -169,7 +169,7 @@ export function AppShell({
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
             <div className="hidden font-display text-sm font-semibold text-primary sm:block">
-              Egyptian Karate Learning Platform
+              Karate Learning Platform
             </div>
           </div>
           <div className="flex items-center gap-2">

@@ -206,7 +206,7 @@ function AuthPage() {
         style={{ background: "var(--gradient-hero)" }}
       >
         <Link to="/" className="flex items-center gap-3">
-          <Logo className="h-14 w-14" />
+          <Logo className="h-16 w-16" />
           <span className="font-display text-lg font-bold">EKF Learning</span>
         </Link>
         <div>
@@ -227,9 +227,9 @@ function AuthPage() {
 
       <div className="flex items-center justify-center p-6">
         <div className="w-full max-w-sm">
-          <div className="mb-6 flex items-center gap-2 md:hidden">
-            <Logo className="h-12 w-12" />
-            <span className="font-display text-base font-bold text-primary">EKF Learning</span>
+          <div className="mb-6 flex items-center gap-3 md:hidden">
+            <Logo className="h-14 w-14" />
+            <span className="font-display text-lg font-bold text-primary">EKF Learning</span>
           </div>
           <h1 className="font-display text-3xl font-bold text-primary">
             {mode === "login" ? "Welcome back" : "Create your account"}
