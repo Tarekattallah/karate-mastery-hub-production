@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_authenticated/kata-exam")({
       examType="kata"
       title="Kata Exam"
       emoji="📘"
-      description="Official knowledge test on the WKF Kata rules."
+      description="Official knowledge test on the Kata rules."
     />
   ),
 });

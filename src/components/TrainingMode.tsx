@@ -352,7 +352,7 @@ export function TrainingMode({ questions, examType, onBack }: TrainingModeProps)
           </div>
 
           {/* Answer Buttons */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
             {currentQuestion.options.map((option, idx) => {
               const isCorrect =
                 idx === 0 ? currentQuestion.correctAnswer : !currentQuestion.correctAnswer;

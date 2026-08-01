@@ -64,7 +64,7 @@ function Landing() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <FeatureCard icon={<BookOpen />} title="Kata Rules" desc="Official WKF ruleset" />
+            <FeatureCard icon={<BookOpen />} title="Kata Rules" desc="Official ruleset" />
             <FeatureCard icon={<BookOpen />} title="Kumite Rules" desc="Latest 2026 edition" />
             <FeatureCard icon={<ClipboardCheck />} title="137 Q Exam" desc="60 minutes, 70% pass" />
             <FeatureCard icon={<Trophy />} title="Referee Ready" desc="Track your progress" />
@@ -74,7 +74,7 @@ function Landing() {
 
       <footer className="border-t border-border/60 py-8">
         <div className="mx-auto max-w-6xl space-y-3 px-6 text-center text-sm text-muted-foreground">
-          <div>© {new Date().getFullYear()} Egyptian Karate Learning Platform</div>
+          <div>© {new Date().getFullYear()} Karate Learning Platform</div>
           <CreditFooter />
         </div>
       </footer>

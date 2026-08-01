@@ -17,12 +17,6 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
-const GOVERNORATES = [
-  "Cairo","Giza","Alexandria","Qalyubia","Sharqia","Dakahlia","Beheira","Kafr El Sheikh",
-  "Gharbia","Monufia","Damietta","Port Said","Ismailia","Suez","North Sinai","South Sinai",
-  "Beni Suef","Faiyum","Minya","Asyut","Sohag","Qena","Luxor","Aswan","Red Sea","New Valley","Matrouh",
-];
-
 const REFEREE_GRADES = [
   "International / دولي",
   "Continental / قاري",
@@ -144,9 +138,6 @@ function AuthPage() {
     if (fieldsToValidate.confirm !== undefined) {
       newErrors.confirm = validateConfirm(fieldsToValidate.confirm);
     }
-    if (fieldsToValidate.governorate !== undefined && !form.governorate) {
-      newErrors.governorate = "Please choose your governorate";
-    }
     if (fieldsToValidate.refereeGrade !== undefined && !form.refereeGrade) {
       newErrors.refereeGrade = "Please choose your referee grade";
     }
@@ -207,20 +198,20 @@ function AuthPage() {
       >
         <Link to="/" className="flex items-center gap-3">
           <Logo className="h-16 w-16" />
-          <span className="font-display text-lg font-bold">EKF Learning</span>
+          <span className="font-display text-lg font-bold">Karate Learning</span>
         </Link>
         <div>
           <h2 className="font-display text-4xl font-bold leading-tight">
             The path of the referee begins with the rules.
           </h2>
           <p className="mt-4 text-white/70">
-            Study, practice and pass the official Egyptian Karate Federation examinations.
+            Study, practice and pass the official referee and coach examinations.
           </p>
         </div>
         <div className="text-xs text-white/60">
-          <div>© {new Date().getFullYear()} EKF Learning Platform</div>
+          <div>© {new Date().getFullYear()} Karate Learning Platform</div>
           <div className="mt-2">
-            Built by <span className="font-semibold text-white">EKF Development Team</span>
+            Built by <span className="font-semibold text-white">the development team</span>
           </div>
         </div>
       </div>
@@ -229,7 +220,7 @@ function AuthPage() {
         <div className="w-full max-w-sm">
           <div className="mb-6 flex items-center gap-3 md:hidden">
             <Logo className="h-14 w-14" />
-            <span className="font-display text-lg font-bold text-primary">EKF Learning</span>
+            <span className="font-display text-lg font-bold text-primary">Karate Learning</span>
           </div>
           <h1 className="font-display text-3xl font-bold text-primary">
             {mode === "login" ? "Welcome back" : "Create your account"}
@@ -324,20 +315,15 @@ function AuthPage() {
                   )}
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="governorate">Governorate / المحافظة</Label>
-                  <select
+                  <Label htmlFor="governorate">Region / المنطقة</Label>
+                  <Input
                     id="governorate"
                     value={form.governorate}
                     onChange={(e) => handleChange("governorate", e.target.value)}
                     onBlur={() => handleBlur("governorate")}
+                    placeholder="e.g., Your region (optional)"
                     className={inputClass("governorate")}
-                  >
-                    <option value="">— Select governorate —</option>
-                    {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
-                  </select>
-                  {touched.governorate && errors.governorate && (
-                    <p className="text-xs text-destructive">{errors.governorate}</p>
-                  )}
+                  />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="grade">Referee grade / درجة الحكم</Label>

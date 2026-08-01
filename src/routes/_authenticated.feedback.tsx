@@ -69,7 +69,7 @@ function FeedbackPage() {
           <blockquote className="font-display text-lg italic text-primary md:text-xl">
             "Every rule you master brings you closer to truth. Every question you ask deepens your understanding."
           </blockquote>
-          <p className="text-sm text-muted-foreground">— EKF Learning Platform</p>
+          <p className="text-sm text-muted-foreground">— Karate Learning Platform</p>
         </div>
       </div>
 

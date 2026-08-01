@@ -29,7 +29,7 @@ function getStoredLanguage(storageKey: string, defaultLanguage: Language): Langu
 export function LanguageProvider({
   children,
   defaultLanguage = "en",
-  storageKey = "ekf-language",
+  storageKey = "app-language",
 }: LanguageProviderProps) {
   const [language, setLanguageState] = useState<Language>(() =>
     getStoredLanguage(storageKey, defaultLanguage)

@@ -95,7 +95,7 @@ export function RulesPage({
             <iframe
               src={absoluteUrl}
               title={title}
-              className="h-[85vh] w-full"
+              className="h-[70vh] w-full min-h-[480px] md:h-[85vh]"
               onLoad={() => setLoading(false)}
             />
           </>

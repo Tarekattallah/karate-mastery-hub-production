@@ -205,7 +205,7 @@ function ProfilePage() {
           </div>
           <div>
             <h2 className="font-display text-xl font-bold text-primary">Referee Official Dress Code</h2>
-            <p className="text-sm text-muted-foreground">WKF Official Regulations — Article 2.1 — 2026 Edition</p>
+            <p className="text-sm text-muted-foreground">Official Regulations — Article 2.1 — 2026 Edition</p>
           </div>
         </div>
 
@@ -323,7 +323,7 @@ const UNIFORM_ITEMS = [
 
 const PERMITTED_ITEMS = [
   "Plain (unengraved) wedding ring",
-  "Religiously mandated hijab approved by the World Karate Federation",
+  "Religiously mandated hijab approved by the federation",
   "Hair band and non-visible earrings",
   "Hair must not fall on the shoulders, and facial accessories must not be visible",
   "Heels exceeding 4 cm are not permitted as part of the uniform",
@@ -331,6 +331,6 @@ const PERMITTED_ITEMS = [
 
 const ADDITIONAL_RULES = [
   "Referees and judges must wear the official uniform at all tournaments, briefing sessions, and training courses.",
-  "At multi-sport games where a unified uniform for all sports referees is provided at the expense of the organizing Olympic committee for that specific event, the official referee uniform may be replaced by the general uniform for that event, provided the WKF is notified in writing and formally approved.",
+  "At multi-sport games where a unified uniform for all sports referees is provided at the expense of the organizing Olympic committee for that specific event, the official referee uniform may be replaced by the general uniform for that event, provided the federation is notified in writing and formally approved.",
   "Referees may remove their jacket if the Tournament Chief Referee agrees to this.",
 ];

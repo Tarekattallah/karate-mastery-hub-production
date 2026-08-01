@@ -357,7 +357,7 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 md:gap-6">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:gap-6">
               {currentQuestion.options.map((option, idx) => {
                 const isTrue = idx === 0;
                 return (
@@ -365,7 +365,7 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
                     key={idx}
                     onClick={() => handleAnswer(isTrue)}
                     disabled={answerRef.current}
-                    className="h-28 md:h-32 rounded-2xl border-2 border-border text-xl md:text-2xl font-bold transition-all duration-200 hover:border-primary hover:bg-primary/5 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="h-24 min-h-[4.5rem] sm:h-28 md:h-32 rounded-2xl border-2 border-border text-xl md:text-2xl font-bold transition-all duration-200 hover:border-primary hover:bg-primary/5 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {option}
                   </button>

@@ -184,14 +184,14 @@ function Dashboard() {
             to="/kata-rules"
             emoji="📘"
             title="Kata Rules"
-            desc="Study the official WKF Kata Rules — 2026 edition."
+            desc="Study the official Kata Rules — 2026 edition."
             cta="Open Rules"
           />
           <RulesCard
             to="/kumite-rules"
             emoji="📕"
             title="Kumite Rules"
-            desc="Study the official WKF Kumite Rules — 2026 edition."
+            desc="Study the official Kumite Rules — 2026 edition."
             cta="Open Rules"
           />
           <ExamCard
@@ -235,7 +235,7 @@ function Dashboard() {
             to="/profile"
             emoji="👤"
             title="My Profile"
-            desc="View your rank, governorate details, and edit profile settings."
+            desc="View your rank, region details, and edit profile settings."
             cta="View Profile"
           />
           <RulesCard

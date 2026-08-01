@@ -83,7 +83,7 @@ export function ReferencesIndex() {
           </div>
           <div>
             <h2 className="font-display text-xl font-semibold text-primary">
-              WORLD KARATE FEDERATION PARA KARATE KATA COMPETITION RULES
+              PARA KARATE KATA COMPETITION RULES
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Official Para Karate Kata Competition Rules — adapted regulations for Para Karate athletes.
@@ -129,10 +129,10 @@ export function ReferencesIndex() {
           </div>
           <div>
             <h2 className="font-display text-xl font-semibold text-primary">
-              Guide for studying or teaching the WKF Para-Karate Competition Rules
+              Guide for studying or teaching the Para-Karate Competition Rules
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Reference guide for the WKF Para-Karate Competition Rules.
+              Reference guide for the Para-Karate Competition Rules.
             </p>
           </div>
           <Button className="mt-2 bg-primary text-primary-foreground">

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_authenticated/kumite-exam")({
       examType="kumite"
       title="Kumite Exam"
       emoji="📕"
-      description="Official knowledge test on the WKF Kumite rules."
+      description="Official knowledge test on the Kumite rules."
     />
   ),
 });
