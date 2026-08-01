@@ -21,27 +21,36 @@ async function requireAdmin(): Promise<string> {
   return token.userId;
 }
 
-export const listStudents = createServerFn({ method: "GET" })
-  .handler(async () => {
-    await requireAdmin();
-    const { conn } = await getMongoose();
-    const students = await User.find({ role: "student" }).select("_id fullName email governorate refereeGrade createdAt").sort({ createdAt: -1 });
-    return students.map((s) => ({
-      id: s._id.toString(),
-      full_name: s.fullName,
-      email: s.email,
-      governorate: s.governorate,
-      referee_grade: s.refereeGrade,
-      created_at: s.createdAt.toISOString(),
-    }));
-  });
+export const listStudents = createServerFn({ method: "GET" }).handler(async () => {
+  await requireAdmin();
+  const { conn } = await getMongoose();
+  const students = await User.find({ role: "student" })
+    .select("_id fullName email governorate refereeGrade createdAt")
+    .sort({ createdAt: -1 });
+  return students.map((s: any) => ({
+    id: s._id.toString(),
+    full_name: s.fullName,
+    email: s.email,
+    governorate: s.governorate,
+    referee_grade: s.refereeGrade,
+    created_at: s.createdAt.toISOString(),
+  }));
+});
 
 export const createStudent = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
     const data = input as any;
-    if (!data?.fullName || typeof data.fullName !== "string" || data.fullName.length < 3) throw new Error("Full name is required");
-    if (!data?.email || typeof data.email !== "string" || !data.email.includes("@")) throw new Error("Valid email is required");
-    if (!data?.password || typeof data.password !== "string" || data.password.length < 8) throw new Error("Password must be at least 8 characters");
+    if (!data?.fullName || typeof data.fullName !== "string" || data.fullName.length < 3)
+      throw new Error("Full name is required");
+    if (!data?.email || typeof data.email !== "string" || !data.email.includes("@"))
+      throw new Error("Valid email is required");
+    if (!data?.password || typeof data.password !== "string" || data.password.length < 8)
+      throw new Error("Password must be at least 8 characters");
+    if (!/[A-Z]/.test(data.password))
+      throw new Error("Password must contain at least one uppercase letter");
+    if (!/[a-z]/.test(data.password))
+      throw new Error("Password must contain at least one lowercase letter");
+    if (!/\d/.test(data.password)) throw new Error("Password must contain at least one number");
     return input;
   })
   .handler(async ({ data }) => {
@@ -121,31 +130,29 @@ export const deleteStudent = createServerFn({ method: "POST" })
     return { success: true };
   });
 
-export const listFeedback = createServerFn({ method: "GET" })
-  .handler(async () => {
-    await requireAdmin();
-    const { conn } = await getMongoose();
-    const feedback = await Feedback.find().sort({ createdAt: -1 });
-    return feedback.map((f) => ({
-      id: f._id.toString(),
-      user_id: f.userId.toString(),
-      message: f.message,
-      status: f.status,
-      created_at: f.createdAt.toISOString(),
-    }));
-  });
+export const listFeedback = createServerFn({ method: "GET" }).handler(async () => {
+  await requireAdmin();
+  const { conn } = await getMongoose();
+  const feedback = await Feedback.find().sort({ createdAt: -1 });
+  return feedback.map((f) => ({
+    id: f._id.toString(),
+    user_id: f.userId.toString(),
+    message: f.message,
+    status: f.status,
+    created_at: f.createdAt.toISOString(),
+  }));
+});
 
-export const listExamAttempts = createServerFn({ method: "GET" })
-  .handler(async () => {
-    await requireAdmin();
-    const { conn } = await getMongoose();
-    const attempts = await ExamAttempt.find().sort({ createdAt: -1 });
-    return attempts.map((a) => ({
-      id: a._id.toString(),
-      user_id: a.userId.toString(),
-      exam_type: a.examType,
-      score: a.score,
-      passed: a.score !== undefined && a.percentage !== undefined ? a.percentage >= 70 : null,
-      created_at: a.createdAt.toISOString(),
-    }));
-  });
+export const listExamAttempts = createServerFn({ method: "GET" }).handler(async () => {
+  await requireAdmin();
+  const { conn } = await getMongoose();
+  const attempts = await ExamAttempt.find().sort({ createdAt: -1 });
+  return attempts.map((a) => ({
+    id: a._id.toString(),
+    user_id: a.userId.toString(),
+    exam_type: a.examType,
+    score: a.score,
+    passed: a.score !== undefined && a.percentage !== undefined ? a.percentage >= 70 : null,
+    created_at: a.createdAt.toISOString(),
+  }));
+});

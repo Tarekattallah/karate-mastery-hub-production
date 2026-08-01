@@ -6,7 +6,7 @@ export async function loadQuestions(examType: ExamType): Promise<Question[]> {
   const cached = questionsCache.get(examType);
   if (cached) return cached;
 
-  const filename = examType === "kata" ? "questions-Kata.json" : "questions-Kumith.json";
+  const filename = examType === "kata" ? "questions-Kata.json" : "questions-Kumite.json";
   const response = await fetch(`/data/${filename}`);
   if (!response.ok) throw new Error(`Failed to load ${filename}`);
   const questions: Question[] = await response.json();

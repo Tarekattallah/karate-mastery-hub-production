@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useSession } from "@/lib/use-session";
 import { getCurrentUser } from "@/lib/api/auth";
 import { AppShell } from "@/components/AppShell";
-import { getMongoose } from "@/lib/mongodb";
 import { LanguageProvider } from "@/lib/language-provider";
 import type { Session } from "@/lib/use-session";
 
@@ -30,7 +29,7 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function AuthenticatedLayout() {
-  const { serverUser } = Route.useRouteContext<{ serverUser?: Session }>();
+  const { serverUser } = Route.useRouteContext();
   const { session, setSession: setClientSession, loading, signOut } = useSession();
   const navigate = useNavigate();
   const [ready, setReady] = useState(false);

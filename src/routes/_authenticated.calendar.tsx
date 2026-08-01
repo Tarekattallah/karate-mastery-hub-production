@@ -39,15 +39,15 @@ export const Route = createFileRoute("/_authenticated/calendar")({
 
 type CalendarEvent = {
   id: string;
-  user_id: string;
+  userId: string;
   title: string;
   description: string;
   event_date: string;
   event_type: string;
   completed: boolean;
   is_global?: boolean;
-  created_at: string;
-  updated_at: string;
+  createdAt: string;
+  updatedAt: string;
 };
 
 const EVENT_TYPES = [

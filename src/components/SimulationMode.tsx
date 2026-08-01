@@ -25,6 +25,7 @@ import {
 import { useLanguage } from "@/lib/language-provider";
 import { useQueryClient } from "@tanstack/react-query";
 import { createExamAttempt } from "@/lib/api/exam-attempts";
+import { shuffleQuestions } from "@/lib/questions-data";
 
 interface SimulationModeProps {
   questions: Question[];
@@ -44,7 +45,7 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
   const [timeLeft, setTimeLeft] = useState(0);
   const [result, setResult] = useState<ExamResult | null>(null);
   const [saving, setSaving] = useState(false);
-  const [startedAt] = useState(() => new Date());
+  const startedAtRef = useRef(new Date());
   const [showReview, setShowReview] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const answerRef = useRef(false);
@@ -58,26 +59,22 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
     }
   }, []);
 
-  function shuffleArray<T>(array: T[]): T[] {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  }
-
   function handleStartExam() {
-    const shuffled = shuffleArray(questions).slice(0, SIMULATION_QUESTION_COUNT);
+    const shuffled = shuffleQuestions(questions).slice(0, SIMULATION_QUESTION_COUNT);
+    startedAtRef.current = new Date();
     setExamQuestions(shuffled);
     setCurrentIndex(0);
     setTimeLeft(timePerQuestion);
     answerRef.current = false;
+    answersRef.current = [];
+    setAnswers([]);
+    setShowReview(false);
     setPhase("exam");
   }
 
   useEffect(() => {
-    if (phase !== "exam" || currentIndex >= examQuestions.length || examQuestions.length === 0) return;
+    if (phase !== "exam" || currentIndex >= examQuestions.length || examQuestions.length === 0)
+      return;
 
     setTimeLeft(timePerQuestion);
     answerRef.current = false;
@@ -167,7 +164,7 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
           score,
           totalQuestions,
           percentage,
-          startedAt: startedAt.toISOString(),
+          startedAt: startedAtRef.current.toISOString(),
           completedAt: new Date().toISOString(),
         },
       });
@@ -205,7 +202,7 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
               <p className="mt-2 text-white/80">
                 {t(
                   "محاكاة واقعية للاختبار الرسمي. أسئلة عشوائية ووقت محدد لكل سؤال.",
-                  "Realistic simulation of the official exam. Random questions with a time limit per question."
+                  "Realistic simulation of the official exam. Random questions with a time limit per question.",
                 )}
               </p>
             </div>
@@ -228,13 +225,11 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
             <div className="flex items-start gap-3">
               <Settings className="h-5 w-5 text-primary mt-0.5" />
               <div>
-                <h3 className="font-semibold text-lg">
-                  {t("إعدادات الاختبار", "Exam Settings")}
-                </h3>
+                <h3 className="font-semibold text-lg">{t("إعدادات الاختبار", "Exam Settings")}</h3>
                 <p className="text-sm text-muted-foreground mt-1">
                   {t(
                     "اختر الوقت المخصص لكل سؤال. الأسئلة ستكون عشوائية من بنك الأسئلة.",
-                    "Choose the time per question. Questions will be randomly selected from the question bank."
+                    "Choose the time per question. Questions will be randomly selected from the question bank.",
                   )}
                 </p>
               </div>
@@ -266,7 +261,7 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
                 <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
                 {t(
                   "ملاحظة: بمجرد بدء الاختبار، لا يمكنك العودة إلى السؤال السابق. يمكنك إنهاء الاختبار في أي وقت.",
-                  "Note: Once you start the exam, you cannot go back to the previous question. You can end the exam at any time."
+                  "Note: Once you start the exam, you cannot go back to the previous question. You can end the exam at any time.",
                 )}
               </p>
             </div>
@@ -352,7 +347,11 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
                   {currentQuestion.arabic}
                 </p>
                 <div className="h-px bg-border/50" />
-                <p className="text-base md:text-lg text-muted-foreground leading-relaxed" dir="ltr" lang="en">
+                <p
+                  className="text-base md:text-lg text-muted-foreground leading-relaxed"
+                  dir="ltr"
+                  lang="en"
+                >
                   {currentQuestion.english}
                 </p>
               </div>
@@ -385,7 +384,12 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
       return (
         <div className="mx-auto max-w-3xl space-y-6">
           <div className="flex items-center justify-between">
-            <Button variant="ghost" size="sm" onClick={() => setShowReview(false)} className="gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowReview(false)}
+              className="gap-2"
+            >
               <ArrowLeft className="h-4 w-4" />
               {t("النتيجة", "Result")}
             </Button>
@@ -403,9 +407,7 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
                 <Card
                   key={idx}
                   className={`border-l-4 ${
-                    answer.correct
-                      ? "border-l-emerald-500"
-                      : "border-l-red-500"
+                    answer.correct ? "border-l-emerald-500" : "border-l-red-500"
                   } border-border shadow-[var(--shadow-soft)]`}
                 >
                   <CardContent className="p-5">
@@ -422,7 +424,11 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
                           <p className="font-semibold text-sm leading-relaxed" dir="rtl" lang="ar">
                             {q.arabic}
                           </p>
-                          <p className="text-xs text-muted-foreground leading-relaxed" dir="ltr" lang="en">
+                          <p
+                            className="text-xs text-muted-foreground leading-relaxed"
+                            dir="ltr"
+                            lang="en"
+                          >
                             {q.english}
                           </p>
                         </div>
@@ -451,7 +457,8 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
 
                           {!answer.correct && answer.userAnswer !== null && (
                             <Badge variant="secondary" className="text-xs">
-                              {t("إجابتك:", "Your answer:")} {answer.userAnswer ? q.options[0] : q.options[1]}
+                              {t("إجابتك:", "Your answer:")}{" "}
+                              {answer.userAnswer ? q.options[0] : q.options[1]}
                             </Badge>
                           )}
 
@@ -463,12 +470,14 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
 
                         {!answer.correct && (
                           <div className="mt-2 rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground leading-relaxed">
-                            <span className="font-semibold">
-                              {t("الشرح:", "Explanation:")}
-                            </span>{" "}
-                            <span lang="ar" dir="rtl">{q.explanation}</span>
+                            <span className="font-semibold">{t("الشرح:", "Explanation:")}</span>{" "}
+                            <span lang="ar" dir="rtl">
+                              {q.explanation}
+                            </span>
                             <br />
-                            <span className="text-muted-foreground" lang="en" dir="ltr">{q.english}</span>
+                            <span className="text-muted-foreground" lang="en" dir="ltr">
+                              {q.english}
+                            </span>
                           </div>
                         )}
                       </div>
@@ -525,7 +534,7 @@ export function SimulationMode({ questions, examType, onBack }: SimulationModePr
                 ? t("تم حفظ النتيجة في ملفك الشخصي.", "Your score has been saved to your profile.")
                 : t(
                     `${PASS_PERCENTAGE}% مطلوب للنجاح. يمكنك المحاولة مرة أخرى.`,
-                    `${PASS_PERCENTAGE}% required to pass. You can try again.`
+                    `${PASS_PERCENTAGE}% required to pass. You can try again.`,
                   )}
             </p>
           </div>

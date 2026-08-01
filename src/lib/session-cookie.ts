@@ -13,9 +13,10 @@ async function loadServerCrypto() {
       console.error("SESSION_SECRET must be set to a secure value.");
       return null;
     }
+    const sessionSecret: string = secret;
 
     function signUserId(userId: string) {
-      return crypto.createHmac("sha256", secret).update(userId).digest("base64url");
+      return crypto.createHmac("sha256", sessionSecret).update(userId).digest("base64url");
     }
 
     return {
@@ -51,7 +52,10 @@ async function encodeServerToken(userId: string): Promise<string> {
   return `${userId}.${signature}`;
 }
 
-function decodeServerToken(helpers: NonNullable<Awaited<ReturnType<typeof loadServerCrypto>>>, value?: string | null): SessionToken | null {
+function decodeServerToken(
+  helpers: NonNullable<Awaited<ReturnType<typeof loadServerCrypto>>>,
+  value?: string | null,
+): SessionToken | null {
   if (!value) return null;
   const [userId, signature] = value.split(".");
   if (!userId || !signature) return null;
@@ -95,7 +99,14 @@ export async function getSessionCookieFromRequest(request: Request): Promise<Ses
   const cookies = cookieHeader.split(";").map((c) => c.trim().split("="));
   const sessionCookie = cookies.find(([name]) => name === SESSION_COOKIE_NAME);
   const raw = sessionCookie?.[1] ? decodeURIComponent(sessionCookie[1]) : null;
-  const [userId] = raw?.split(".") ?? [];
+  if (!raw) return null;
+
+  // Verify the HMAC signature when server-side crypto helpers are available.
+  const helpers = await getServerHelpers();
+  if (helpers) return decodeServerToken(helpers, raw);
+
+  // Fallback for environments without a configured SESSION_SECRET (development only).
+  const [userId] = raw.split(".");
   return userId ? { userId } : null;
 }
 

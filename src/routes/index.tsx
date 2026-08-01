@@ -16,7 +16,7 @@ function Landing() {
       <header className="shrink-0 border-b border-border/60 bg-background/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
-            <Logo className="h-14 w-14" />
+            <Logo className="h-16 w-16" />
             <span className="font-display text-lg font-bold text-primary">Karate Learning</span>
           </div>
 

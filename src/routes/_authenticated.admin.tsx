@@ -11,8 +11,6 @@ import {
   listFeedback,
   listExamAttempts,
 } from "@/lib/api/admin";
-import { getMongoose } from "@/lib/mongodb";
-import { User } from "@/models/User";
 import { Shield, MessageSquare, ClipboardCheck, Users, Plus, Pencil, Trash2, RefreshCw, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
