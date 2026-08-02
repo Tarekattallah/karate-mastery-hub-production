@@ -1,29 +1,58 @@
-# TODO — Authentication Upgrade (Google OAuth + Email OTP Verification)
+# TODO — Registration & Verification Workflow Redesign
 
-## Steps
+## ✅ Completed
 
-- [x] 1. Gather project understanding (auth flow, models, routes, session cookie)
-- [x] 2. Create `src/lib/otp.ts` — OTP generate/hash/verify utilities
-- [x] 3. Create `src/lib/email.ts` — Resend email sending (verification + password reset)
-- [x] 4. Update `src/models/User.ts` — add `provider`, `googleId`, `emailVerified`, `sessionVersion`, OTP fields
-- [x] 5. Update `src/lib/session-cookie.shared.ts` — SessionToken with optional version
-- [x] 6. Update `src/lib/session-cookie.ts` — versioned signed tokens + OAuth state cookie helpers
-- [x] 7. Update `src/lib/session.ts` — enforce sessionVersion + return emailVerified
-- [x] 8. Update `src/integrations/mongodb/auth-middleware.ts` — pass emailVerified
-- [x] 9. Update `src/lib/api/auth.ts` — register/login OTP gate, verifyEmail, resendVerification, forgot/reset password, Google OAuth serverFns
-- [x] 10. Create `src/routes/auth.google.callback.tsx` — Google OAuth callback route
-- [x] 11. Update `src/lib/use-session.ts` + `src/lib/session-context.ts` — Session includes emailVerified
-- [x] 12. Update `src/routes/auth.tsx` — Google button, OTP verification step, forgot/reset password UI
-- [x] 13. Update `src/lib/api/admin.ts` — createStudent sets emailVerified: true
-- [x] 14. Update `scripts/setup-admin.ts` — admin created as emailVerified: true
-- [x] 15. Update `src/routes/_authenticated.profile.tsx` — verified badge
-- [x] 16. Update `.env.example` + create `ENV_SETUP.md`
-- [ ] 17. Run `npm run build` (dev servers stopped) and verify no TS/ESLint errors
+### Backend (server functions)
 
-## Build Hang Investigation (completed)
+- [x] `verifyEmail` — sets `accountStatus = "EmailVerified"` when current is "Draft"; returns `accessBlocked: true` for non-approved users
+- [x] `login` — returns `accessBlocked: true` with `accountStatus` for non-approved users
+- [x] `getCurrentUser` — returns `accessBlocked: true` when user status is not "Approved" (unless admin)
+- [x] AI verification — uses real Tesseract OCR confidence, heuristic image quality, selfie card detection, selfie face detection, tampering detection; stores complete AI report; AI never auto-approves
+- [x] `markDocumentUploadStarted` server fn — transitions user to PendingDocuments
+- [x] `updateRefereeProfile` — sets PendingDocuments on Draft/Rejected profiles
+- [x] Approval flow: `accountActive = true`, `role = "referee"`, sends approval email
+- [x] Rejection flow: `accountActive = false`, stores rejection reason, sends rejection email
+- [x] Suspend flow: `accountActive = false`, increments `sessionVersion` (force logout), sends suspend email
+- [x] Reactivate flow: `accountActive = true`, sends reactivation email
+- [x] `listVerificationRequests` — adds filters: cardSeason, region, refereeGrade
+- [x] CSV export — includes OCR Accuracy, Selfie Check, Tampering, Admin Decision columns
+- [x] `logAdminAction` — captures IP address + User-Agent from request headers
+- [x] Audit logs: `verification_*` logs are read-only, cannot be deleted
 
-- [x] Diagnosed intermittent build hang at `[nitro:vercel]` stage
-- [x] Root cause: concurrent `vite dev` servers holding locks on shared nitro dirs (`node_modules/.nitro`, `.vercel/output`)
-- [x] Verified build completes successfully when dev servers stopped / debug mode
-- [x] TypeScript check (`npx tsc --noEmit`) passes with exit 0
-- [x] Route generation already succeeded (`routeTree.gen.ts` includes `auth.google.callback`)
+### Models
+
+- [x] `User.model` — `accountActive: Boolean` (default: false), synced on approve/suspend/reactivate/reject
+- [x] `VerificationRequest.model` — `selfieCheck` (cardDetected, faceDetected, confidence, notes), `tamperingDetected` (edited, photoshop, missingRegions, suspiciousModifications, notes), `ocrAccuracy`, `rejectionReason`
+
+### Email
+
+- [x] `suspendedEmailHtml` template
+- [x] `reactivatedEmailHtml` template
+- [x] Used in suspend/reactivate server functions
+
+### Frontend
+
+- [x] Landing page (`/`) links to `/register` instead of `/auth?mode=register`
+- [x] Auth page (`/auth`) — login, OTP verification, forgot/reset password only; no registration form
+- [x] Auth page "Don't have an account?" links to `/register`
+- [x] Auth page accepts `?verify=otp&email=...` search params for auto-starting OTP flow
+- [x] `register.tsx` — full registration form with all required fields (Full Name, File Number, DOB, Belt, Grade, Region, Card Season, Renewal Date, Gmail, Password)
+- [x] `register.tsx` — after successful registration, navigates to `/auth?verify=otp&email=...` for seamless OTP flow
+- [x] `_authenticated.tsx` route guard — redirects non-approved users (except admin) to `/verify-documents`
+- [x] `verify-documents.tsx` — full status-aware page:
+  - Draft → "Verify your email first" prompt with link to `/auth?verify=otp`
+  - Approved → redirect to dashboard with success message
+  - Rejected → show rejection reason with contact info
+  - Suspended → show suspended message with admin notes
+  - AIProcessing → polling with real status, animated spinner
+  - PendingAdminReview → AI report summary dashboard, uploaded documents preview
+  - NeedMoreDocuments → admin notes, re-upload form
+  - EmailVerified/PendingDocuments → upload form with image preview + validation
+- [x] Admin Verification Center — full table with image thumbnails, OCR Accuracy, AI Score, filters and sorting
+- [x] Admin detail modal — personal info, uploaded images, AI report, OCR data, status history, admin actions
+
+### Verification
+
+- [x] `npx tsc --noEmit` — zero errors
+- [x] `npx eslint .` — zero errors
+- [x] `npm run build` — builds successfully (client + SSR + Nitro)

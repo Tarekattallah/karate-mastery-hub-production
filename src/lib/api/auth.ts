@@ -43,6 +43,8 @@ function publicUser(user: IUser) {
     fullName: user.fullName,
     role: user.role,
     emailVerified: isVerified(user),
+    accountStatus: user.accountStatus || "PendingAdminReview",
+    accountActive: user.accountActive ?? user.accountStatus === "Approved",
   };
 }
 
@@ -119,13 +121,21 @@ export const getCurrentUser = createServerFn({ method: "GET" }).handler(async ()
   try {
     const { conn } = await getMongoose();
     const user = await User.findById(token.userId).select(
-      "_id email fullName role emailVerified sessionVersion",
+      "_id email fullName role emailVerified sessionVersion accountStatus",
     );
     if (!user) return { user: null };
 
     const tokenVersion = token.version ?? 0;
     const currentVersion = (user.sessionVersion ?? 0) as number;
     if (tokenVersion !== currentVersion) return { user: null };
+
+    if (user.accountStatus !== "Approved" && user.role !== "admin") {
+      return {
+        user: publicUser(user as IUser),
+        accountStatus: user.accountStatus || "PendingAdminReview",
+        accessBlocked: true,
+      };
+    }
 
     return { user: publicUser(user as IUser) };
   } catch {
@@ -147,8 +157,8 @@ export const register = createServerFn({ method: "POST" })
     if (typeof fullName !== "string" || fullName.length < 3 || fullName.length > 60) {
       throw new Error("Full name must be between 3 and 60 characters");
     }
-    if (typeof email !== "string" || !email.includes("@")) {
-      throw new Error("Valid email is required");
+    if (typeof email !== "string" || !email.endsWith("@gmail.com")) {
+      throw new Error("Only Gmail addresses are allowed");
     }
     if (typeof password !== "string" || password.length < 8) {
       throw new Error("Password must be at least 8 characters");
@@ -168,13 +178,32 @@ export const register = createServerFn({ method: "POST" })
     return input;
   })
   .handler(async ({ data }) => {
-    const { fullName, email, password, governorate, refereeGrade } = data as {
+    const {
+      fullName,
+      email,
+      password,
+      confirm,
+      governorate,
+      refereeGrade,
+      fileNumber,
+      birthDate,
+      belt,
+      region,
+      cardSeason,
+      renewalDate,
+    } = data as {
       fullName: string;
       email: string;
       password: string;
       confirm: string;
       governorate?: string;
       refereeGrade?: string;
+      fileNumber?: string;
+      birthDate?: string;
+      belt?: string;
+      region?: string;
+      cardSeason?: string;
+      renewalDate?: string;
     };
 
     const { conn } = await getMongoose();
@@ -191,18 +220,23 @@ export const register = createServerFn({ method: "POST" })
       fullName: fullName.trim(),
       email: normalizedEmail,
       passwordHash,
-      role: "student",
+      role: "referee",
       governorate: governorate || undefined,
       refereeGrade: refereeGrade || undefined,
+      fileNumber: fileNumber ? fileNumber.trim() : undefined,
+      birthDate: birthDate ? new Date(birthDate) : undefined,
+      belt: belt ? belt.trim() : undefined,
+      region: region ? region.trim() : undefined,
+      cardSeason: cardSeason ? cardSeason.trim() : undefined,
+      renewalDate: renewalDate ? new Date(renewalDate) : undefined,
       provider: "email",
       emailVerified: false,
+      accountStatus: "Draft",
       sessionVersion: 0,
     });
 
     await user.save();
 
-    // Send verification email. In development with Resend unconfigured, the code
-    // is logged to the console so the flow can still be tested.
     await sendVerificationEmail(user as IUser);
 
     return { user: publicUser(user as IUser), needsVerification: true };
@@ -246,6 +280,16 @@ export const login = createServerFn({ method: "POST" })
       // Send a fresh verification code and ask the user to verify before signing in.
       await sendVerificationEmail(user as IUser);
       return { user: publicUser(user as IUser), needsVerification: true };
+    }
+
+    const accountStatus = user.accountStatus || "PendingAdminReview";
+    if (accountStatus !== "Approved" && user.role !== "admin") {
+      return {
+        user: publicUser(user as IUser),
+        needsVerification: false,
+        accountStatus,
+        accessBlocked: true,
+      };
     }
 
     await issueSession(user as IUser);
@@ -311,9 +355,26 @@ export const verifyEmail = createServerFn({ method: "POST" })
     user.verificationCodeExpiresAt = undefined;
     user.verificationAttempts = undefined;
     user.verificationLastSentAt = undefined;
+
+    // Email verification only. Account remains inactive until admin approval.
+    // Only move from Draft → EmailVerified (never downgrade further-along statuses).
+    if (user.accountStatus === "Draft" || !user.accountStatus) {
+      user.accountStatus = "EmailVerified";
+    }
     await user.save();
 
     await issueSession(user as IUser);
+
+    const accountStatus = user.accountStatus || "PendingAdminReview";
+    if (accountStatus !== "Approved" && user.role !== "admin") {
+      return {
+        user: publicUser(user as IUser),
+        needsVerification: false,
+        accountStatus,
+        accessBlocked: true,
+      };
+    }
+
     return { user: publicUser(user as IUser), needsVerification: false };
   });
 
@@ -603,15 +664,20 @@ export const googleCallback = createServerFn({ method: "POST" })
       user = new User({
         fullName: profile.name || normalizedEmail.split("@")[0],
         email: normalizedEmail,
-        role: "student",
+        role: "referee",
         provider: "google",
         googleId: profile.sub,
         emailVerified: true,
+        accountStatus: "PendingDocuments",
         sessionVersion: 0,
       });
       await user.save();
     }
 
     await issueSession(user as IUser);
-    return { user: publicUser(user as IUser), needsVerification: false };
+    return {
+      user: publicUser(user as IUser),
+      needsVerification: false,
+      accessBlocked: user.accountStatus !== "Approved" && user.role !== "admin",
+    };
   });

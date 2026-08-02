@@ -23,7 +23,7 @@ function Landing() {
             <Link to="/auth">
               <Button variant="ghost">Sign in</Button>
             </Link>
-            <Link to="/auth" search={{ mode: "register" }}>
+            <Link to="/register">
               <Button
                 className="hover:opacity-90"
                 style={{ backgroundColor: "var(--gold)", color: "var(--gold-foreground)" }}
@@ -54,7 +54,7 @@ function Landing() {
               referee and coach examinations.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/auth" search={{ mode: "register" }}>
+              <Link to="/register">
                 <Button size="lg" className="bg-primary text-primary-foreground">
                   Create free account
                 </Button>

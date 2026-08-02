@@ -31,6 +31,12 @@ import {
   RefreshCw,
   Trash,
   Clock,
+  ShieldCheck,
+  ShieldAlert,
+  FileText,
+  Ban,
+  Shield,
+  Lock,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -49,6 +55,11 @@ const actionIcons: Record<string, React.ReactNode> = {
   delete_student: <UserX className="h-4 w-4 text-red-500" />,
   send_feedback: <MessageSquare className="h-4 w-4 text-violet-500" />,
   delete_log: <Trash2 className="h-4 w-4 text-red-500" />,
+  verification_approve: <ShieldCheck className="h-4 w-4 text-emerald-600" />,
+  verification_reject: <ShieldAlert className="h-4 w-4 text-red-600" />,
+  verification_request_documents: <FileText className="h-4 w-4 text-amber-500" />,
+  verification_suspend: <Ban className="h-4 w-4 text-orange-600" />,
+  verification_reactivate: <Shield className="h-4 w-4 text-blue-500" />,
   other: <AlertCircle className="h-4 w-4 text-gray-500" />,
 };
 
@@ -63,6 +74,11 @@ const actionLabels: Record<string, string> = {
   delete_student: "Student Deleted",
   send_feedback: "Feedback Sent",
   delete_log: "Log Deleted",
+  verification_approve: "Approved Verification",
+  verification_reject: "Rejected Verification",
+  verification_request_documents: "Requested Documents",
+  verification_suspend: "Suspended Account",
+  verification_reactivate: "Reactivated Account",
   other: "Other",
 };
 
@@ -266,17 +282,31 @@ function ActivityLogsPage() {
                           second: "2-digit",
                         })}
                       </span>
+                      {log.action.startsWith("verification_") && (
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
+                          Audit • Read-only
+                        </span>
+                      )}
                     </div>
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="shrink-0 text-muted-foreground hover:text-destructive"
-                    onClick={() => deleteMutation.mutate(log.id)}
-                    disabled={deleteMutation.isPending}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                  {log.action.startsWith("verification_") ? (
+                    <span
+                      className="shrink-0 rounded-lg bg-muted p-2 text-muted-foreground/40"
+                      title="Audit logs cannot be deleted"
+                    >
+                      <Lock className="h-4 w-4" />
+                    </span>
+                  ) : (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="shrink-0 text-muted-foreground hover:text-destructive"
+                      onClick={() => deleteMutation.mutate(log.id)}
+                      disabled={deleteMutation.isPending}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  )}
                 </div>
               </CardContent>
             </Card>

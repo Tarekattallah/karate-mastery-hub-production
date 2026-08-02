@@ -21,6 +21,13 @@ export const Route = createFileRoute("/_authenticated")({
       throw redirect({ to: "/auth" });
     }
 
+    if (session.accountStatus !== "Approved" && session.role !== "admin") {
+      // Non-approved users (pending docs / AI processing / pending review /
+      // rejected / suspended) are sent to the verification page so they can see
+      // their status or continue onboarding. Their account is NOT active.
+      throw redirect({ to: "/verify-documents", replace: true });
+    }
+
     return {
       serverUser: session,
     };

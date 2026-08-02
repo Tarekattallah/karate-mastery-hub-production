@@ -4,8 +4,10 @@ export interface Session {
   userId: string;
   email: string;
   fullName: string;
-  role: "admin" | "student";
+  role: "admin" | "student" | "referee";
   emailVerified?: boolean;
+  accountStatus?: string;
+  accountActive?: boolean;
 }
 
 export const SessionContext = createContext<Session | null>(null);

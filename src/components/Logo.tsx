@@ -1,5 +1,3 @@
 export function Logo({ className = "h-16 w-16" }: { className?: string }) {
-  return (
-    <img src="/22.png" alt="Logo" className={`${className} rounded-full shadow-md object-cover`} />
-  );
+  return <img src="/ekf-logo-v2.png" alt="EKF Logo" className={`${className} object-contain`} />;
 }

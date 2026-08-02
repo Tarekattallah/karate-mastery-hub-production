@@ -18,6 +18,7 @@ import {
   Sun,
   Moon,
   Info,
+  UserCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
@@ -112,7 +113,12 @@ export function AppShell({
         <nav className="mt-4 space-y-1 px-3 overflow-y-auto">
           {[
             ...baseNav,
-            ...(isAdmin ? [{ to: "/admin", label: "Admin", icon: Shield } as const] : []),
+            ...(isAdmin
+              ? [
+                  { to: "/admin", label: "Admin", icon: Shield } as const,
+                  { to: "/admin/verification", label: "Verification", icon: UserCheck } as const,
+                ]
+              : []),
           ].map((item) => {
             const Icon = item.icon;
             const active = pathname === item.to;

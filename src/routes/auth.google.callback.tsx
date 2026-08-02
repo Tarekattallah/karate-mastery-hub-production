@@ -48,11 +48,19 @@ function GoogleCallbackPage() {
         const result = await googleCallback({ data: { code, state } });
         queryClient.setQueryData(["session"], result.user);
         queryClient.invalidateQueries({ queryKey: ["profile"] });
-        setStatus("success");
-        setMessage(`Welcome, ${result.user.fullName}!`);
-        setTimeout(() => {
-          navigate({ to: "/dashboard", replace: true });
-        }, 600);
+        if ((result as any).accessBlocked) {
+          setStatus("success");
+          setMessage("Your account is waiting for administrator approval.");
+          setTimeout(() => {
+            navigate({ to: "/verify-documents", replace: true });
+          }, 600);
+        } else {
+          setStatus("success");
+          setMessage(`Welcome, ${result.user.fullName}!`);
+          setTimeout(() => {
+            navigate({ to: "/dashboard", replace: true });
+          }, 600);
+        }
       } catch (err) {
         setStatus("error");
         setMessage(err instanceof Error ? err.message : "Google sign-in failed. Please try again.");

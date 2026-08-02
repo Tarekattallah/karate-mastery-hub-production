@@ -9,6 +9,8 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VerifyDocumentsRouteImport } from './routes/verify-documents'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
@@ -35,8 +37,19 @@ import { Route as AuthenticatedReferencesGuideParaKarateRulesRouteImport } from 
 import { Route as AuthenticatedReferencesGuideKumiteRulesRouteImport } from './routes/_authenticated.references.guide-kumite-rules'
 import { Route as AuthenticatedReferencesGuideKataRulesRouteImport } from './routes/_authenticated.references.guide-kata-rules'
 import { Route as AuthenticatedReferencesGuideJudgingSystemRouteImport } from './routes/_authenticated.references.guide-judging-system'
+import { Route as AuthenticatedAdminVerificationRouteImport } from './routes/_authenticated.admin.verification'
 import { Route as AuthenticatedAdminActivityLogsRouteImport } from './routes/_authenticated.admin.activity-logs'
 
+const VerifyDocumentsRoute = VerifyDocumentsRouteImport.update({
+  id: '/verify-documents',
+  path: '/verify-documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -176,6 +189,12 @@ const AuthenticatedReferencesGuideJudgingSystemRoute =
     path: '/guide-judging-system',
     getParentRoute: () => AuthenticatedReferencesRoute,
   } as any)
+const AuthenticatedAdminVerificationRoute =
+  AuthenticatedAdminVerificationRouteImport.update({
+    id: '/verification',
+    path: '/verification',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminActivityLogsRoute =
   AuthenticatedAdminActivityLogsRouteImport.update({
     id: '/activity-logs',
@@ -186,6 +205,8 @@ const AuthenticatedAdminActivityLogsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteWithChildren
+  '/register': typeof RegisterRoute
+  '/verify-documents': typeof VerifyDocumentsRoute
   '/about': typeof AuthenticatedAboutRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRoute
@@ -204,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/references': typeof AuthenticatedReferencesRouteWithChildren
   '/admin/activity-logs': typeof AuthenticatedAdminActivityLogsRoute
+  '/admin/verification': typeof AuthenticatedAdminVerificationRoute
   '/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
   '/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
   '/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
@@ -214,6 +236,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteWithChildren
+  '/register': typeof RegisterRoute
+  '/verify-documents': typeof VerifyDocumentsRoute
   '/about': typeof AuthenticatedAboutRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRoute
@@ -232,6 +256,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/references': typeof AuthenticatedReferencesRouteWithChildren
   '/admin/activity-logs': typeof AuthenticatedAdminActivityLogsRoute
+  '/admin/verification': typeof AuthenticatedAdminVerificationRoute
   '/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
   '/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
   '/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
@@ -244,6 +269,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
+  '/register': typeof RegisterRoute
+  '/verify-documents': typeof VerifyDocumentsRoute
   '/_authenticated/about': typeof AuthenticatedAboutRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
@@ -262,6 +289,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/references': typeof AuthenticatedReferencesRouteWithChildren
   '/_authenticated/admin/activity-logs': typeof AuthenticatedAdminActivityLogsRoute
+  '/_authenticated/admin/verification': typeof AuthenticatedAdminVerificationRoute
   '/_authenticated/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
   '/_authenticated/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
   '/_authenticated/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
@@ -274,6 +302,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/register'
+    | '/verify-documents'
     | '/about'
     | '/admin'
     | '/calendar'
@@ -292,6 +322,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/references'
     | '/admin/activity-logs'
+    | '/admin/verification'
     | '/references/guide-judging-system'
     | '/references/guide-kata-rules'
     | '/references/guide-kumite-rules'
@@ -302,6 +333,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/register'
+    | '/verify-documents'
     | '/about'
     | '/admin'
     | '/calendar'
@@ -320,6 +353,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/references'
     | '/admin/activity-logs'
+    | '/admin/verification'
     | '/references/guide-judging-system'
     | '/references/guide-kata-rules'
     | '/references/guide-kumite-rules'
@@ -331,6 +365,8 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/register'
+    | '/verify-documents'
     | '/_authenticated/about'
     | '/_authenticated/admin'
     | '/_authenticated/calendar'
@@ -349,6 +385,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/_authenticated/references'
     | '/_authenticated/admin/activity-logs'
+    | '/_authenticated/admin/verification'
     | '/_authenticated/references/guide-judging-system'
     | '/_authenticated/references/guide-kata-rules'
     | '/_authenticated/references/guide-kumite-rules'
@@ -361,10 +398,26 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
+  RegisterRoute: typeof RegisterRoute
+  VerifyDocumentsRoute: typeof VerifyDocumentsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/verify-documents': {
+      id: '/verify-documents'
+      path: '/verify-documents'
+      fullPath: '/verify-documents'
+      preLoaderRoute: typeof VerifyDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -547,6 +600,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedReferencesGuideJudgingSystemRouteImport
       parentRoute: typeof AuthenticatedReferencesRoute
     }
+    '/_authenticated/admin/verification': {
+      id: '/_authenticated/admin/verification'
+      path: '/verification'
+      fullPath: '/admin/verification'
+      preLoaderRoute: typeof AuthenticatedAdminVerificationRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/activity-logs': {
       id: '/_authenticated/admin/activity-logs'
       path: '/activity-logs'
@@ -559,10 +619,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminActivityLogsRoute: typeof AuthenticatedAdminActivityLogsRoute
+  AuthenticatedAdminVerificationRoute: typeof AuthenticatedAdminVerificationRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminActivityLogsRoute: AuthenticatedAdminActivityLogsRoute,
+  AuthenticatedAdminVerificationRoute: AuthenticatedAdminVerificationRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =
@@ -653,6 +715,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
+  RegisterRoute: RegisterRoute,
+  VerifyDocumentsRoute: VerifyDocumentsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

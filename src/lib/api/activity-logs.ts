@@ -70,6 +70,14 @@ export const listActivityLogs = createServerFn({ method: "GET" }).handler(async 
   }));
 });
 
+// Audit logs for verification admin actions (verification_*) are read-only and
+// can NEVER be deleted. Only non-audit general logs may be removed.
+const READ_ONLY_AUDIT_PREFIX = "verification_";
+
+function isReadOnlyAuditLog(log: { action?: string }): boolean {
+  return typeof log.action === "string" && log.action.startsWith(READ_ONLY_AUDIT_PREFIX);
+}
+
 export const deleteActivityLog = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
     const data = input as any;
@@ -80,6 +88,13 @@ export const deleteActivityLog = createServerFn({ method: "POST" })
     await requireAdmin();
     const { id } = data as { id: string };
     const { conn } = await getMongoose();
+
+    const log = await ActivityLog.findById(id);
+    if (!log) throw new Error("Log not found");
+    if (isReadOnlyAuditLog(log)) {
+      throw new Error("Audit logs for verification actions are read-only and cannot be deleted.");
+    }
+
     await ActivityLog.findByIdAndDelete(id);
     return { success: true };
   });
@@ -87,6 +102,7 @@ export const deleteActivityLog = createServerFn({ method: "POST" })
 export const clearAllActivityLogs = createServerFn({ method: "POST" }).handler(async () => {
   await requireAdmin();
   const { conn } = await getMongoose();
-  await ActivityLog.deleteMany({});
-  return { success: true };
+  // Never delete verification audit logs. Only clear general non-audit logs.
+  const result = await ActivityLog.deleteMany({ action: { $not: /^verification_/ } });
+  return { success: true, deletedCount: result.deletedCount };
 });
