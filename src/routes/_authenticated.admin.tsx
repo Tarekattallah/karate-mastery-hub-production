@@ -10,6 +10,10 @@ import {
   deleteStudent,
   listFeedback,
   listExamAttempts,
+  deleteFeedback,
+  deleteAllFeedback,
+  deleteExamAttempt,
+  deleteAllExamAttempts,
 } from "@/lib/api/admin";
 import {
   Shield,
@@ -116,6 +120,18 @@ function AdminPage() {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  const [deleteFeedbackOpen, setDeleteFeedbackOpen] = useState(false);
+  const [deleteAllFeedbackOpen, setDeleteAllFeedbackOpen] = useState(false);
+  const [deletingFeedback, setDeletingFeedback] = useState<{ id: string; message: string } | null>(
+    null,
+  );
+
+  const [deleteAttemptOpen, setDeleteAttemptOpen] = useState(false);
+  const [deleteAllAttemptsOpen, setDeleteAllAttemptsOpen] = useState(false);
+  const [deletingAttempt, setDeletingAttempt] = useState<{ id: string; exam_type: string } | null>(
+    null,
+  );
 
   const [addForm, setAddForm] = useState({
     fullName: "",
@@ -279,6 +295,66 @@ function AdminPage() {
     }
   };
 
+  const handleDeleteFeedback = async () => {
+    if (!deletingFeedback) return;
+    setSubmitting(true);
+    try {
+      await deleteFeedback({ data: { id: deletingFeedback.id } });
+      toast.success("Feedback deleted successfully");
+      setDeleteFeedbackOpen(false);
+      setDeletingFeedback(null);
+      queryClient.invalidateQueries({ queryKey: ["admin-feedback"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDeleteAllFeedback = async () => {
+    setSubmitting(true);
+    try {
+      await deleteAllFeedback();
+      toast.success("All feedback deleted successfully");
+      setDeleteAllFeedbackOpen(false);
+      queryClient.invalidateQueries({ queryKey: ["admin-feedback"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDeleteAttempt = async () => {
+    if (!deletingAttempt) return;
+    setSubmitting(true);
+    try {
+      await deleteExamAttempt({ data: { id: deletingAttempt.id } });
+      toast.success("Exam attempt deleted successfully");
+      setDeleteAttemptOpen(false);
+      setDeletingAttempt(null);
+      queryClient.invalidateQueries({ queryKey: ["admin-attempts"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDeleteAllAttempts = async () => {
+    setSubmitting(true);
+    try {
+      await deleteAllExamAttempts();
+      toast.success("All exam attempts deleted successfully");
+      setDeleteAllAttemptsOpen(false);
+      queryClient.invalidateQueries({ queryKey: ["admin-attempts"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div className="mx-auto max-w-6xl space-y-8" dir="ltr">
       {/* Header with clock */}
@@ -337,14 +413,36 @@ function AdminPage() {
       </Section>
 
       <Section title="Feedback">
+        <div className="flex justify-end p-4 pb-0 gap-2">
+          <Button
+            variant="outline"
+            onClick={() => setDeleteAllFeedbackOpen(true)}
+            disabled={!feedback?.length}
+            className="gap-2"
+          >
+            <Trash2 className="h-4 w-4" />
+            Delete All
+          </Button>
+        </div>
         <Table
-          headers={["Student", "Message", "Date"]}
+          headers={["Student", "Message", "Date", "Actions"]}
           rows={(feedback ?? []).map((f: any) => [
             nameById.get(f.user_id) ?? f.user_id?.slice(0, 8),
             f.message,
             <span className="whitespace-nowrap" key={f._id || f.id}>
               {new Date(f.created_at).toLocaleString()}
             </span>,
+            <div key={f._id || f.id} className="flex justify-end">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() =>
+                  setDeletingFeedback({ id: f._id || f.id, message: f.message.slice(0, 30) })
+                }
+              >
+                <Trash2 className="h-4 w-4 text-destructive" />
+              </Button>
+            </div>,
           ])}
         />
       </Section>
@@ -364,8 +462,19 @@ function AdminPage() {
       </Section>
 
       <Section title="Exam Attempts">
+        <div className="flex justify-end p-4 pb-0 gap-2">
+          <Button
+            variant="outline"
+            onClick={() => setDeleteAllAttemptsOpen(true)}
+            disabled={!attempts?.length}
+            className="gap-2"
+          >
+            <Trash2 className="h-4 w-4" />
+            Delete All
+          </Button>
+        </div>
         <Table
-          headers={["Student", "Exam", "Score", "Passed", "Date"]}
+          headers={["Student", "Exam", "Score", "Passed", "Date", "Actions"]}
           rows={(attempts ?? []).map((a: any) => [
             nameById.get(a.user_id) ?? a.user_id?.slice(0, 8),
             a.exam_type,
@@ -374,6 +483,15 @@ function AdminPage() {
             <span className="whitespace-nowrap" key={a._id || a.id}>
               {new Date(a.created_at).toLocaleString()}
             </span>,
+            <div key={a._id || a.id} className="flex justify-end">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setDeletingAttempt({ id: a._id || a.id, exam_type: a.exam_type })}
+              >
+                <Trash2 className="h-4 w-4 text-destructive" />
+              </Button>
+            </div>,
           ])}
         />
       </Section>
@@ -570,6 +688,98 @@ function AdminPage() {
             </Button>
             <Button variant="destructive" onClick={handleDelete} disabled={submitting}>
               {submitting ? "Deleting..." : "Delete"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={deleteFeedbackOpen} onOpenChange={setDeleteFeedbackOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete feedback</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete this feedback? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setDeleteFeedbackOpen(false)}
+              disabled={submitting}
+            >
+              Cancel
+            </Button>
+            <Button variant="destructive" onClick={handleDeleteFeedback} disabled={submitting}>
+              {submitting ? "Deleting..." : "Delete"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={deleteAllFeedbackOpen} onOpenChange={setDeleteAllFeedbackOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete all feedback</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete all feedback messages? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setDeleteAllFeedbackOpen(false)}
+              disabled={submitting}
+            >
+              Cancel
+            </Button>
+            <Button variant="destructive" onClick={handleDeleteAllFeedback} disabled={submitting}>
+              {submitting ? "Deleting..." : "Delete All"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={deleteAttemptOpen} onOpenChange={setDeleteAttemptOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete exam attempt</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete this exam attempt? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setDeleteAttemptOpen(false)}
+              disabled={submitting}
+            >
+              Cancel
+            </Button>
+            <Button variant="destructive" onClick={handleDeleteAttempt} disabled={submitting}>
+              {submitting ? "Deleting..." : "Delete"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={deleteAllAttemptsOpen} onOpenChange={setDeleteAllAttemptsOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete all exam attempts</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete all exam attempts? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setDeleteAllAttemptsOpen(false)}
+              disabled={submitting}
+            >
+              Cancel
+            </Button>
+            <Button variant="destructive" onClick={handleDeleteAllAttempts} disabled={submitting}>
+              {submitting ? "Deleting..." : "Delete All"}
             </Button>
           </DialogFooter>
         </DialogContent>

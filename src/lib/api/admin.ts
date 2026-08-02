@@ -133,6 +133,48 @@ export const deleteStudent = createServerFn({ method: "POST" })
     return { success: true };
   });
 
+export const deleteFeedback = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const data = input as any;
+    if (!data?.id || typeof data.id !== "string") throw new Error("Feedback ID is required");
+    return input;
+  })
+  .handler(async ({ data }) => {
+    await requireAdmin();
+    const { id } = data as { id: string };
+    const { conn } = await getMongoose();
+    await Feedback.findByIdAndDelete(id);
+    return { success: true };
+  });
+
+export const deleteAllFeedback = createServerFn({ method: "POST" }).handler(async () => {
+  await requireAdmin();
+  const { conn } = await getMongoose();
+  await Feedback.deleteMany({});
+  return { success: true };
+});
+
+export const deleteExamAttempt = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const data = input as any;
+    if (!data?.id || typeof data.id !== "string") throw new Error("Attempt ID is required");
+    return input;
+  })
+  .handler(async ({ data }) => {
+    await requireAdmin();
+    const { id } = data as { id: string };
+    const { conn } = await getMongoose();
+    await ExamAttempt.findByIdAndDelete(id);
+    return { success: true };
+  });
+
+export const deleteAllExamAttempts = createServerFn({ method: "POST" }).handler(async () => {
+  await requireAdmin();
+  const { conn } = await getMongoose();
+  await ExamAttempt.deleteMany({});
+  return { success: true };
+});
+
 export const listFeedback = createServerFn({ method: "GET" }).handler(async () => {
   await requireAdmin();
   const { conn } = await getMongoose();
