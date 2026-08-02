@@ -17,6 +17,7 @@ import {
   MessageCircle,
   Sun,
   Moon,
+  Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
@@ -32,6 +33,7 @@ const baseNav = [
   { to: "/kata-exam", label: "Kata Exam", icon: ClipboardCheck },
   { to: "/kumite-exam", label: "Kumite Exam", icon: ClipboardCheck },
   { to: "/chat", label: "Chat", icon: MessageCircle },
+  { to: "/about", label: "About", icon: Info },
   { to: "/profile", label: "Profile", icon: User },
   { to: "/feedback", label: "Feedback", icon: MessageSquare },
   { to: "/notes", label: "Notes", icon: StickyNote },

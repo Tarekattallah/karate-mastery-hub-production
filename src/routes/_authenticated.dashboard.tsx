@@ -234,12 +234,57 @@ function Dashboard() {
         </div>
       </div>
 
+      {/* About Karate Section */}
+      <div className="space-y-4">
+        <h2 className="font-display text-2xl font-bold text-primary">
+          About Karate Officiating / عن التحكيم في الكاراتيه
+        </h2>
+        <div className="grid gap-5 md:grid-cols-3">
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+            <div className="mb-3 text-2xl">🥋</div>
+            <h3 className="font-display text-base font-bold text-primary">What is WKF Karate?</h3>
+            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+              Under the World Karate Federation (WKF), Karate competition is governed by
+              standardized rules covering Kata and Kumite. Referees must master both disciplines to
+              officiate national and international tournaments fairly and accurately.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+            <div className="mb-3 text-2xl">🌏</div>
+            <h3 className="font-display text-base font-bold text-primary">
+              Global Officiating Standards
+            </h3>
+            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+              WKF referee exams are held worldwide and require deep knowledge of competition rules,
+              scoring systems, and conduct protocols. This platform prepares candidates for those
+              official assessments with structured study and realistic practice.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+            <div className="mb-3 text-2xl">📜</div>
+            <h3 className="font-display text-base font-bold text-primary">Kata & Kumite Judging</h3>
+            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+              Kata judging evaluates technique, timing, and spirit. Kumite judging requires instant
+              decisions on scoring, warnings, and disqualifications. Both require rigorous study and
+              practice — exactly what this platform provides.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* General Services & Tools Grid */}
       <div className="space-y-4">
         <h2 className="font-display text-2xl font-bold text-primary">
           General Services & Tools / الخدمات العامة والأدوات
         </h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <RulesCard
+            to="/about"
+            emoji="ℹ️"
+            title="About the Platform"
+            desc="Learn about WKF officiating standards and how this platform prepares referees."
+            cta="Read More"
+          />
           <RulesCard
             to="/notes"
             emoji="📓"
