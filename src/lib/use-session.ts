@@ -6,6 +6,7 @@ export interface Session {
   email: string;
   fullName: string;
   role: "admin" | "student";
+  emailVerified?: boolean;
 }
 
 export function useSession() {
@@ -18,7 +19,7 @@ export function useSession() {
       return result.user || null;
     },
     staleTime: 1000 * 60 * 5, // Cache user session for 5 minutes
-    gcTime: 1000 * 60 * 30,    // Keep cache in memory for 30 minutes
+    gcTime: 1000 * 60 * 30, // Keep cache in memory for 30 minutes
   });
 
   const signIn = async (email: string, password: string) => {

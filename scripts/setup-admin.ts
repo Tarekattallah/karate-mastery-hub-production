@@ -40,6 +40,9 @@ async function main() {
     email: normalizedEmail,
     passwordHash,
     role: "admin",
+    provider: "email",
+    emailVerified: true, // Admin bootstrap account is pre-verified
+    sessionVersion: 0,
   });
 
   await user.save();

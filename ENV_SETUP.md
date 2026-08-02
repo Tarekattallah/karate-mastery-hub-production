@@ -1,0 +1,197 @@
+# ENV_SETUP.md — Environment Configuration Guide
+
+This document describes every environment variable used by the Karate Learning
+Platform, how to obtain the required keys, and how to set up the full
+authentication stack (email/OTP + Google OAuth).
+
+---
+
+## 1. Quick reference
+
+| Variable                    | Required for                         | Default / status     |
+| --------------------------- | ------------------------------------ | -------------------- |
+| `MONGODB_URI`               | Everything (database)                | **Required**         |
+| `SESSION_SECRET`            | Session & OAuth cookie signing       | **Required**         |
+| `ADMIN_EMAIL`               | `npm run setup:admin`                | For setup script     |
+| `ADMIN_INITIAL_PASSWORD`    | `npm run setup:admin`                | For setup script     |
+| `GOOGLE_CLIENT_ID`          | Google OAuth sign-in                 | Optional (feature)   |
+| `GOOGLE_CLIENT_SECRET`      | Google OAuth sign-in                 | Optional (feature)   |
+| `GOOGLE_REDIRECT_URI`       | Google OAuth sign-in                 | Optional (feature)   |
+| `RESEND_API_KEY`            | Email verification / password reset  | Optional (feature)   |
+| `RESEND_FROM_EMAIL`         | Email verification / password reset  | Optional (feature)   |
+| `NODE_ENV`                  | Runtime mode (`development`)         | Optional             |
+
+> **Note on optional vars:** if `GOOGLE_*` or `RESEND_*` are not set, the app
+> still works. Google sign-in shows "not configured", and OTP emails are logged
+> to the server console instead of being sent (development only).
+
+---
+
+## 2. Setting up your `.env` file
+
+1. Copy the template:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Fill in at least `MONGODB_URI` and `SESSION_SECRET`.
+
+3. Generate a strong `SESSION_SECRET`:
+
+   ```bash
+   node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+   ```
+
+4. Run the admin bootstrap (optional but recommended):
+
+   ```bash
+   npm run setup:admin
+   ```
+
+---
+
+## 3. MongoDB
+
+The app connects to MongoDB using `MONGODB_URI` and uses the `karate_mastery_hub`
+database. Create a database user with read/write access to that database.
+
+```env
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net
+```
+
+---
+
+## 4. Session cookie security
+
+`SESSION_SECRET` is an HMAC-SHA256 key. It signs:
+- the session cookie (`session`)
+- the OAuth CSRF state cookie (`oauth_state`)
+
+If the secret changes, **all existing sessions are invalidated**.
+
+```env
+SESSION_SECRET=<64 hex chars>
+```
+
+---
+
+## 5. Google OAuth setup (Continue with Google)
+
+1. Go to the [Google Cloud Console](https://console.cloud.google.com/).
+2. Create a project (or pick an existing one).
+3. **OAuth consent screen**:
+   - Set app name, support email.
+   - Add the scopes `email`, `profile`, `openid` (default for sign-in).
+   - Add **test users** while in "Testing" mode.
+4. **Credentials → Create credentials → OAuth client ID**:
+   - Application type: **Web application**.
+   - **Authorized JS origins**: `http://localhost:5173` (dev) and your production origin.
+   - **Authorized redirect URIs** add **exactly**:
+     - `http://localhost:5173/auth/google/callback`
+     - `https://<your-domain>/auth/google/callback`
+5. Copy the **Client ID** and **Client secret**.
+
+```env
+GOOGLE_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=GOCSPX-xxxxxxxx
+GOOGLE_REDIRECT_URI=http://localhost:5173/auth/google/callback
+```
+
+> The redirect URI in `.env` **must exactly match** one of the URIs registered
+> in Google. Otherwise the OAuth flow fails with `redirect_uri_mismatch`.
+
+---
+
+## 6. Resend email setup (OTP verification + password reset)
+
+The platform sends email using the [Resend HTTP API](https://resend.com).
+
+1. Sign up at [resend.com](https://resend.com) and create an API key:
+   - API keys look like `re_...`.
+2. Add and verify a domain (or use a verified single sender address).
+3. Set the verified "from" address.
+
+```env
+RESEND_API_KEY=re_XXXXXXXXXXXXXXXX
+RESEND_FROM_EMAIL=Karate Learning <noreply@yourdomain.com>
+```
+
+**Development fallback:** if `RESEND_API_KEY`/`RESEND_FROM_EMAIL` are unset and
+`NODE_ENV !== "production"`, the OTP/reset codes are printed to the server
+console with a `[dev-otp]` prefix so you can still complete the flow locally.
+
+---
+
+## 7. Admin account
+
+The bootstrap script `scripts/setup-admin.ts` creates an admin user using:
+
+```env
+ADMIN_EMAIL=admin@example.com
+ADMIN_INITIAL_PASSWORD=ChangeMe_12345
+```
+
+Run it once with `npm run setup:admin`. It:
+- Creates an admin account with `emailVerified: true`, `provider: "email"`.
+- Demotes any other `admin` role users to `student` (single-admin policy).
+
+---
+
+## 8. Authentication flows implemented
+
+### Email register → OTP verify
+1. User registers with full name, email, password.
+2. Server creates the user with `emailVerified: false` and sends a 6-digit OTP.
+3. User enters the OTP on the `/auth` page → `verifyEmail` serverFn.
+4. Server marks `emailVerified: true`, clears OTP data, issues session cookie.
+5. User is redirected to `/dashboard`.
+
+### Email login
+1. If the user is verified, a session cookie is issued immediately.
+2. If `emailVerified` is `false`, the server sends a fresh OTP and the client
+   shows the verification step before issuing a session.
+
+### Password reset
+1. User clicks "Forgot password?" and enters email.
+2. Server sends a 6-digit reset code (only if an account exists; always returns
+   the same response to avoid email enumeration).
+3. User enters the code + new password.
+4. Server verifies, updates the hash, increments `sessionVersion` (invalidates
+   all existing sessions), and requires re-login.
+
+### Google OAuth
+1. Client calls `getGoogleAuthUrl` serverFn (redirects to Google).
+2. Google redirects back to `/auth/google/callback` with `?code&state`.
+3. The callback route validates the CSRF `state` cookie, exchanges the code for
+   tokens, fetches the Google profile, and upserts the user.
+4. On success a session cookie is issued and the user goes to `/dashboard`.
+
+### Session versioning / logout everywhere
+- Password reset increments `sessionVersion`, invalidating all devices.
+- This is enforced in both `getCurrentUser` and the server auth middleware.
+
+---
+
+## 9. Troubleshooting
+
+**Build hangs after `[nitro:vercel]` log lines**
+- This is caused by concurrent `vite dev` servers holding locks on shared nitro
+  build dirs (`node_modules/.nitro`, `.vercel/output`).
+- Stop dev servers before running `npm run build`.
+- Type checks: `npx tsc --noEmit`.
+- Lint: `npx eslint .`.
+
+**Google OAuth `redirect_uri_mismatch`**
+- Confirm `GOOGLE_REDIRECT_URI` exactly matches an authorized redirect URI in
+  the Google Cloud console.
+
+**OTP emails not arriving**
+- Confirm `RESEND_API_KEY`/`RESEND_FROM_EMAIL` are set and the from-address is
+  verified in Resend.
+- In development, check the server console for `[dev-otp]` lines.
+
+**"SESSION_SECRET must be set to a secure value."**
+- Set `SESSION_SECRET` to a long random string (see §4). The placeholder value
+  is refused on purpose.
+

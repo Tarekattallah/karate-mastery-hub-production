@@ -5,6 +5,7 @@ export interface Session {
   email: string;
   fullName: string;
   role: "admin" | "student";
+  emailVerified?: boolean;
 }
 
 export const SessionContext = createContext<Session | null>(null);

@@ -78,6 +78,9 @@ export const createStudent = createServerFn({ method: "POST" })
       role: "student",
       governorate: governorate || undefined,
       refereeGrade: refereeGrade || undefined,
+      provider: "email",
+      emailVerified: true, // Admin-created accounts are pre-verified
+      sessionVersion: 0,
     });
 
     await user.save();

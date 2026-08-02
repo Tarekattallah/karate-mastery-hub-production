@@ -28,6 +28,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated.chat'
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated.calendar'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
+import { Route as AuthGoogleCallbackRouteImport } from './routes/auth.google.callback'
 import { Route as AuthenticatedReferencesParaKarateKataRouteImport } from './routes/_authenticated.references.para-karate-kata'
 import { Route as AuthenticatedReferencesGuideParaKarateRulesRouteImport } from './routes/_authenticated.references.guide-para-karate-rules'
 import { Route as AuthenticatedReferencesGuideKumiteRulesRouteImport } from './routes/_authenticated.references.guide-kumite-rules'
@@ -134,6 +135,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthGoogleCallbackRoute = AuthGoogleCallbackRouteImport.update({
+  id: '/google/callback',
+  path: '/google/callback',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AuthenticatedReferencesParaKarateKataRoute =
   AuthenticatedReferencesParaKarateKataRouteImport.update({
     id: '/para-karate-kata',
@@ -173,7 +179,7 @@ const AuthenticatedAdminActivityLogsRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRoute
   '/chat': typeof AuthenticatedChatRoute
@@ -196,10 +202,11 @@ export interface FileRoutesByFullPath {
   '/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
   '/references/guide-para-karate-rules': typeof AuthenticatedReferencesGuideParaKarateRulesRoute
   '/references/para-karate-kata': typeof AuthenticatedReferencesParaKarateKataRoute
+  '/auth/google/callback': typeof AuthGoogleCallbackRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRoute
   '/chat': typeof AuthenticatedChatRoute
@@ -222,12 +229,13 @@ export interface FileRoutesByTo {
   '/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
   '/references/guide-para-karate-rules': typeof AuthenticatedReferencesGuideParaKarateRulesRoute
   '/references/para-karate-kata': typeof AuthenticatedReferencesParaKarateKataRoute
+  '/auth/google/callback': typeof AuthGoogleCallbackRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
   '/_authenticated/chat': typeof AuthenticatedChatRoute
@@ -250,6 +258,7 @@ export interface FileRoutesById {
   '/_authenticated/references/guide-kumite-rules': typeof AuthenticatedReferencesGuideKumiteRulesRoute
   '/_authenticated/references/guide-para-karate-rules': typeof AuthenticatedReferencesGuideParaKarateRulesRoute
   '/_authenticated/references/para-karate-kata': typeof AuthenticatedReferencesParaKarateKataRoute
+  '/auth/google/callback': typeof AuthGoogleCallbackRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -278,6 +287,7 @@ export interface FileRouteTypes {
     | '/references/guide-kumite-rules'
     | '/references/guide-para-karate-rules'
     | '/references/para-karate-kata'
+    | '/auth/google/callback'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -304,6 +314,7 @@ export interface FileRouteTypes {
     | '/references/guide-kumite-rules'
     | '/references/guide-para-karate-rules'
     | '/references/para-karate-kata'
+    | '/auth/google/callback'
   id:
     | '__root__'
     | '/'
@@ -331,12 +342,13 @@ export interface FileRouteTypes {
     | '/_authenticated/references/guide-kumite-rules'
     | '/_authenticated/references/guide-para-karate-rules'
     | '/_authenticated/references/para-karate-kata'
+    | '/auth/google/callback'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
-  AuthRoute: typeof AuthRoute
+  AuthRoute: typeof AuthRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -474,6 +486,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/auth/google/callback': {
+      id: '/auth/google/callback'
+      path: '/google/callback'
+      fullPath: '/auth/google/callback'
+      preLoaderRoute: typeof AuthGoogleCallbackRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_authenticated/references/para-karate-kata': {
       id: '/_authenticated/references/para-karate-kata'
       path: '/para-karate-kata'
@@ -599,10 +618,20 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
   AuthenticatedRouteChildren,
 )
 
+interface AuthRouteChildren {
+  AuthGoogleCallbackRoute: typeof AuthGoogleCallbackRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthGoogleCallbackRoute: AuthGoogleCallbackRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
-  AuthRoute: AuthRoute,
+  AuthRoute: AuthRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
