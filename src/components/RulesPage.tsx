@@ -18,9 +18,8 @@ export function RulesPage({
 }) {
   const [loading, setLoading] = useState(true);
 
-  const absoluteUrl = typeof window !== "undefined"
-    ? new URL(pdfUrl, window.location.origin).toString()
-    : pdfUrl;
+  const absoluteUrl =
+    typeof window !== "undefined" ? new URL(pdfUrl, window.location.origin).toString() : pdfUrl;
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 4000);

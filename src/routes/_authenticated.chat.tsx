@@ -152,14 +152,18 @@ function ChatPage() {
 
   // Build a quick lookup map: userId -> isOnline from all available sources
   const onlineMap: Record<string, boolean> = {};
-  referees.forEach((r: any) => { onlineMap[r.id] = r.isOnline; });
-  allUsers.forEach((u: any) => { onlineMap[u.id] = u.isOnline; });
-  chatStatuses.forEach((s: any) => { onlineMap[s.userId] = s.isOnline; });
+  referees.forEach((r: any) => {
+    onlineMap[r.id] = r.isOnline;
+  });
+  allUsers.forEach((u: any) => {
+    onlineMap[u.id] = u.isOnline;
+  });
+  chatStatuses.forEach((s: any) => {
+    onlineMap[s.userId] = s.isOnline;
+  });
 
   // For the active chat: get the other participant's online status
-  const otherParticipantStatus = chatStatuses.find(
-    (s: any) => s.userId !== user?.userId
-  );
+  const otherParticipantStatus = chatStatuses.find((s: any) => s.userId !== user?.userId);
   const otherIsOnline = otherParticipantStatus?.isOnline || false;
 
   // Search: only exact email match — no quick name search
@@ -274,9 +278,7 @@ function ChatPage() {
     qc.setQueryData(["chats", user?.userId], (old: any) => {
       if (!old) return old;
       return old.map((c: any) =>
-        c.id === chatId
-          ? { ...c, settings: { ...c.settings, isMuted: !c.settings?.isMuted } }
-          : c
+        c.id === chatId ? { ...c, settings: { ...c.settings, isMuted: !c.settings?.isMuted } } : c,
       );
     });
     try {
@@ -289,7 +291,10 @@ function ChatPage() {
   }
 
   async function handleDeleteChat(chatId: string) {
-    if (!window.confirm("هل أنت متأكد من حذف هذه المحادثة؟ سيتم حذف جميع الرسائل ولا يمكن التراجع.")) return;
+    if (
+      !window.confirm("هل أنت متأكد من حذف هذه المحادثة؟ سيتم حذف جميع الرسائل ولا يمكن التراجع.")
+    )
+      return;
     // Optimistic: remove from local list immediately
     qc.setQueryData(["chats", user?.userId], (old: any) => {
       if (!old) return old;
@@ -335,11 +340,15 @@ function ChatPage() {
       if (!prev) return prev;
       return {
         ...prev,
-        participantIds: prev.participantIds ? prev.participantIds.filter((id: string) => id !== userId) : [],
+        participantIds: prev.participantIds
+          ? prev.participantIds.filter((id: string) => id !== userId)
+          : [],
       };
     });
     try {
-      await updateGroupParticipants({ data: { chatId: selectedGroup.id, userId, action: "remove" } });
+      await updateGroupParticipants({
+        data: { chatId: selectedGroup.id, userId, action: "remove" },
+      });
       qc.invalidateQueries({ queryKey: ["chats", user?.userId] });
     } catch {
       // silent — revert on error
@@ -374,7 +383,10 @@ function ChatPage() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => { setShowAdminPanel(!showAdminPanel); setView("admin"); }}
+                onClick={() => {
+                  setShowAdminPanel(!showAdminPanel);
+                  setView("admin");
+                }}
                 className={`h-8 w-8 p-0 ${showAdminPanel ? "text-[var(--gold)]" : "text-muted-foreground"}`}
                 title="Admin Panel"
               >
@@ -384,7 +396,10 @@ function ChatPage() {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => { setView("referees"); setSearchQuery(""); }}
+              onClick={() => {
+                setView("referees");
+                setSearchQuery("");
+              }}
               className="h-8 w-8 p-0 text-muted-foreground"
               title="Find Referees / ابحث عن حكام"
             >
@@ -413,7 +428,9 @@ function ChatPage() {
               <div className="rounded-2xl bg-muted p-5 mb-4">
                 <MessageCircle className="h-10 w-10 text-muted-foreground/40" />
               </div>
-              <p className="font-display text-base font-semibold text-muted-foreground">No conversations yet</p>
+              <p className="font-display text-base font-semibold text-muted-foreground">
+                No conversations yet
+              </p>
               <p className="mt-1.5 text-xs text-muted-foreground/70">
                 Click <UserPlus className="inline h-3 w-3" /> to find referees
               </p>
@@ -421,7 +438,10 @@ function ChatPage() {
           ) : (
             <>
               <button
-                onClick={() => { setView("conversations"); setActiveChatId(null); }}
+                onClick={() => {
+                  setView("conversations");
+                  setActiveChatId(null);
+                }}
                 className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${
                   view === "conversations" && !activeChatId
                     ? "bg-[var(--gold)]/10 text-[var(--gold)]"
@@ -434,7 +454,10 @@ function ChatPage() {
               {chats.map((chat: any) => (
                 <button
                   key={chat.id}
-                  onClick={() => { setActiveChatId(chat.id); setView("messages"); }}
+                  onClick={() => {
+                    setActiveChatId(chat.id);
+                    setView("messages");
+                  }}
                   className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${
                     activeChatId === chat.id
                       ? "bg-[var(--gold)]/10 text-[var(--gold)]"
@@ -442,7 +465,8 @@ function ChatPage() {
                   }`}
                 >
                   <div className="relative shrink-0">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full"
+                    <div
+                      className="flex h-10 w-10 items-center justify-center rounded-full"
                       style={{ background: "var(--gradient-hero)" }}
                     >
                       <span className="text-sm font-bold text-white">
@@ -451,23 +475,29 @@ function ChatPage() {
                     </div>
                     {chat.type === "direct" && chat.participantIds && (
                       <span
-                        className={`absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white dark:border-gray-900 ${
-                          (() => {
-                            const otherId = chat.participantIds.find((pid: string) => pid !== user?.userId);
-                            return otherId && onlineMap[otherId] ? "bg-green-400" : "bg-gray-400";
-                          })()
-                        }`}
+                        className={`absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white dark:border-gray-900 ${(() => {
+                          const otherId = chat.participantIds.find(
+                            (pid: string) => pid !== user?.userId,
+                          );
+                          return otherId && onlineMap[otherId] ? "bg-green-400" : "bg-gray-400";
+                        })()}`}
                       />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="truncate font-semibold">{chat.displayName}</span>
-                    {chat.type === "group" && <Users className="h-3 w-3 shrink-0 text-blue-400" />}
-                    {chat.settings?.isMuted && <VolumeX className="h-3 w-3 shrink-0 text-muted-foreground" />}
-                  </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="truncate font-semibold">{chat.displayName}</span>
+                      {chat.type === "group" && (
+                        <Users className="h-3 w-3 shrink-0 text-blue-400" />
+                      )}
+                      {chat.settings?.isMuted && (
+                        <VolumeX className="h-3 w-3 shrink-0 text-muted-foreground" />
+                      )}
+                    </div>
                     {chat.lastMessage && (
-                      <div className="truncate text-xs text-muted-foreground/70 mt-0.5">{chat.lastMessage.text}</div>
+                      <div className="truncate text-xs text-muted-foreground/70 mt-0.5">
+                        {chat.lastMessage.text}
+                      </div>
                     )}
                   </div>
                   <div className="flex flex-col items-end gap-1 shrink-0">
@@ -498,19 +528,25 @@ function ChatPage() {
               >
                 <ArrowLeft className="h-4 w-4" />
               </Button>
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+              <div
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
                 style={{ background: "var(--gradient-hero)" }}
               >
                 <span className="text-sm font-bold text-white">
-                  {activeChat?.isAdminGroup ? "A" : activeChat?.displayName?.charAt(0)?.toUpperCase() || "?"}
+                  {activeChat?.isAdminGroup
+                    ? "A"
+                    : activeChat?.displayName?.charAt(0)?.toUpperCase() || "?"}
                 </span>
               </div>
               <div className="flex-1 min-w-0">
                 <div className="font-display font-semibold text-primary flex items-center gap-2 truncate">
                   {activeChat?.displayName || "Chat"}
-                  {activeChat?.isAdminGroup && <Shield className="h-4 w-4 shrink-0 text-amber-500" />}
+                  {activeChat?.isAdminGroup && (
+                    <Shield className="h-4 w-4 shrink-0 text-amber-500" />
+                  )}
                   {!activeChat?.isAdminGroup && activeChat?.type === "direct" && (
-                    <span className={`inline-block h-2.5 w-2.5 rounded-full ${otherIsOnline ? "bg-green-400" : "bg-gray-400"}`}
+                    <span
+                      className={`inline-block h-2.5 w-2.5 rounded-full ${otherIsOnline ? "bg-green-400" : "bg-gray-400"}`}
                       title={otherIsOnline ? "Online" : "Offline"}
                     />
                   )}
@@ -519,7 +555,9 @@ function ChatPage() {
                       {otherIsOnline ? "Online" : "Offline"}
                     </span>
                   )}
-                  {isMuted && <span className="text-xs font-normal text-muted-foreground">(Read-only)</span>}
+                  {isMuted && (
+                    <span className="text-xs font-normal text-muted-foreground">(Read-only)</span>
+                  )}
                 </div>
               </div>
               {isAdmin && activeChat?.type === "group" && (
@@ -584,29 +622,40 @@ function ChatPage() {
                 const isMe = msg.senderId === user?.userId;
                 const otherParticipants = activeChat?.participantIds || [];
                 // Count how many other participants have read this message
-                const otherReadCount = otherParticipants.filter((pid: string) =>
-                  pid !== user?.userId && msg.readBy?.includes(pid)
+                const otherReadCount = otherParticipants.filter(
+                  (pid: string) => pid !== user?.userId && msg.readBy?.includes(pid),
                 ).length;
-                const totalOtherParticipants = otherParticipants.filter((pid: string) => pid !== user?.userId).length;
-                const allSeen = totalOtherParticipants > 0 && otherReadCount >= totalOtherParticipants;
+                const totalOtherParticipants = otherParticipants.filter(
+                  (pid: string) => pid !== user?.userId,
+                ).length;
+                const allSeen =
+                  totalOtherParticipants > 0 && otherReadCount >= totalOtherParticipants;
                 return (
                   <div key={msg.id} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
                     <div
                       className={`max-w-[80%] rounded-2xl px-4 py-2.5 ${
                         isMe ? "rounded-br-md" : "rounded-bl-md"
                       }`}
-                      style={isMe
-                        ? { background: "var(--gradient-gold)", color: "var(--gold-foreground)" }
-                        : { backgroundColor: "var(--muted)", color: "var(--foreground)" }
+                      style={
+                        isMe
+                          ? { background: "var(--gradient-gold)", color: "var(--gold-foreground)" }
+                          : { backgroundColor: "var(--muted)", color: "var(--foreground)" }
                       }
                     >
                       {!isMe && (
-                        <div className="mb-0.5 text-xs font-semibold" style={{ color: "var(--gold)" }}>
+                        <div
+                          className="mb-0.5 text-xs font-semibold"
+                          style={{ color: "var(--gold)" }}
+                        >
                           {msg.senderName}
                         </div>
                       )}
-                      <div className="text-sm whitespace-pre-wrap break-words leading-relaxed">{msg.text}</div>
-                      <div className={`mt-1 flex items-center gap-1 ${isMe ? "justify-end" : "justify-start"}`}>
+                      <div className="text-sm whitespace-pre-wrap break-words leading-relaxed">
+                        {msg.text}
+                      </div>
+                      <div
+                        className={`mt-1 flex items-center gap-1 ${isMe ? "justify-end" : "justify-start"}`}
+                      >
                         <span className="text-[10px] opacity-60">
                           {new Date(msg.createdAt).toLocaleTimeString(undefined, {
                             hour: "2-digit",
@@ -614,7 +663,16 @@ function ChatPage() {
                           })}
                         </span>
                         {isMe && (
-                          <span className="text-[10px] flex items-center" title={allSeen ? "Seen by all" : otherReadCount > 0 ? `Seen by ${otherReadCount}` : "Sent"}>
+                          <span
+                            className="text-[10px] flex items-center"
+                            title={
+                              allSeen
+                                ? "Seen by all"
+                                : otherReadCount > 0
+                                  ? `Seen by ${otherReadCount}`
+                                  : "Sent"
+                            }
+                          >
                             {allSeen ? (
                               <div className="flex">
                                 <CheckCircle className="h-3 w-3 text-blue-400" />
@@ -642,7 +700,9 @@ function ChatPage() {
                 placeholder={isMuted && !isAdmin ? "Chat is read-only..." : "Type a message..."}
                 value={messageText}
                 onChange={(e) => setMessageText(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter") handleSend(); }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleSend();
+                }}
                 disabled={isMuted && !isAdmin}
                 className="flex-1"
               />
@@ -690,14 +750,18 @@ function ChatPage() {
               {searchQuery.trim() && filteredReferees.length === 0 && (
                 <div className="rounded-2xl border border-border bg-card p-10 text-center shadow-[var(--shadow-soft)]">
                   <Search className="mx-auto h-10 w-10 text-muted-foreground/30" />
-                  <p className="mt-3 font-display text-lg font-semibold text-muted-foreground">No referees found</p>
+                  <p className="mt-3 font-display text-lg font-semibold text-muted-foreground">
+                    No referees found
+                  </p>
                   <p className="text-sm text-muted-foreground/70">Try a different name or email</p>
                 </div>
               )}
               {!searchQuery.trim() && (
                 <div className="rounded-2xl border border-border bg-card p-10 text-center shadow-[var(--shadow-soft)]">
                   <Search className="mx-auto h-10 w-10 text-muted-foreground/30" />
-                  <p className="mt-3 font-display text-lg font-semibold text-muted-foreground">Type to search</p>
+                  <p className="mt-3 font-display text-lg font-semibold text-muted-foreground">
+                    Type to search
+                  </p>
                   <p className="text-sm text-muted-foreground/70">
                     Search by name (any part) or email (full match)
                   </p>
@@ -707,7 +771,9 @@ function ChatPage() {
                 const isLocallyPending = !!localPending[ref.id];
                 const isServerPending = outgoing.some((o: any) => o.toUserId === ref.id);
                 const isPending = isLocallyPending || isServerPending;
-                const pendingRequestId = localPending[ref.id]?.requestId || outgoing.find((o: any) => o.toUserId === ref.id)?.id;
+                const pendingRequestId =
+                  localPending[ref.id]?.requestId ||
+                  outgoing.find((o: any) => o.toUserId === ref.id)?.id;
                 return (
                   <div
                     key={ref.id}
@@ -723,14 +789,19 @@ function ChatPage() {
                       <div>
                         <div className="font-semibold text-primary flex items-center gap-2">
                           {ref.fullName}
-                          <span className={`inline-block h-2.5 w-2.5 rounded-full ${ref.isOnline ? "bg-green-400" : "bg-gray-400"}`}
+                          <span
+                            className={`inline-block h-2.5 w-2.5 rounded-full ${ref.isOnline ? "bg-green-400" : "bg-gray-400"}`}
                             title={ref.isOnline ? "Online / نشط" : "Offline / غير نشط"}
                           />
                         </div>
                         <div className="text-xs text-muted-foreground flex items-center gap-2">
                           <span>Referee • {ref.refereeGrade}</span>
                           <span className="text-[10px] text-muted-foreground/60">
-                            {ref.isOnline ? "Online" : ref.lastActive ? `Last seen ${new Date(ref.lastActive).toLocaleDateString()}` : "Offline"}
+                            {ref.isOnline
+                              ? "Online"
+                              : ref.lastActive
+                                ? `Last seen ${new Date(ref.lastActive).toLocaleDateString()}`
+                                : "Offline"}
                           </span>
                         </div>
                       </div>
@@ -747,7 +818,9 @@ function ChatPage() {
                       </Button>
                     ) : isPending ? (
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">Pending</span>
+                        <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">
+                          Pending
+                        </span>
                         <Button
                           size="sm"
                           variant="outline"
@@ -774,7 +847,12 @@ function ChatPage() {
               })}
             </div>
 
-            <Button variant="outline" size="sm" onClick={() => setView("conversations")} className="gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setView("conversations")}
+              className="gap-2"
+            >
               <ArrowLeft className="h-4 w-4" /> Back
             </Button>
           </div>
@@ -833,7 +911,10 @@ function ChatPage() {
                           size="sm"
                           onClick={() => handleRespond(req.id, "accept")}
                           className="gap-1"
-                          style={{ backgroundColor: "var(--gold)", color: "var(--gold-foreground)" }}
+                          style={{
+                            backgroundColor: "var(--gold)",
+                            color: "var(--gold-foreground)",
+                          }}
                         >
                           <Check className="h-4 w-4" /> Accept
                         </Button>
@@ -887,7 +968,12 @@ function ChatPage() {
               </div>
             )}
 
-            <Button variant="outline" size="sm" onClick={() => setView("conversations")} className="gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setView("conversations")}
+              className="gap-2"
+            >
               <ArrowLeft className="h-4 w-4" /> Back
             </Button>
           </div>
@@ -912,10 +998,13 @@ function ChatPage() {
             <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
               <div className="flex items-center gap-2 mb-3">
                 <Plus className="h-5 w-5 text-primary" />
-                <h4 className="font-display text-lg font-semibold text-primary">Create New Group</h4>
+                <h4 className="font-display text-lg font-semibold text-primary">
+                  Create New Group
+                </h4>
               </div>
               <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-                Create a group chat with a custom name. You can select specific members or leave it empty to add them later.
+                Create a group chat with a custom name. You can select specific members or leave it
+                empty to add them later.
               </p>
               <div className="space-y-3">
                 <Input
@@ -943,32 +1032,43 @@ function ChatPage() {
                           key={u.id}
                           onClick={() => {
                             setSelectedGroupMembers((prev) =>
-                              isSelected ? prev.filter((id) => id !== u.id) : [...prev, u.id]
+                              isSelected ? prev.filter((id) => id !== u.id) : [...prev, u.id],
                             );
                           }}
                           className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition ${
-                            isSelected ? "bg-[var(--gold)]/10 text-[var(--gold)]" : "hover:bg-muted text-muted-foreground"
+                            isSelected
+                              ? "bg-[var(--gold)]/10 text-[var(--gold)]"
+                              : "hover:bg-muted text-muted-foreground"
                           }`}
                         >
-                          <div className={`h-5 w-5 shrink-0 rounded border-2 flex items-center justify-center ${
-                            isSelected ? "border-[var(--gold)] bg-[var(--gold)]" : "border-muted-foreground/30"
-                          }`}>
+                          <div
+                            className={`h-5 w-5 shrink-0 rounded border-2 flex items-center justify-center ${
+                              isSelected
+                                ? "border-[var(--gold)] bg-[var(--gold)]"
+                                : "border-muted-foreground/30"
+                            }`}
+                          >
                             {isSelected && <CheckCircle className="h-3 w-3 text-white" />}
                           </div>
                           <div className="flex items-center gap-2 min-w-0">
                             <span className="font-medium truncate">{u.fullName}</span>
-                            <span className="text-xs text-muted-foreground/60 shrink-0">{u.refereeGrade}</span>
+                            <span className="text-xs text-muted-foreground/60 shrink-0">
+                              {u.refereeGrade}
+                            </span>
                           </div>
                         </button>
                       );
                     })}
                     {filteredUsers.filter((u: any) => u.role !== "admin").length === 0 && (
-                      <p className="text-xs text-muted-foreground/60 text-center py-4">No users found</p>
+                      <p className="text-xs text-muted-foreground/60 text-center py-4">
+                        No users found
+                      </p>
                     )}
                   </div>
                   {selectedGroupMembers.length > 0 && (
                     <p className="text-xs text-muted-foreground/70 mt-1.5">
-                      {selectedGroupMembers.length} user{selectedGroupMembers.length !== 1 ? "s" : ""} selected
+                      {selectedGroupMembers.length} user
+                      {selectedGroupMembers.length !== 1 ? "s" : ""} selected
                     </p>
                   )}
                 </div>
@@ -1026,7 +1126,10 @@ function ChatPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => { setActiveChatId(group.id); setView("messages"); }}
+                          onClick={() => {
+                            setActiveChatId(group.id);
+                            setView("messages");
+                          }}
                           className="h-8 w-8 p-0 text-muted-foreground hover:text-[var(--gold)]"
                           title="Open Chat"
                         >
@@ -1054,7 +1157,15 @@ function ChatPage() {
               </div>
             )}
 
-            <Button variant="outline" size="sm" onClick={() => { setShowAdminPanel(false); setView("conversations"); }} className="gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setShowAdminPanel(false);
+                setView("conversations");
+              }}
+              className="gap-2"
+            >
               <ArrowLeft className="h-4 w-4" /> Back
             </Button>
           </div>
@@ -1070,7 +1181,9 @@ function ChatPage() {
                 </div>
                 <div>
                   <h3 className="font-display text-xl font-bold">Manage Members</h3>
-                  <p className="text-sm text-white/70">إدارة أعضاء المجموعة — {selectedGroup.displayName}</p>
+                  <p className="text-sm text-white/70">
+                    إدارة أعضاء المجموعة — {selectedGroup.displayName}
+                  </p>
                 </div>
               </div>
             </div>
@@ -1079,7 +1192,8 @@ function ChatPage() {
             {selectedGroup.participantIds && selectedGroup.participantIds.length > 0 && (
               <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
                 <h4 className="font-semibold text-primary text-sm mb-3 flex items-center gap-2">
-                  <Users className="h-4 w-4" /> Current Members ({selectedGroup.participantIds.length})
+                  <Users className="h-4 w-4" /> Current Members (
+                  {selectedGroup.participantIds.length})
                 </h4>
                 <div className="space-y-1 max-h-48 overflow-y-auto">
                   {allUsers
@@ -1095,7 +1209,9 @@ function ChatPage() {
                           </div>
                           <div>
                             <span className="text-sm font-medium truncate">{u.fullName}</span>
-                            <span className="text-xs text-muted-foreground/60 ml-1">{u.refereeGrade}</span>
+                            <span className="text-xs text-muted-foreground/60 ml-1">
+                              {u.refereeGrade}
+                            </span>
                           </div>
                         </div>
                         {u.role !== "admin" && (
@@ -1138,7 +1254,9 @@ function ChatPage() {
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="text-sm font-medium truncate">{u.fullName}</span>
-                        <span className="text-xs text-muted-foreground/60 shrink-0">{u.refereeGrade}</span>
+                        <span className="text-xs text-muted-foreground/60 shrink-0">
+                          {u.refereeGrade}
+                        </span>
                       </div>
                       <Button
                         size="sm"
@@ -1152,12 +1270,22 @@ function ChatPage() {
                   );
                 })}
                 {filteredAddMember.filter((u: any) => u.role !== "admin").length === 0 && (
-                  <p className="text-xs text-muted-foreground/60 text-center py-4">No more users to add</p>
+                  <p className="text-xs text-muted-foreground/60 text-center py-4">
+                    No more users to add
+                  </p>
                 )}
               </div>
             </div>
 
-            <Button variant="outline" size="sm" onClick={() => { setView("admin"); setSelectedGroup(null); }} className="gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setView("admin");
+                setSelectedGroup(null);
+              }}
+              className="gap-2"
+            >
               <ArrowLeft className="h-4 w-4" /> Back to Admin
             </Button>
           </div>
@@ -1167,7 +1295,9 @@ function ChatPage() {
               <div className="mx-auto mb-5 rounded-2xl bg-muted p-6 inline-flex">
                 <MessageCircle className="h-14 w-14 text-muted-foreground/25" />
               </div>
-              <p className="font-display text-xl font-semibold text-muted-foreground">Select a conversation</p>
+              <p className="font-display text-xl font-semibold text-muted-foreground">
+                Select a conversation
+              </p>
               <p className="text-sm text-muted-foreground/70 mt-1">
                 Choose a chat from the list or find new referees
               </p>

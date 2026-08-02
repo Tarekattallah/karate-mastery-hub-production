@@ -27,4 +27,3 @@
 - [x] Verified build completes successfully when dev servers stopped / debug mode
 - [x] TypeScript check (`npx tsc --noEmit`) passes with exit 0
 - [x] Route generation already succeeded (`routeTree.gen.ts` includes `auth.google.callback`)
-

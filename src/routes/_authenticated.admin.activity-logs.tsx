@@ -107,9 +107,7 @@ function ClockWidget() {
         <span className="font-mono text-xs font-bold text-primary tracking-wider tabular-nums">
           {formatTime(time)}
         </span>
-        <span className="text-[9px] text-muted-foreground">
-          {formatDate(time)}
-        </span>
+        <span className="text-[9px] text-muted-foreground">{formatDate(time)}</span>
       </div>
     </div>
   );

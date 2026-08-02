@@ -149,17 +149,13 @@ function NotesPage() {
   };
 
   const isSubmitting =
-    createMutation.isPending ||
-    updateMutation.isPending ||
-    deleteMutation.isPending;
+    createMutation.isPending || updateMutation.isPending || deleteMutation.isPending;
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-3xl font-bold text-primary md:text-4xl">
-            My Notes
-          </h1>
+          <h1 className="font-display text-3xl font-bold text-primary md:text-4xl">My Notes</h1>
           <p className="mt-2 text-muted-foreground">
             Capture ideas, training insights, and reminders.
           </p>
@@ -176,27 +172,21 @@ function NotesPage() {
       {isLoading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="h-32 animate-pulse rounded-2xl border border-border bg-card"
-            />
+            <div key={i} className="h-32 animate-pulse rounded-2xl border border-border bg-card" />
           ))}
         </div>
       ) : notes.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card p-12 text-center shadow-[var(--shadow-soft)]">
           <StickyNote className="mb-4 h-12 w-12 text-muted-foreground" />
-          <h3 className="font-display text-xl font-bold text-primary">
-            No notes yet
-          </h3>
+          <h3 className="font-display text-xl font-bold text-primary">No notes yet</h3>
           <p className="mt-2 max-w-sm text-muted-foreground">
-            Start capturing your thoughts and training notes. They will appear
-            here.
+            Start capturing your thoughts and training notes. They will appear here.
           </p>
-            <Button
-              onClick={openAddDialog}
-              className="mt-6 hover:opacity-90"
-              style={{ backgroundColor: "var(--gold)", color: "var(--gold-foreground)" }}
-            >
+          <Button
+            onClick={openAddDialog}
+            className="mt-6 hover:opacity-90"
+            style={{ backgroundColor: "var(--gold)", color: "var(--gold-foreground)" }}
+          >
             <Plus className="mr-2 h-4 w-4" /> Create First Note
           </Button>
         </div>
@@ -222,9 +212,7 @@ function NotesPage() {
                   </Button>
                   <AlertDialog
                     open={deleteTargetId === note.id}
-                    onOpenChange={(open) =>
-                      !open && setDeleteTargetId(null)
-                    }
+                    onOpenChange={(open) => !open && setDeleteTargetId(null)}
                   >
                     <AlertDialogTrigger asChild>
                       <Button
@@ -240,8 +228,7 @@ function NotesPage() {
                       <AlertDialogHeader>
                         <AlertDialogTitle>Delete note?</AlertDialogTitle>
                         <AlertDialogDescription>
-                          This action cannot be undone. This will permanently
-                          delete your note.
+                          This action cannot be undone. This will permanently delete your note.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
@@ -309,11 +296,7 @@ function NotesPage() {
             </div>
             <DialogFooter>
               <DialogClose asChild>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={isSubmitting}
-                >
+                <Button type="button" variant="outline" disabled={isSubmitting}>
                   Cancel
                 </Button>
               </DialogClose>

@@ -4,7 +4,6 @@ import { BookOpen, ClipboardCheck, Trophy } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { CreditFooter } from "@/components/CreditFooter";
 
-
 export const Route = createFileRoute("/")({
   component: Landing,
 });
@@ -21,7 +20,9 @@ function Landing() {
           </div>
 
           <div className="flex items-center gap-3">
-            <Link to="/auth"><Button variant="ghost">Sign in</Button></Link>
+            <Link to="/auth">
+              <Button variant="ghost">Sign in</Button>
+            </Link>
             <Link to="/auth" search={{ mode: "register" }}>
               <Button
                 className="hover:opacity-90"
@@ -49,8 +50,8 @@ function Landing() {
               Master the rules. <span className="text-[var(--gold)]">Earn the belt.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-              Study the official Kata and Kumite rules, then prove your knowledge
-              through official referee and coach examinations.
+              Study the official Kata and Kumite rules, then prove your knowledge through official
+              referee and coach examinations.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/auth" search={{ mode: "register" }}>
@@ -59,7 +60,9 @@ function Landing() {
                 </Button>
               </Link>
               <Link to="/auth">
-                <Button size="lg" variant="outline">I already have an account</Button>
+                <Button size="lg" variant="outline">
+                  I already have an account
+                </Button>
               </Link>
             </div>
           </div>
@@ -82,7 +85,15 @@ function Landing() {
   );
 }
 
-function FeatureCard({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) {
+function FeatureCard({
+  icon,
+  title,
+  desc,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+}) {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] transition hover:-translate-y-1 hover:shadow-lg">
       <div className="mb-3 grid h-10 w-10 place-items-center rounded-lg bg-[var(--gold)]/15 text-[var(--gold-foreground)]">

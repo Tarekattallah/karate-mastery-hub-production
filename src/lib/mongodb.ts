@@ -15,7 +15,9 @@ export async function connectToDatabase() {
   if (cached.conn) return cached.conn;
 
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI, { dbName: "karate_mastery_hub" }).then((conn) => conn);
+    cached.promise = mongoose
+      .connect(MONGODB_URI, { dbName: "karate_mastery_hub" })
+      .then((conn) => conn);
   }
 
   cached.conn = await cached.promise;

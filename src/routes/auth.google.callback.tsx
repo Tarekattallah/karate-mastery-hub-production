@@ -82,7 +82,9 @@ function GoogleCallbackPage() {
               <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
               <h1 className="mt-4 font-display text-xl font-bold text-primary">Success!</h1>
               <p className="mt-2 text-sm text-muted-foreground">{message}</p>
-              <p className="mt-2 text-xs text-muted-foreground/70">Redirecting to your dashboard…</p>
+              <p className="mt-2 text-xs text-muted-foreground/70">
+                Redirecting to your dashboard…
+              </p>
             </>
           )}
 
@@ -113,4 +115,3 @@ function GoogleCallbackPage() {
     </div>
   );
 }
-

@@ -15,9 +15,7 @@ export function ReferencesIndex() {
           <BookOpen className="h-8 w-8" />
         </div>
         <div>
-          <h1 className="font-display text-3xl font-bold text-primary md:text-4xl">
-            References
-          </h1>
+          <h1 className="font-display text-3xl font-bold text-primary md:text-4xl">References</h1>
           <p className="mt-2 max-w-xl text-muted-foreground">
             Choose a reference document below to view or download.
           </p>
@@ -43,9 +41,7 @@ export function ReferencesIndex() {
               Comprehensive study and teaching guide for the Kumite Competition Rules.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
-            Open Guide
-          </Button>
+          <Button className="mt-2 bg-primary text-primary-foreground">Open Guide</Button>
         </button>
 
         <button
@@ -66,9 +62,7 @@ export function ReferencesIndex() {
               Reference guide for the 2 Judges 1 Referee &amp; 1 Kansa Judging System.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
-            Open Guide
-          </Button>
+          <Button className="mt-2 bg-primary text-primary-foreground">Open Guide</Button>
         </button>
 
         <button
@@ -86,12 +80,11 @@ export function ReferencesIndex() {
               PARA KARATE KATA COMPETITION RULES
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Official Para Karate Kata Competition Rules — adapted regulations for Para Karate athletes.
+              Official Para Karate Kata Competition Rules — adapted regulations for Para Karate
+              athletes.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
-            Open Guide
-          </Button>
+          <Button className="mt-2 bg-primary text-primary-foreground">Open Guide</Button>
         </button>
 
         <button
@@ -112,9 +105,7 @@ export function ReferencesIndex() {
               Comprehensive study and teaching guide for the Kata Competition Rules.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
-            Open Guide
-          </Button>
+          <Button className="mt-2 bg-primary text-primary-foreground">Open Guide</Button>
         </button>
 
         <button
@@ -135,9 +126,7 @@ export function ReferencesIndex() {
               Reference guide for the Para-Karate Competition Rules.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
-            Open Guide
-          </Button>
+          <Button className="mt-2 bg-primary text-primary-foreground">Open Guide</Button>
         </button>
       </div>
     </div>

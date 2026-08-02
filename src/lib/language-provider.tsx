@@ -32,7 +32,7 @@ export function LanguageProvider({
   storageKey = "app-language",
 }: LanguageProviderProps) {
   const [language, setLanguageState] = useState<Language>(() =>
-    getStoredLanguage(storageKey, defaultLanguage)
+    getStoredLanguage(storageKey, defaultLanguage),
   );
 
   const setLanguage = useCallback(
@@ -40,7 +40,7 @@ export function LanguageProvider({
       setLanguageState(newLang);
       localStorage.setItem(storageKey, newLang);
     },
-    [storageKey]
+    [storageKey],
   );
 
   const toggleLanguage = useCallback(() => {
@@ -58,9 +58,7 @@ export function LanguageProvider({
   }, [language, isRtl]);
 
   return (
-    <LanguageProviderContext.Provider
-      value={{ language, setLanguage, toggleLanguage, isRtl }}
-    >
+    <LanguageProviderContext.Provider value={{ language, setLanguage, toggleLanguage, isRtl }}>
       {children}
     </LanguageProviderContext.Provider>
   );

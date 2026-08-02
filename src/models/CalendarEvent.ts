@@ -27,7 +27,9 @@ const CalendarEventSchema = new Schema<ICalendarEvent>(
 
 let CalendarEvent: mongoose.Model<ICalendarEvent>;
 try {
-  CalendarEvent = (mongoose.models.CalendarEvent as mongoose.Model<ICalendarEvent>) || mongoose.model<ICalendarEvent>("CalendarEvent");
+  CalendarEvent =
+    (mongoose.models.CalendarEvent as mongoose.Model<ICalendarEvent>) ||
+    mongoose.model<ICalendarEvent>("CalendarEvent");
 } catch {
   CalendarEvent = model<ICalendarEvent>("CalendarEvent", CalendarEventSchema);
 }

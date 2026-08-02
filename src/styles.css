@@ -60,7 +60,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.18 0.05 265);
 
-  --primary: oklch(0.22 0.06 265);          /* Dark navy #0F172A-ish */
+  --primary: oklch(0.22 0.06 265); /* Dark navy #0F172A-ish */
   --primary-foreground: oklch(0.98 0.005 250);
 
   --secondary: oklch(0.96 0.01 250);
@@ -72,7 +72,7 @@
   --accent: oklch(0.94 0.02 250);
   --accent-foreground: oklch(0.22 0.06 265);
 
-  --gold: oklch(0.78 0.16 75);              /* #F59E0B */
+  --gold: oklch(0.78 0.16 75); /* #F59E0B */
   --gold-foreground: oklch(0.18 0.05 265);
 
   --destructive: oklch(0.6 0.22 27);
@@ -128,15 +128,25 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
+  * {
+    border-color: var(--color-border);
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.02em; }
-  .font-cairo { font-family: "Cairo", system-ui, sans-serif; }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+  .font-cairo {
+    font-family: "Cairo", system-ui, sans-serif;
+  }
 }
 
 /* RTL support */
@@ -182,7 +192,8 @@
   table {
     font-size: 0.75rem;
   }
-  th, td {
+  th,
+  td {
     padding-left: 0.5rem;
     padding-right: 0.5rem;
   }

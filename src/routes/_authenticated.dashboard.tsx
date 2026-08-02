@@ -5,7 +5,18 @@ import { useSession } from "@/lib/use-session";
 import { getCurrentUser } from "@/lib/api/auth";
 import { listCalendarEvents } from "@/lib/api/calendar";
 import { listIncomingRequests } from "@/lib/api/chat";
-import { BookOpen, Swords, ClipboardCheck, ArrowRight, Megaphone, MessageCircle, Clock, Check, X, Users } from "lucide-react";
+import {
+  BookOpen,
+  Swords,
+  ClipboardCheck,
+  ArrowRight,
+  Megaphone,
+  MessageCircle,
+  Clock,
+  Check,
+  X,
+  Users,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -21,10 +32,20 @@ function ClockWidget() {
   return (
     <div className="text-center">
       <div className="font-display text-3xl font-bold text-primary md:text-4xl tracking-tight">
-        {time.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })}
+        {time.toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+        })}
       </div>
       <div className="mt-1 text-sm text-muted-foreground">
-        {time.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+        {time.toLocaleDateString("en-US", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })}
       </div>
     </div>
   );
@@ -33,8 +54,6 @@ function ClockWidget() {
 function Dashboard() {
   const { user } = useSession();
   const navigate = useNavigate();
-
-
 
   const { data: profile } = useQuery({
     enabled: !!user,
@@ -60,8 +79,6 @@ function Dashboard() {
     queryFn: listIncomingRequests,
     refetchInterval: 5000,
   });
-
-
 
   const firstName = (profile?.full_name || user?.fullName || "").split(" ")[0] || "Referee";
 
@@ -116,12 +133,18 @@ function Dashboard() {
                       {req.fromName.charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-medium text-primary truncate">{req.fromName}</div>
+                      <div className="text-xs font-medium text-primary truncate">
+                        {req.fromName}
+                      </div>
                       <div className="text-[10px] text-muted-foreground">{req.fromGrade}</div>
                     </div>
                   </div>
                   <Link to="/chat">
-                    <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-green-500 hover:text-green-600">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="h-6 w-6 p-0 text-green-500 hover:text-green-600"
+                    >
                       <Check className="h-3 w-3" />
                     </Button>
                   </Link>

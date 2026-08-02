@@ -8,18 +8,18 @@ authentication stack (email/OTP + Google OAuth).
 
 ## 1. Quick reference
 
-| Variable                    | Required for                         | Default / status     |
-| --------------------------- | ------------------------------------ | -------------------- |
-| `MONGODB_URI`               | Everything (database)                | **Required**         |
-| `SESSION_SECRET`            | Session & OAuth cookie signing       | **Required**         |
-| `ADMIN_EMAIL`               | `npm run setup:admin`                | For setup script     |
-| `ADMIN_INITIAL_PASSWORD`    | `npm run setup:admin`                | For setup script     |
-| `GOOGLE_CLIENT_ID`          | Google OAuth sign-in                 | Optional (feature)   |
-| `GOOGLE_CLIENT_SECRET`      | Google OAuth sign-in                 | Optional (feature)   |
-| `GOOGLE_REDIRECT_URI`       | Google OAuth sign-in                 | Optional (feature)   |
-| `RESEND_API_KEY`            | Email verification / password reset  | Optional (feature)   |
-| `RESEND_FROM_EMAIL`         | Email verification / password reset  | Optional (feature)   |
-| `NODE_ENV`                  | Runtime mode (`development`)         | Optional             |
+| Variable                 | Required for                        | Default / status   |
+| ------------------------ | ----------------------------------- | ------------------ |
+| `MONGODB_URI`            | Everything (database)               | **Required**       |
+| `SESSION_SECRET`         | Session & OAuth cookie signing      | **Required**       |
+| `ADMIN_EMAIL`            | `npm run setup:admin`               | For setup script   |
+| `ADMIN_INITIAL_PASSWORD` | `npm run setup:admin`               | For setup script   |
+| `GOOGLE_CLIENT_ID`       | Google OAuth sign-in                | Optional (feature) |
+| `GOOGLE_CLIENT_SECRET`   | Google OAuth sign-in                | Optional (feature) |
+| `GOOGLE_REDIRECT_URI`    | Google OAuth sign-in                | Optional (feature) |
+| `RESEND_API_KEY`         | Email verification / password reset | Optional (feature) |
+| `RESEND_FROM_EMAIL`      | Email verification / password reset | Optional (feature) |
+| `NODE_ENV`               | Runtime mode (`development`)        | Optional           |
 
 > **Note on optional vars:** if `GOOGLE_*` or `RESEND_*` are not set, the app
 > still works. Google sign-in shows "not configured", and OTP emails are logged
@@ -65,6 +65,7 @@ MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net
 ## 4. Session cookie security
 
 `SESSION_SECRET` is an HMAC-SHA256 key. It signs:
+
 - the session cookie (`session`)
 - the OAuth CSRF state cookie (`oauth_state`)
 
@@ -133,6 +134,7 @@ ADMIN_INITIAL_PASSWORD=ChangeMe_12345
 ```
 
 Run it once with `npm run setup:admin`. It:
+
 - Creates an admin account with `emailVerified: true`, `provider: "email"`.
 - Demotes any other `admin` role users to `student` (single-admin policy).
 
@@ -141,6 +143,7 @@ Run it once with `npm run setup:admin`. It:
 ## 8. Authentication flows implemented
 
 ### Email register → OTP verify
+
 1. User registers with full name, email, password.
 2. Server creates the user with `emailVerified: false` and sends a 6-digit OTP.
 3. User enters the OTP on the `/auth` page → `verifyEmail` serverFn.
@@ -148,11 +151,13 @@ Run it once with `npm run setup:admin`. It:
 5. User is redirected to `/dashboard`.
 
 ### Email login
+
 1. If the user is verified, a session cookie is issued immediately.
 2. If `emailVerified` is `false`, the server sends a fresh OTP and the client
    shows the verification step before issuing a session.
 
 ### Password reset
+
 1. User clicks "Forgot password?" and enters email.
 2. Server sends a 6-digit reset code (only if an account exists; always returns
    the same response to avoid email enumeration).
@@ -161,6 +166,7 @@ Run it once with `npm run setup:admin`. It:
    all existing sessions), and requires re-login.
 
 ### Google OAuth
+
 1. Client calls `getGoogleAuthUrl` serverFn (redirects to Google).
 2. Google redirects back to `/auth/google/callback` with `?code&state`.
 3. The callback route validates the CSRF `state` cookie, exchanges the code for
@@ -168,6 +174,7 @@ Run it once with `npm run setup:admin`. It:
 4. On success a session cookie is issued and the user goes to `/dashboard`.
 
 ### Session versioning / logout everywhere
+
 - Password reset increments `sessionVersion`, invalidating all devices.
 - This is enforced in both `getCurrentUser` and the server auth middleware.
 
@@ -176,6 +183,7 @@ Run it once with `npm run setup:admin`. It:
 ## 9. Troubleshooting
 
 **Build hangs after `[nitro:vercel]` log lines**
+
 - This is caused by concurrent `vite dev` servers holding locks on shared nitro
   build dirs (`node_modules/.nitro`, `.vercel/output`).
 - Stop dev servers before running `npm run build`.
@@ -183,15 +191,17 @@ Run it once with `npm run setup:admin`. It:
 - Lint: `npx eslint .`.
 
 **Google OAuth `redirect_uri_mismatch`**
+
 - Confirm `GOOGLE_REDIRECT_URI` exactly matches an authorized redirect URI in
   the Google Cloud console.
 
 **OTP emails not arriving**
+
 - Confirm `RESEND_API_KEY`/`RESEND_FROM_EMAIL` are set and the from-address is
   verified in Resend.
 - In development, check the server console for `[dev-otp]` lines.
 
 **"SESSION_SECRET must be set to a secure value."**
+
 - Set `SESSION_SECRET` to a long random string (see §4). The placeholder value
   is refused on purpose.
-

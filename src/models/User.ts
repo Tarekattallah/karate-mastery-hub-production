@@ -65,4 +65,3 @@ try {
 }
 
 export { User };
-

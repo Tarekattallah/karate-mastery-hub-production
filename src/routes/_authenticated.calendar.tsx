@@ -4,14 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "@/lib/use-session";
 import { toast } from "sonner";
 import { format } from "date-fns";
-import {
-  Plus,
-  Pencil,
-  Trash2,
-  CalendarDays,
-  CheckCircle2,
-  Circle,
-} from "lucide-react";
+import { Plus, Pencil, Trash2, CalendarDays, CheckCircle2, Circle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -173,9 +166,7 @@ function CalendarPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-3xl font-bold text-primary md:text-4xl">
-            Calendar
-          </h1>
+          <h1 className="font-display text-3xl font-bold text-primary md:text-4xl">Calendar</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Track your training schedule, exams, and deadlines.
           </p>
@@ -196,9 +187,7 @@ function CalendarPage() {
       ) : events.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-card p-10 text-center shadow-[var(--shadow-soft)]">
           <CalendarDays className="h-10 w-10 text-muted-foreground" />
-          <h2 className="font-display text-xl font-bold text-primary">
-            No events yet
-          </h2>
+          <h2 className="font-display text-xl font-bold text-primary">No events yet</h2>
           <p className="max-w-sm text-sm text-muted-foreground">
             You don&apos;t have any calendar events. Add your first event to get started.
           </p>
@@ -241,9 +230,7 @@ function CalendarPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <h3
                           className={`font-display text-lg font-bold ${
-                            evt.completed
-                              ? "text-muted-foreground line-through"
-                              : "text-primary"
+                            evt.completed ? "text-muted-foreground line-through" : "text-primary"
                           }`}
                         >
                           {evt.title}
@@ -254,9 +241,7 @@ function CalendarPage() {
                           {evt.event_type}
                         </span>
                         {evt.is_global && (
-                          <span
-                            className="inline-block rounded-full border bg-violet-100 text-violet-700 border-violet-200 px-2.5 py-0.5 text-xs font-semibold"
-                          >
+                          <span className="inline-block rounded-full border bg-violet-100 text-violet-700 border-violet-200 px-2.5 py-0.5 text-xs font-semibold">
                             Announcement / إعلان عام
                           </span>
                         )}
@@ -265,9 +250,7 @@ function CalendarPage() {
                         {format(new Date(evt.event_date), "EEEE, MMM d, yyyy")}
                       </p>
                       {evt.description && (
-                        <p className="mt-2 text-sm text-muted-foreground">
-                          {evt.description}
-                        </p>
+                        <p className="mt-2 text-sm text-muted-foreground">{evt.description}</p>
                       )}
                     </div>
                   </div>
@@ -398,14 +381,11 @@ function CalendarPage() {
             <DialogTitle>Delete Event</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
-            Are you sure you want to delete &quot;{deleteEvent?.title}&quot;? This action
-            cannot be undone.
+            Are you sure you want to delete &quot;{deleteEvent?.title}&quot;? This action cannot be
+            undone.
           </p>
           <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => setDeleteEvent(null)}
-            >
+            <Button variant="outline" onClick={() => setDeleteEvent(null)}>
               Cancel
             </Button>
             <Button

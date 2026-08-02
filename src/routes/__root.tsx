@@ -41,7 +41,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <h1 className="text-xl font-semibold">Something went wrong</h1>
         <p className="mt-2 text-sm text-muted-foreground">Please try again.</p>
         <button
-          onClick={() => { router.invalidate(); reset(); }}
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
           className="mt-6 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
         >
           Try again
@@ -57,9 +60,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Karate Learning Platform" },
-      { name: "description", content: "Study Kata & Kumite rules and prepare for official referee and coach examinations." },
+      {
+        name: "description",
+        content:
+          "Study Kata & Kumite rules and prepare for official referee and coach examinations.",
+      },
       { property: "og:title", content: "Karate Learning Platform" },
-      { property: "og:description", content: "Study Kata & Kumite rules and prepare for official referee and coach examinations." },
+      {
+        property: "og:description",
+        content:
+          "Study Kata & Kumite rules and prepare for official referee and coach examinations.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -68,7 +79,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/22.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Cairo:wght@400;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Cairo:wght@400;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -88,7 +102,10 @@ function RootShell({ children }: { children: ReactNode }) {
           }}
         />
       </head>
-      <body suppressHydrationWarning>{children}<Scripts /></body>
+      <body suppressHydrationWarning>
+        {children}
+        <Scripts />
+      </body>
     </html>
   );
 }

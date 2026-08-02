@@ -23,7 +23,9 @@ ChatRequestSchema.index({ fromUserId: 1, toUserId: 1 });
 
 let ChatRequest: mongoose.Model<IChatRequest>;
 try {
-  ChatRequest = (mongoose.models.ChatRequest as mongoose.Model<IChatRequest>) || mongoose.model<IChatRequest>("ChatRequest");
+  ChatRequest =
+    (mongoose.models.ChatRequest as mongoose.Model<IChatRequest>) ||
+    mongoose.model<IChatRequest>("ChatRequest");
 } catch {
   ChatRequest = model<IChatRequest>("ChatRequest", ChatRequestSchema);
 }

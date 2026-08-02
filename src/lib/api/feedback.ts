@@ -24,13 +24,13 @@ export const submitFeedback = createServerFn({ method: "POST" })
     const userId = await requireUserId();
     const { message } = data as { message: string };
     const { conn } = await getMongoose();
-    
+
     const feedback = new Feedback({
       userId: new (await import("mongoose")).default.Types.ObjectId(userId),
       message: message.trim(),
       status: "new",
     });
-    
+
     await feedback.save();
     return { success: true, id: feedback._id.toString() };
   });

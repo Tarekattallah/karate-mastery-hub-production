@@ -37,13 +37,9 @@ export function KataRulesIndex() {
           </div>
           <div>
             <h2 className="font-display text-xl font-semibold text-primary">العربية</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              النسخة العربية من قانون الكاتا
-            </p>
+            <p className="mt-1 text-sm text-muted-foreground">النسخة العربية من قانون الكاتا</p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
-            Open Arabic Edition
-          </Button>
+          <Button className="mt-2 bg-primary text-primary-foreground">Open Arabic Edition</Button>
         </button>
 
         <button
@@ -62,9 +58,7 @@ export function KataRulesIndex() {
               Official English edition of the Kata Competition Rules.
             </p>
           </div>
-          <Button className="mt-2 bg-primary text-primary-foreground">
-            Open English Edition
-          </Button>
+          <Button className="mt-2 bg-primary text-primary-foreground">Open English Edition</Button>
         </button>
       </div>
     </div>

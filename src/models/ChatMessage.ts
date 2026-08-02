@@ -23,7 +23,9 @@ ChatMessageSchema.index({ chatId: 1, createdAt: 1 });
 
 let ChatMessage: mongoose.Model<IChatMessage>;
 try {
-  ChatMessage = (mongoose.models.ChatMessage as mongoose.Model<IChatMessage>) || mongoose.model<IChatMessage>("ChatMessage");
+  ChatMessage =
+    (mongoose.models.ChatMessage as mongoose.Model<IChatMessage>) ||
+    mongoose.model<IChatMessage>("ChatMessage");
 } catch {
   ChatMessage = model<IChatMessage>("ChatMessage", ChatMessageSchema);
 }

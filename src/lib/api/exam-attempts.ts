@@ -9,27 +9,27 @@ async function requireUserId(): Promise<string> {
   return token.userId;
 }
 
-export const listExamAttempts = createServerFn({ method: "GET" })
-  .handler(async () => {
-    const userId = await requireUserId();
-    const { conn } = await getMongoose();
-    const attempts = await ExamAttempt.find({ userId }).sort({ createdAt: -1 });
-    return attempts.map((a) => ({
-      id: a._id.toString(),
-      exam_type: a.examType,
-      score: a.score,
-      totalQuestions: a.totalQuestions,
-      percentage: a.percentage,
-      startedAt: a.startedAt?.toISOString(),
-      completedAt: a.completedAt?.toISOString(),
-      createdAt: a.createdAt.toISOString(),
-    }));
-  });
+export const listExamAttempts = createServerFn({ method: "GET" }).handler(async () => {
+  const userId = await requireUserId();
+  const { conn } = await getMongoose();
+  const attempts = await ExamAttempt.find({ userId }).sort({ createdAt: -1 });
+  return attempts.map((a) => ({
+    id: a._id.toString(),
+    exam_type: a.examType,
+    score: a.score,
+    totalQuestions: a.totalQuestions,
+    percentage: a.percentage,
+    startedAt: a.startedAt?.toISOString(),
+    completedAt: a.completedAt?.toISOString(),
+    createdAt: a.createdAt.toISOString(),
+  }));
+});
 
 export const createExamAttempt = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
     const data = input as any;
-    if (!data?.examType || typeof data.examType !== "string") throw new Error("Exam type is required");
+    if (!data?.examType || typeof data.examType !== "string")
+      throw new Error("Exam type is required");
     return input;
   })
   .handler(async ({ data }) => {
@@ -37,7 +37,7 @@ export const createExamAttempt = createServerFn({ method: "POST" })
     const { examType, score, totalQuestions, percentage, startedAt, completedAt } = data as any;
     const { conn } = await getMongoose();
     const { Types } = await import("mongoose");
-    
+
     const attempt = new ExamAttempt({
       userId: new Types.ObjectId(userId),
       examType,
@@ -47,9 +47,15 @@ export const createExamAttempt = createServerFn({ method: "POST" })
       startedAt: startedAt ? new Date(startedAt) : undefined,
       completedAt: completedAt ? new Date(completedAt) : undefined,
     });
-    
+
     await attempt.save();
-    return { id: attempt._id.toString(), examType: attempt.examType, score: attempt.score, totalQuestions: attempt.totalQuestions, percentage: attempt.percentage };
+    return {
+      id: attempt._id.toString(),
+      examType: attempt.examType,
+      score: attempt.score,
+      totalQuestions: attempt.totalQuestions,
+      percentage: attempt.percentage,
+    };
   });
 
 export const deleteExamAttempt = createServerFn({ method: "POST" })

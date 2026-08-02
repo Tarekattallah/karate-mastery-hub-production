@@ -19,7 +19,9 @@ const StudentNoteSchema = new Schema<IStudentNote>(
 
 let StudentNote: mongoose.Model<IStudentNote>;
 try {
-  StudentNote = (mongoose.models.StudentNote as mongoose.Model<IStudentNote>) || mongoose.model<IStudentNote>("StudentNote");
+  StudentNote =
+    (mongoose.models.StudentNote as mongoose.Model<IStudentNote>) ||
+    mongoose.model<IStudentNote>("StudentNote");
 } catch {
   StudentNote = model<IStudentNote>("StudentNote", StudentNoteSchema);
 }

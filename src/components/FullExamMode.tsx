@@ -206,26 +206,38 @@ export function FullExamMode({ questions, examType, onBack }: FullExamModeProps)
           <div className="space-y-4">
             {questions.map((q, idx) => {
               const answer = answers.find((a) => a.questionId === q.id);
-              let statusColor = answer?.correct ? "emerald" : answer ? "red" : "amber";
+              const statusColor = answer?.correct ? "emerald" : answer ? "red" : "amber";
               return (
                 <Card
                   key={idx}
                   className={`border-l-4 ${
-                    statusColor === "emerald" ? "border-l-emerald-500" : statusColor === "red" ? "border-l-red-500" : "border-l-amber-500"
+                    statusColor === "emerald"
+                      ? "border-l-emerald-500"
+                      : statusColor === "red"
+                        ? "border-l-red-500"
+                        : "border-l-amber-500"
                   } border-border shadow-[var(--shadow-soft)] transition-all hover:shadow-md`}
                 >
                   <CardContent className="p-5">
                     <div className="flex items-start gap-3">
                       <div
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-sm ${
-                          statusColor === "emerald" ? "bg-emerald-500" : statusColor === "red" ? "bg-red-500" : "bg-amber-500"
+                          statusColor === "emerald"
+                            ? "bg-emerald-500"
+                            : statusColor === "red"
+                              ? "bg-red-500"
+                              : "bg-amber-500"
                         }`}
                       >
                         {idx + 1}
                       </div>
                       <div className="flex-1 min-w-0 space-y-3">
                         <div className="space-y-1">
-                          <p className="font-bold text-base leading-relaxed text-foreground" dir="rtl" lang="ar">
+                          <p
+                            className="font-bold text-base leading-relaxed text-foreground"
+                            dir="rtl"
+                            lang="ar"
+                          >
                             {q.arabic}
                           </p>
                           <p
@@ -239,7 +251,13 @@ export function FullExamMode({ questions, examType, onBack }: FullExamModeProps)
 
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge
-                            variant={statusColor === "emerald" ? "default" : statusColor === "red" ? "destructive" : "secondary"}
+                            variant={
+                              statusColor === "emerald"
+                                ? "default"
+                                : statusColor === "red"
+                                  ? "destructive"
+                                  : "secondary"
+                            }
                             className="text-xs px-2 py-0.5"
                           >
                             {statusColor === "emerald" ? (
@@ -252,8 +270,8 @@ export function FullExamMode({ questions, examType, onBack }: FullExamModeProps)
                             {statusColor === "emerald"
                               ? t("إجابة صحيحة", "Correct")
                               : statusColor === "red"
-                              ? t("إجابة خاطئة", "Wrong")
-                              : t("لم يجب", "Unanswered")}
+                                ? t("إجابة خاطئة", "Wrong")
+                                : t("لم يجب", "Unanswered")}
                           </Badge>
 
                           <Badge variant="outline" className="text-xs bg-background">
@@ -342,14 +360,19 @@ export function FullExamMode({ questions, examType, onBack }: FullExamModeProps)
               <div className="text-xs text-white/70">{t("خطأ", "Wrong")}</div>
             </div>
             <div className="rounded-xl bg-white/10 p-4 sm:p-5 backdrop-blur-sm">
-              <div className="text-2xl sm:text-3xl font-bold text-white">{result.totalQuestions}</div>
+              <div className="text-2xl sm:text-3xl font-bold text-white">
+                {result.totalQuestions}
+              </div>
               <div className="text-xs text-white/70">{t("إجمالي", "Total")}</div>
             </div>
           </div>
 
           {!result.passed && (
             <div className="mt-4 rounded-lg bg-red-500/20 p-3 text-sm text-red-200 border border-red-500/30">
-              {t(`نحتاج ${PASS_PERCENTAGE}% للنجاح. الفرق:`, `Need ${PASS_PERCENTAGE}% to pass. Difference:`)}{" "}
+              {t(
+                `نحتاج ${PASS_PERCENTAGE}% للنجاح. الفرق:`,
+                `Need ${PASS_PERCENTAGE}% to pass. Difference:`,
+              )}{" "}
               <span className="font-bold">{Math.max(0, PASS_PERCENTAGE - result.percentage)}%</span>
             </div>
           )}
@@ -602,7 +625,11 @@ export function FullExamMode({ questions, examType, onBack }: FullExamModeProps)
                         <HelpCircle className="h-4 w-4" />
                         {t("الشرح", "Explanation")}
                       </h4>
-                      <p className="text-sm leading-relaxed rounded-lg bg-muted/40 p-3 border border-border/50" dir="rtl" lang="ar">
+                      <p
+                        className="text-sm leading-relaxed rounded-lg bg-muted/40 p-3 border border-border/50"
+                        dir="rtl"
+                        lang="ar"
+                      >
                         {currentQuestion.explanation}
                       </p>
                     </div>

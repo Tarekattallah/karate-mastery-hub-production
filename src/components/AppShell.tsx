@@ -86,12 +86,13 @@ export function AppShell({
 
   const showBack = pathname !== "/dashboard" && pathname !== "/auth";
 
-  const initials = userName
-    .split(" ")
-    .map((s) => s[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase() || "U";
+  const initials =
+    userName
+      .split(" ")
+      .map((s) => s[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "U";
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -107,7 +108,10 @@ export function AppShell({
         </div>
 
         <nav className="mt-4 space-y-1 px-3 overflow-y-auto">
-          {[...baseNav, ...(isAdmin ? [{ to: "/admin", label: "Admin", icon: Shield } as const] : [])].map((item) => {
+          {[
+            ...baseNav,
+            ...(isAdmin ? [{ to: "/admin", label: "Admin", icon: Shield } as const] : []),
+          ].map((item) => {
             const Icon = item.icon;
             const active = pathname === item.to;
             return (
@@ -150,12 +154,7 @@ export function AppShell({
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur md:px-8">
           <div className="flex items-center gap-3">
             {showBack && (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleBack}
-                aria-label="Go back"
-              >
+              <Button variant="ghost" size="icon" onClick={handleBack} aria-label="Go back">
                 <ArrowLeft className="h-5 w-5" />
               </Button>
             )}
@@ -175,8 +174,12 @@ export function AppShell({
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <div className="hidden text-right sm:block">
-              <div className="text-sm font-semibold text-primary">{userName || (isAdmin ? "Admin" : "Referee")}</div>
-              <div className="text-xs text-muted-foreground">{isAdmin ? "Administrator" : "Referee"}</div>
+              <div className="text-sm font-semibold text-primary">
+                {userName || (isAdmin ? "Admin" : "Referee")}
+              </div>
+              <div className="text-xs text-muted-foreground">
+                {isAdmin ? "Administrator" : "Referee"}
+              </div>
             </div>
             <Link to="/profile">
               <div className="grid h-9 w-9 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">

@@ -46,12 +46,14 @@ export const getChatStatuses = createServerFn({ method: "POST" })
 
     const participantIds = (chat.participants as any[]).map((p: any) => p.toString());
     // Return status for all participants except admin if current user is not admin
-    const currentUser = await User.findById(userId).select("role").lean() as any;
+    const currentUser = (await User.findById(userId).select("role").lean()) as any;
     const isViewerAdmin = currentUser?.role === "admin";
 
-    const users = await User.find({ _id: { $in: participantIds.map((id: string) => new Types.ObjectId(id)) } })
+    const users = (await User.find({
+      _id: { $in: participantIds.map((id: string) => new Types.ObjectId(id)) },
+    })
       .select("fullName role lastActive")
-      .lean() as any[];
+      .lean()) as any[];
 
     const now = Date.now();
     const onlineThreshold = 60 * 1000; // 1 minute
@@ -67,7 +69,7 @@ export const getChatStatuses = createServerFn({ method: "POST" })
       })
       .map((u: any) => {
         const lastActive = u.lastActive ? new Date(u.lastActive).getTime() : 0;
-        const isOnline = (now - lastActive) < onlineThreshold;
+        const isOnline = now - lastActive < onlineThreshold;
         return {
           userId: u._id.toString(),
           fullName: u.fullName,
@@ -81,14 +83,16 @@ export const getChatStatuses = createServerFn({ method: "POST" })
 export const listReferees = createServerFn({ method: "GET" }).handler(async () => {
   const userId = await requireUserId();
   const { conn } = await getMongoose();
-  const all = await User.find({ role: "student" }).select("fullName email refereeGrade lastActive").lean();
+  const all = await User.find({ role: "student" })
+    .select("fullName email refereeGrade lastActive")
+    .lean();
   const now = Date.now();
   const onlineThreshold = 60 * 1000; // 1 minute
   return all
     .filter((u: any) => u._id.toString() !== userId)
     .map((u: any) => {
       const lastActive = u.lastActive ? new Date(u.lastActive).getTime() : 0;
-      const isOnline = (now - lastActive) < onlineThreshold;
+      const isOnline = now - lastActive < onlineThreshold;
       return {
         id: u._id.toString(),
         fullName: u.fullName,
@@ -114,7 +118,7 @@ export const sendChatRequest = createServerFn({ method: "POST" })
     const { Types } = await import("mongoose");
 
     // Block sending requests to admin
-    const targetUser = await User.findById(toUserId).select("role").lean() as any;
+    const targetUser = (await User.findById(toUserId).select("role").lean()) as any;
     if (targetUser?.role === "admin") throw new Error("Cannot send chat request to admin");
 
     // Check if already exists
@@ -123,7 +127,8 @@ export const sendChatRequest = createServerFn({ method: "POST" })
       toUserId: new Types.ObjectId(toUserId),
     });
     if (existing) {
-      if (existing.status === "pending") return { status: "already_pending", requestId: existing._id.toString() };
+      if (existing.status === "pending")
+        return { status: "already_pending", requestId: existing._id.toString() };
       if (existing.status === "accepted") return { status: "already_accepted" };
       // If rejected, allow re-send by updating
       existing.status = "pending";
@@ -154,7 +159,8 @@ export const cancelChatRequest = createServerFn({ method: "POST" })
 
     const request = await ChatRequest.findById(requestId);
     if (!request) throw new Error("Request not found");
-    if (request.fromUserId.toString() !== userId) throw new Error("Not authorized to cancel this request");
+    if (request.fromUserId.toString() !== userId)
+      throw new Error("Not authorized to cancel this request");
 
     // Delete the request entirely so it disappears from both sides
     await ChatRequest.deleteOne({ _id: request._id });
@@ -169,11 +175,15 @@ export const listIncomingRequests = createServerFn({ method: "GET" }).handler(as
   const requests = await ChatRequest.find({
     toUserId: new Types.ObjectId(userId),
     status: "pending",
-  }).sort({ createdAt: -1 }).lean();
+  })
+    .sort({ createdAt: -1 })
+    .lean();
 
   const enriched = await Promise.all(
     requests.map(async (r: any) => {
-      const fromUser = await User.findById(r.fromUserId).select("fullName email refereeGrade").lean() as any;
+      const fromUser = (await User.findById(r.fromUserId)
+        .select("fullName email refereeGrade")
+        .lean()) as any;
       return {
         id: r._id.toString(),
         fromUserId: r.fromUserId.toString(),
@@ -182,7 +192,7 @@ export const listIncomingRequests = createServerFn({ method: "GET" }).handler(as
         fromGrade: fromUser?.refereeGrade || "—",
         createdAt: r.createdAt?.toISOString(),
       };
-    })
+    }),
   );
   return enriched;
 });
@@ -195,18 +205,20 @@ export const listOutgoingRequests = createServerFn({ method: "GET" }).handler(as
   const requests = await ChatRequest.find({
     fromUserId: new Types.ObjectId(userId),
     status: "pending",
-  }).sort({ createdAt: -1 }).lean();
+  })
+    .sort({ createdAt: -1 })
+    .lean();
 
   const enriched = await Promise.all(
     requests.map(async (r: any) => {
-      const toUser = await User.findById(r.toUserId).select("fullName").lean() as any;
+      const toUser = (await User.findById(r.toUserId).select("fullName").lean()) as any;
       return {
         id: r._id.toString(),
         toUserId: r.toUserId.toString(),
         toName: toUser?.fullName || "Unknown",
         createdAt: r.createdAt?.toISOString(),
       };
-    })
+    }),
   );
   return enriched;
 });
@@ -216,7 +228,8 @@ export const respondToRequest = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
     const data = input as any;
     if (!data?.requestId || !data?.action) throw new Error("Request ID and action are required");
-    if (!["accept", "reject"].includes(data.action)) throw new Error("Action must be 'accept' or 'reject'");
+    if (!["accept", "reject"].includes(data.action))
+      throw new Error("Action must be 'accept' or 'reject'");
     return input;
   })
   .handler(async ({ data }) => {
@@ -257,19 +270,23 @@ export const listChats = createServerFn({ method: "GET" }).handler(async () => {
 
   const chats = await Chat.find({
     participants: new Types.ObjectId(userId),
-  }).sort({ updatedAt: -1 }).lean();
+  })
+    .sort({ updatedAt: -1 })
+    .lean();
 
   const enriched = await Promise.all(
     chats.map(async (c: any) => {
       // Get last message
-      const lastMsg = await ChatMessage.findOne({ chatId: c._id }).sort({ createdAt: -1 }).lean() as any;
+      const lastMsg = (await ChatMessage.findOne({ chatId: c._id })
+        .sort({ createdAt: -1 })
+        .lean()) as any;
 
       // Get other participant names (for direct chats)
       let displayName = c.groupName || "Chat";
       if (c.type === "direct") {
         const otherId = (c.participants as any[]).find((p: any) => p.toString() !== userId);
         if (otherId) {
-          const otherUser = await User.findById(otherId).select("fullName").lean() as any;
+          const otherUser = (await User.findById(otherId).select("fullName").lean()) as any;
           displayName = otherUser?.fullName || "Unknown";
         }
       }
@@ -290,13 +307,19 @@ export const listChats = createServerFn({ method: "GET" }).handler(async () => {
         groupName: c.groupName || null,
         isAdminGroup,
         participantIds: (c.participants as any[]).map((p: any) => p.toString()),
-        lastMessage: lastMsg ? { text: lastMsg.text, senderId: lastMsg.senderId.toString(), createdAt: lastMsg.createdAt?.toISOString() } : null,
+        lastMessage: lastMsg
+          ? {
+              text: lastMsg.text,
+              senderId: lastMsg.senderId.toString(),
+              createdAt: lastMsg.createdAt?.toISOString(),
+            }
+          : null,
         unreadCount,
         settings: { isMuted: c.settings?.isMuted ?? false },
         createdAt: c.createdAt?.toISOString(),
         updatedAt: c.updatedAt?.toISOString(),
       };
-    })
+    }),
   );
   return enriched;
 });
@@ -318,7 +341,8 @@ export const getMessages = createServerFn({ method: "GET" })
     const chat = await Chat.findById(chatId);
     if (!chat) throw new Error("Chat not found");
     const isParticipant = (chat.participants as any[]).some((p: any) => p.toString() === userId);
-    if (!isParticipant && chat.createdBy.toString() !== userId) throw new Error("Not a participant");
+    if (!isParticipant && chat.createdBy.toString() !== userId)
+      throw new Error("Not a participant");
 
     const messages = await ChatMessage.find({ chatId: new Types.ObjectId(chatId) })
       .sort({ createdAt: 1 })
@@ -327,9 +351,11 @@ export const getMessages = createServerFn({ method: "GET" })
 
     // Get sender names
     const senderIds = [...new Set(messages.map((m: any) => m.senderId.toString()))];
-    const senders = await User.find({ _id: { $in: senderIds.map((id: string) => new Types.ObjectId(id)) } })
+    const senders = (await User.find({
+      _id: { $in: senderIds.map((id: string) => new Types.ObjectId(id)) },
+    })
       .select("fullName role")
-      .lean() as any[];
+      .lean()) as any[];
     const senderMap = Object.fromEntries(senders.map((s: any) => [s._id.toString(), s.fullName]));
 
     // Mark as read
@@ -365,11 +391,12 @@ export const sendMessage = createServerFn({ method: "POST" })
     const chat = await Chat.findById(chatId);
     if (!chat) throw new Error("Chat not found");
     const isParticipant = (chat.participants as any[]).some((p: any) => p.toString() === userId);
-    if (!isParticipant && chat.createdBy.toString() !== userId) throw new Error("Not a participant");
+    if (!isParticipant && chat.createdBy.toString() !== userId)
+      throw new Error("Not a participant");
 
     // Check if chat is muted (read-only mode by admin)
     if (chat.settings?.isMuted) {
-      const user = await User.findById(userId).select("role").lean() as any;
+      const user = (await User.findById(userId).select("role").lean()) as any;
       if (user?.role !== "admin") throw new Error("Chat is in read-only mode by admin");
     }
 
@@ -385,7 +412,12 @@ export const sendMessage = createServerFn({ method: "POST" })
     chat.updatedAt = new Date();
     await chat.save();
 
-    return { id: message._id.toString(), senderId: userId, text, createdAt: message.createdAt?.toISOString() };
+    return {
+      id: message._id.toString(),
+      senderId: userId,
+      text,
+      createdAt: message.createdAt?.toISOString(),
+    };
   });
 
 // ─── Admin: Start direct chat with any user (no request needed) ───
@@ -404,7 +436,10 @@ export const startDirectChat = createServerFn({ method: "POST" })
     // Check if chat already exists between these two
     const existing = await Chat.findOne({
       type: "direct",
-      participants: { $all: [new Types.ObjectId(adminId), new Types.ObjectId(targetUserId)], $size: 2 },
+      participants: {
+        $all: [new Types.ObjectId(adminId), new Types.ObjectId(targetUserId)],
+        $size: 2,
+      },
     });
     if (existing) {
       return { id: existing._id.toString(), type: "existing" };
@@ -449,7 +484,7 @@ export const createGroupChat = createServerFn({ method: "POST" })
     if (participants && participants.length > 0) {
       participantIds = [...new Set([adminId, ...participants])];
     } else {
-      const allReferees = await User.find({ role: "student" }).select("_id").lean() as any[];
+      const allReferees = (await User.find({ role: "student" }).select("_id").lean()) as any[];
       participantIds = [adminId, ...allReferees.map((r: any) => r._id.toString())];
     }
 
@@ -468,27 +503,37 @@ export const createGroupChat = createServerFn({ method: "POST" })
 export const updateGroupParticipants = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
     const data = input as any;
-    if (!data?.chatId || !data?.userId || !data?.action) throw new Error("Chat ID, user ID, and action are required");
+    if (!data?.chatId || !data?.userId || !data?.action)
+      throw new Error("Chat ID, user ID, and action are required");
     return input;
   })
   .handler(async ({ data }) => {
     const adminId = await requireAdmin();
-    const { chatId, userId: targetUserId, action } = data as { chatId: string; userId: string; action: "add" | "remove" };
+    const {
+      chatId,
+      userId: targetUserId,
+      action,
+    } = data as { chatId: string; userId: string; action: "add" | "remove" };
     const { conn } = await getMongoose();
     const { Types } = await import("mongoose");
 
     const chat = await Chat.findById(chatId);
     if (!chat) throw new Error("Chat not found");
-    if (chat.createdBy.toString() !== adminId) throw new Error("Only the group creator can manage participants");
+    if (chat.createdBy.toString() !== adminId)
+      throw new Error("Only the group creator can manage participants");
 
     if (action === "add") {
-      const alreadyIn = (chat.participants as any[]).some((p: any) => p.toString() === targetUserId);
+      const alreadyIn = (chat.participants as any[]).some(
+        (p: any) => p.toString() === targetUserId,
+      );
       if (!alreadyIn) {
         (chat.participants as any[]).push(new Types.ObjectId(targetUserId));
         await chat.save();
       }
     } else {
-      (chat.participants as any[]) = (chat.participants as any[]).filter((p: any) => p.toString() !== targetUserId);
+      (chat.participants as any[]) = (chat.participants as any[]).filter(
+        (p: any) => p.toString() !== targetUserId,
+      );
       await chat.save();
     }
     return { success: true };
@@ -509,7 +554,8 @@ export const deleteChat = createServerFn({ method: "POST" })
 
     const chat = await Chat.findById(chatId);
     if (!chat) throw new Error("Chat not found");
-    if (chat.createdBy.toString() !== adminId) throw new Error("Only the group creator can delete this chat");
+    if (chat.createdBy.toString() !== adminId)
+      throw new Error("Only the group creator can delete this chat");
 
     // Delete all messages in this chat
     await ChatMessage.deleteMany({ chatId: new Types.ObjectId(chatId) });
@@ -547,12 +593,15 @@ export const toggleMuteChat = createServerFn({ method: "POST" })
 export const listAllUsers = createServerFn({ method: "GET" }).handler(async () => {
   await requireAdmin();
   const { conn } = await getMongoose();
-  const all = await User.find({}).select("fullName email role refereeGrade lastActive").sort({ fullName: 1 }).lean();
+  const all = await User.find({})
+    .select("fullName email role refereeGrade lastActive")
+    .sort({ fullName: 1 })
+    .lean();
   const now = Date.now();
   const onlineThreshold = 60 * 1000;
   return all.map((u: any) => {
     const lastActive = u.lastActive ? new Date(u.lastActive).getTime() : 0;
-    const isOnline = (now - lastActive) < onlineThreshold;
+    const isOnline = now - lastActive < onlineThreshold;
     return {
       id: u._id.toString(),
       fullName: u.fullName,

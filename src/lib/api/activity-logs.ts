@@ -53,23 +53,22 @@ export const logActivity = createServerFn({ method: "POST" })
     await log.save();
   });
 
-export const listActivityLogs = createServerFn({ method: "GET" })
-  .handler(async () => {
-    await requireAdmin();
-    const { conn } = await getMongoose();
-    const logs = await ActivityLog.find().sort({ createdAt: -1 }).limit(500);
-    return logs.map((l: any) => ({
-      id: l._id.toString(),
-      userId: l.userId,
-      userFullName: l.userFullName,
-      userEmail: l.userEmail,
-      userRole: l.userRole,
-      action: l.action,
-      details: l.details,
-      metadata: l.metadata,
-      created_at: l.createdAt.toISOString(),
-    }));
-  });
+export const listActivityLogs = createServerFn({ method: "GET" }).handler(async () => {
+  await requireAdmin();
+  const { conn } = await getMongoose();
+  const logs = await ActivityLog.find().sort({ createdAt: -1 }).limit(500);
+  return logs.map((l: any) => ({
+    id: l._id.toString(),
+    userId: l.userId,
+    userFullName: l.userFullName,
+    userEmail: l.userEmail,
+    userRole: l.userRole,
+    action: l.action,
+    details: l.details,
+    metadata: l.metadata,
+    created_at: l.createdAt.toISOString(),
+  }));
+});
 
 export const deleteActivityLog = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
@@ -85,10 +84,9 @@ export const deleteActivityLog = createServerFn({ method: "POST" })
     return { success: true };
   });
 
-export const clearAllActivityLogs = createServerFn({ method: "POST" })
-  .handler(async () => {
-    await requireAdmin();
-    const { conn } = await getMongoose();
-    await ActivityLog.deleteMany({});
-    return { success: true };
-  });
+export const clearAllActivityLogs = createServerFn({ method: "POST" }).handler(async () => {
+  await requireAdmin();
+  const { conn } = await getMongoose();
+  await ActivityLog.deleteMany({});
+  return { success: true };
+});

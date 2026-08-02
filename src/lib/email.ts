@@ -10,9 +10,7 @@ type SendEmailInput = {
   text: string;
 };
 
-type SendEmailResult =
-  | { ok: true }
-  | { ok: false; reason: "not_configured" };
+type SendEmailResult = { ok: true } | { ok: false; reason: "not_configured" };
 
 export async function sendEmail({
   to,
@@ -73,4 +71,3 @@ export function resetPasswordEmailHtml(code: string): string {
     "This code expires in 10 minutes. If you did not request a password reset, you can safely ignore this email.",
   );
 }
-

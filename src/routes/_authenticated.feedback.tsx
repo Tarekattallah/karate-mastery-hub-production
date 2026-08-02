@@ -67,7 +67,8 @@ function FeedbackPage() {
             <MessageCircle className="h-6 w-6 text-primary" />
           </div>
           <blockquote className="font-display text-lg italic text-primary md:text-xl">
-            "Every rule you master brings you closer to truth. Every question you ask deepens your understanding."
+            "Every rule you master brings you closer to truth. Every question you ask deepens your
+            understanding."
           </blockquote>
           <p className="text-sm text-muted-foreground">— Karate Learning Platform</p>
         </div>
@@ -90,7 +91,11 @@ function FeedbackPage() {
           />
           <div className="flex items-center justify-between">
             <span className="text-xs text-muted-foreground">{message.length}/2000</span>
-            <Button type="submit" disabled={submitting} className="bg-primary text-primary-foreground">
+            <Button
+              type="submit"
+              disabled={submitting}
+              className="bg-primary text-primary-foreground"
+            >
               {submitting ? "Sending..." : "Submit"}
             </Button>
           </div>

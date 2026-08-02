@@ -11,4 +11,3 @@ export function decodeUnsignedToken(value?: string | null): SessionToken | null 
   const version = parts[1] ? Number(parts[1]) : undefined;
   return { userId, version };
 }
-

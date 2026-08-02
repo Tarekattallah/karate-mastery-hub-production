@@ -11,7 +11,17 @@ import {
   listFeedback,
   listExamAttempts,
 } from "@/lib/api/admin";
-import { Shield, MessageSquare, ClipboardCheck, Users, Plus, Pencil, Trash2, RefreshCw, Clock } from "lucide-react";
+import {
+  Shield,
+  MessageSquare,
+  ClipboardCheck,
+  Users,
+  Plus,
+  Pencil,
+  Trash2,
+  RefreshCw,
+  Clock,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,9 +43,33 @@ import {
 } from "@/components/ui/select";
 
 const GOVERNORATES = [
-  "Cairo","Giza","Alexandria","Qalyubia","Sharqia","Dakahlia","Beheira","Kafr El Sheikh",
-  "Gharbia","Monufia","Damietta","Port Said","Ismailia","Suez","North Sinai","South Sinai",
-  "Beni Suef","Faiyum","Minya","Asyut","Sohag","Qena","Luxor","Aswan","Red Sea","New Valley","Matrouh",
+  "Cairo",
+  "Giza",
+  "Alexandria",
+  "Qalyubia",
+  "Sharqia",
+  "Dakahlia",
+  "Beheira",
+  "Kafr El Sheikh",
+  "Gharbia",
+  "Monufia",
+  "Damietta",
+  "Port Said",
+  "Ismailia",
+  "Suez",
+  "North Sinai",
+  "South Sinai",
+  "Beni Suef",
+  "Faiyum",
+  "Minya",
+  "Asyut",
+  "Sohag",
+  "Qena",
+  "Luxor",
+  "Aswan",
+  "Red Sea",
+  "New Valley",
+  "Matrouh",
 ];
 
 const REFEREE_GRADES = [
@@ -98,7 +132,9 @@ function AdminPage() {
   });
 
   const [editingStudent, setEditingStudent] = useState<Student | null>(null);
-  const [deletingStudent, setDeletingStudent] = useState<{ id: string; full_name: string } | null>(null);
+  const [deletingStudent, setDeletingStudent] = useState<{ id: string; full_name: string } | null>(
+    null,
+  );
 
   const isAdmin = user?.role === "admin";
   const adminLoading = sessionLoading;
@@ -284,7 +320,9 @@ function AdminPage() {
             s.governorate || "—",
             s.referee_grade || "—",
             <div key={s.id} className="flex items-center gap-2">
-              <span className="whitespace-nowrap">{new Date(s.created_at).toLocaleDateString()}</span>
+              <span className="whitespace-nowrap">
+                {new Date(s.created_at).toLocaleDateString()}
+              </span>
               <div className="ml-auto flex gap-1">
                 <Button variant="ghost" size="icon" onClick={() => openEdit(s as Student)}>
                   <Pencil className="h-4 w-4" />
@@ -304,7 +342,9 @@ function AdminPage() {
           rows={(feedback ?? []).map((f: any) => [
             nameById.get(f.user_id) ?? f.user_id?.slice(0, 8),
             f.message,
-            <span className="whitespace-nowrap" key={f._id || f.id}>{new Date(f.created_at).toLocaleString()}</span>,
+            <span className="whitespace-nowrap" key={f._id || f.id}>
+              {new Date(f.created_at).toLocaleString()}
+            </span>,
           ])}
         />
       </Section>
@@ -331,7 +371,9 @@ function AdminPage() {
             a.exam_type,
             a.score?.toString() ?? "—",
             a.passed ? "✅" : a.passed === false ? "❌" : "—",
-            <span className="whitespace-nowrap" key={a._id || a.id}>{new Date(a.created_at).toLocaleString()}</span>,
+            <span className="whitespace-nowrap" key={a._id || a.id}>
+              {new Date(a.created_at).toLocaleString()}
+            </span>,
           ])}
         />
       </Section>
@@ -340,9 +382,7 @@ function AdminPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Add Student</DialogTitle>
-            <DialogDescription>
-              Create a new student account.
-            </DialogDescription>
+            <DialogDescription>Create a new student account.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleAdd}>
             <div className="space-y-4">
@@ -571,9 +611,7 @@ function ClockWidget() {
         <span className="font-mono text-sm font-bold text-primary tracking-wider tabular-nums">
           {formatTime(time)}
         </span>
-        <span className="text-[10px] text-muted-foreground leading-tight">
-          {formatDate(time)}
-        </span>
+        <span className="text-[10px] text-muted-foreground leading-tight">{formatDate(time)}</span>
       </div>
     </div>
   );

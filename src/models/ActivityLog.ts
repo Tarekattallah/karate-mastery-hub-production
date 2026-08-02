@@ -34,13 +34,15 @@ const ActivityLogSchema = new Schema<IActivityLog>(
     details: { type: String, required: true },
     metadata: { type: Schema.Types.Mixed },
   },
-  { timestamps: true, collection: "activity_logs" }
+  { timestamps: true, collection: "activity_logs" },
 );
 
 let ActivityLog: any = null;
 
 try {
-  ActivityLog = (mongoose?.models?.ActivityLog as mongoose.Model<IActivityLog>) || mongoose.model<IActivityLog>("ActivityLog");
+  ActivityLog =
+    (mongoose?.models?.ActivityLog as mongoose.Model<IActivityLog>) ||
+    mongoose.model<IActivityLog>("ActivityLog");
 } catch {
   try {
     ActivityLog = model<IActivityLog>("ActivityLog", ActivityLogSchema);

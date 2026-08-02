@@ -28,7 +28,9 @@ const ExamAttemptSchema = new Schema<IExamAttempt>(
 
 let ExamAttempt: mongoose.Model<IExamAttempt>;
 try {
-  ExamAttempt = (mongoose.models.ExamAttempt as mongoose.Model<IExamAttempt>) || mongoose.model<IExamAttempt>("ExamAttempt");
+  ExamAttempt =
+    (mongoose.models.ExamAttempt as mongoose.Model<IExamAttempt>) ||
+    mongoose.model<IExamAttempt>("ExamAttempt");
 } catch {
   ExamAttempt = model<IExamAttempt>("ExamAttempt", ExamAttemptSchema);
 }

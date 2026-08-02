@@ -68,9 +68,7 @@ function AuthenticatedLayout() {
 
   if (!ready || checkingRole) {
     return (
-      <div className="grid min-h-screen place-items-center text-muted-foreground">
-        Loading...
-      </div>
+      <div className="grid min-h-screen place-items-center text-muted-foreground">Loading...</div>
     );
   }
 

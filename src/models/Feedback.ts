@@ -19,7 +19,9 @@ const FeedbackSchema = new Schema<IFeedback>(
 
 let Feedback: mongoose.Model<IFeedback>;
 try {
-  Feedback = (mongoose.models.Feedback as mongoose.Model<IFeedback>) || mongoose.model<IFeedback>("Feedback");
+  Feedback =
+    (mongoose.models.Feedback as mongoose.Model<IFeedback>) ||
+    mongoose.model<IFeedback>("Feedback");
 } catch {
   Feedback = model<IFeedback>("Feedback", FeedbackSchema);
 }

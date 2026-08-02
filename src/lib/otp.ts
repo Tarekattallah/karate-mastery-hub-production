@@ -43,4 +43,3 @@ export async function verifyOtp(code: string, hash: string): Promise<boolean> {
 export function isOtpExpired(expiresAt: Date): boolean {
   return expiresAt.getTime() <= Date.now();
 }
-
