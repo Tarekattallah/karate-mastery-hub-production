@@ -1,4 +1,11 @@
-import { createFileRoute, redirect, Link, useNavigate } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  redirect,
+  Link,
+  useNavigate,
+  Outlet,
+  useRouterState,
+} from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession, type Session } from "@/lib/use-session";
@@ -99,8 +106,16 @@ export const Route = createFileRoute("/_authenticated/admin")({
       throw redirect({ to: "/dashboard" });
     }
   },
-  component: AdminPage,
+  component: AdminLayout,
 });
+
+function AdminLayout() {
+  const pathname = useRouterState({ select: (r) => r.location.pathname });
+  if (pathname !== "/admin") {
+    return <Outlet />;
+  }
+  return <AdminPage />;
+}
 
 type Student = {
   id: string;
@@ -115,7 +130,6 @@ function AdminPage() {
   const { user, loading: sessionLoading, signOut } = useSession();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);

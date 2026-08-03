@@ -19,7 +19,7 @@ import {
   OTP_MAX_ATTEMPTS,
   OTP_RESEND_COOLDOWN_MS,
 } from "@/lib/otp";
-import { sendEmail, verificationEmailHtml, resetPasswordEmailHtml } from "@/lib/email";
+import { sendEmail, logDevOtp, verificationEmailHtml, resetPasswordEmailHtml } from "@/lib/email";
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -74,9 +74,17 @@ async function sendVerificationEmail(user: IUser): Promise<"sent" | "unconfigure
   if (result.ok === false && result.reason === "not_configured") {
     if (process.env.NODE_ENV !== "production") {
       // Development fallback: log the OTP to the server console for testing.
-      console.log(`[dev-otp] Verification code for ${user.email}: ${code}`);
+      logDevOtp(user.email, code, "Email verification");
     }
     return "unconfigured";
+  }
+
+  if (result.ok === false && result.reason === "smtp_failed") {
+    console.error(`[email] SMTP failed for ${user.email}: ${result.error}`);
+    // The OTP is always sent to the user's email address. Never fall back to
+    // the console for a configured-but-failing sender — the user must receive
+    // the code. This is the production-ready behavior.
+    throw new Error("Failed to send the verification email. Please try again later.");
   }
 
   return "sent";
@@ -102,9 +110,17 @@ async function sendResetCode(user: IUser): Promise<"sent" | "unconfigured"> {
 
   if (result.ok === false && result.reason === "not_configured") {
     if (process.env.NODE_ENV !== "production") {
-      console.log(`[dev-otp] Password reset code for ${user.email}: ${code}`);
+      logDevOtp(user.email, code, "Password reset");
     }
     return "unconfigured";
+  }
+
+  if (result.ok === false && result.reason === "smtp_failed") {
+    console.error(`[email] SMTP failed for ${user.email}: ${result.error}`);
+    // The OTP is always sent to the user's email address. Never fall back to
+    // the console for a configured-but-failing sender — the user must receive
+    // the code. This is the production-ready behavior.
+    throw new Error("Failed to send the verification email. Please try again later.");
   }
 
   return "sent";

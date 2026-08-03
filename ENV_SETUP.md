@@ -17,13 +17,17 @@ authentication stack (email/OTP + Google OAuth).
 | `GOOGLE_CLIENT_ID`       | Google OAuth sign-in                | Optional (feature) |
 | `GOOGLE_CLIENT_SECRET`   | Google OAuth sign-in                | Optional (feature) |
 | `GOOGLE_REDIRECT_URI`    | Google OAuth sign-in                | Optional (feature) |
-| `RESEND_API_KEY`         | Email verification / password reset | Optional (feature) |
-| `RESEND_FROM_EMAIL`      | Email verification / password reset | Optional (feature) |
+| `EMAIL_HOST`             | Email verification / password reset | Optional (default `smtp.gmail.com`) |
+| `EMAIL_PORT`             | Email verification / password reset | Optional (default `465`)           |
+| `EMAIL_SECURE`           | Email verification / password reset | Optional (default `true`)          |
+| `EMAIL_USER`             | Email verification / password reset | **Required** for real emails      |
+| `EMAIL_PASS`             | Email verification / password reset | **Required** for real emails      |
+| `EMAIL_FROM`             | Email verification / password reset | Optional (defaults to `EMAIL_USER`) |
 | `NODE_ENV`               | Runtime mode (`development`)        | Optional           |
 
-> **Note on optional vars:** if `GOOGLE_*` or `RESEND_*` are not set, the app
-> still works. Google sign-in shows "not configured", and OTP emails are logged
-> to the server console instead of being sent (development only).
+> **Note on optional vars:** if `GOOGLE_*` are not set, Google sign-in shows
+> "not configured". If `EMAIL_USER`/`EMAIL_PASS` are not set, OTP emails are
+> logged to the server console instead of being sent (development only).
 
 ---
 
@@ -104,23 +108,53 @@ GOOGLE_REDIRECT_URI=http://localhost:5173/auth/google/callback
 
 ---
 
-## 6. Resend email setup (OTP verification + password reset)
+## 6. Gmail SMTP email setup (OTP verification + password reset)
 
-The platform sends email using the [Resend HTTP API](https://resend.com).
-
-1. Sign up at [resend.com](https://resend.com) and create an API key:
-   - API keys look like `re_...`.
-2. Add and verify a domain (or use a verified single sender address).
-3. Set the verified "from" address.
+The platform sends email over SMTP using **Gmail's SMTP server** via a
+dependency-free transport built on Node's built-in `net`/`tls` modules.
 
 ```env
-RESEND_API_KEY=re_XXXXXXXXXXXXXXXX
-RESEND_FROM_EMAIL=Karate Learning <noreply@yourdomain.com>
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=465
+EMAIL_SECURE=true
+EMAIL_USER=you@gmail.com
+EMAIL_PASS=your_16_char_app_password
+EMAIL_FROM=Karate Learning <you@gmail.com>
 ```
 
-**Development fallback:** if `RESEND_API_KEY`/`RESEND_FROM_EMAIL` are unset and
+### How to get a Gmail App Password
+
+1. Enable **2-Step Verification** on the Google account you'll send from
+   (mandatory — App Passwords are unavailable otherwise).
+2. Go to **Google Account → Security → 2-Step Verification → App passwords**.
+3. Create an app password (e.g. for "Mail"), Google shows a 16-character code.
+4. Put that code in `EMAIL_PASS` (no spaces). Use your full Gmail address in
+   `EMAIL_USER`.
+
+### How the transport works
+
+- `EMAIL_HOST` / `EMAIL_PORT` / `EMAIL_SECURE` default to `smtp.gmail.com`,
+  `465`, and `true` (implicit TLS). You can point these at any SMTP server.
+- `EMAIL_FROM` is the "From" address; it defaults to `EMAIL_USER` if unset.
+- If `EMAIL_USER`/`EMAIL_PASS` are missing, the app treats email as
+  **not configured** and (in development) prints the OTP to the server console.
+
+**Development fallback:** if `EMAIL_USER`/`EMAIL_PASS` are unset and
 `NODE_ENV !== "production"`, the OTP/reset codes are printed to the server
-console with a `[dev-otp]` prefix so you can still complete the flow locally.
+console with a `[DEV OTP]` prefix so you can still complete the flow locally.
+
+```
+========== [DEV OTP] ==========
+Purpose: Email verification
+Email: ahmed@gmail.com
+Code: 123456
+================================
+```
+
+**Production behavior:** once Gmail SMTP is configured, the OTP is **always**
+sent to the user's email address. If a configured sender fails, the app
+**throws** and the registration is aborted — it never falls back to the console.
+This guarantees every user receives the code.
 
 ---
 
@@ -197,9 +231,16 @@ Run it once with `npm run setup:admin`. It:
 
 **OTP emails not arriving**
 
-- Confirm `RESEND_API_KEY`/`RESEND_FROM_EMAIL` are set and the from-address is
-  verified in Resend.
-- In development, check the server console for `[dev-otp]` lines.
+- Confirm `EMAIL_USER`/`EMAIL_PASS` are set and the Gmail App Password is valid.
+- Confirm the sending account has **2-Step Verification** enabled (App Passwords
+  require it).
+- In development, check the server console for `[DEV OTP]` lines.
+
+**Gmail SMTP "Application-specific password required" / auth failure**
+
+- The password in `EMAIL_PASS` must be a 16-character **App Password**, not your
+  normal Gmail login password.
+- Make sure 2-Step Verification is enabled on the sending account first.
 
 **"SESSION_SECRET must be set to a secure value."**
 

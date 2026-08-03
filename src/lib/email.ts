@@ -1,7 +1,11 @@
-// Server-only email sending via the Resend HTTP API (no extra dependency).
+// Server-only email sending. The transport is modular: the app currently sends
+// via Gmail SMTP (see ./email-smtp.ts). Another provider (e.g. Resend) can be
+// swapped in later without touching the auth/template code by implementing the
+// same sendEmail contract.
+//
 // The caller decides what to do when the email service is not configured.
 
-const RESEND_API_URL = "https://api.resend.com/emails";
+import { sendViaSmtp } from "./email-smtp";
 
 type SendEmailInput = {
   to: string;
@@ -10,7 +14,23 @@ type SendEmailInput = {
   text: string;
 };
 
-type SendEmailResult = { ok: true } | { ok: false; reason: "not_configured" };
+type SendEmailResult =
+  | { ok: true }
+  | { ok: false; reason: "not_configured" }
+  | { ok: false; reason: "smtp_failed"; error: string };
+
+/**
+ * Logs a development-only OTP to the server console so the auth flow can be
+ * completed locally without a configured SMTP transport. Only used in
+ * development when no email provider is configured.
+ */
+export function logDevOtp(email: string, code: string, purpose: string): void {
+  console.log("\n========== [DEV OTP] ==========");
+  console.log(`Purpose: ${purpose}`);
+  console.log(`Email: ${email}`);
+  console.log(`Code: ${code}`);
+  console.log("================================\n");
+}
 
 export async function sendEmail({
   to,
@@ -18,29 +38,20 @@ export async function sendEmail({
   html,
   text,
 }: SendEmailInput): Promise<SendEmailResult> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL;
+  const result = await sendViaSmtp({ to, subject, html, text });
 
-  if (!apiKey || !from) {
+  if (result.ok) {
+    return { ok: true };
+  }
+
+  // Treat "not configured" (missing EMAIL_USER / EMAIL_PASS) as not_configured
+  // so callers can fall back to the dev console OTP.
+  if (result.error.includes("not configured")) {
     return { ok: false, reason: "not_configured" };
   }
 
-  const response = await fetch(RESEND_API_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ from, to, subject, html, text }),
-  });
-
-  if (!response.ok) {
-    const body = await response.text();
-    console.error(`[email] Resend error ${response.status}: ${body}`);
-    throw new Error("Failed to send email. Please try again later.");
-  }
-
-  return { ok: true };
+  console.error(`[email] SMTP error: ${result.error}`);
+  return { ok: false, reason: "smtp_failed", error: result.error };
 }
 
 function baseEmailHtml(code: string, intro: string, footer: string): string {
