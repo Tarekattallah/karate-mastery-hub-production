@@ -16,8 +16,18 @@ import {
   Check,
   X,
   Users,
+  Shield,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+interface IncomingRequest {
+  id: string;
+  fromUserId: string;
+  fromName: string;
+  fromEmail: string;
+  fromGrade: string;
+  createdAt?: string;
+}
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,
@@ -95,6 +105,11 @@ function Dashboard() {
         </p>
       </div>
 
+      {/* Verification status banner / CTA */}
+      {user && user.role !== "admin" && (
+        <VerificationBanner accountStatus={user.accountStatus} emailVerified={user.emailVerified} />
+      )}
+
       {/* Clock & Incoming Messages Row */}
       <div className="grid gap-3 sm:grid-cols-2">
         {/* Clock Card */}
@@ -123,7 +138,7 @@ function Dashboard() {
             <p className="text-xs text-muted-foreground text-center py-2">No pending requests</p>
           ) : (
             <div className="space-y-1 max-h-28 overflow-y-auto">
-              {incoming.map((req: any) => (
+              {(incoming as IncomingRequest[]).map((req) => (
                 <div
                   key={req.id}
                   className="flex items-center justify-between rounded-lg border border-border bg-muted/50 p-2"
@@ -395,6 +410,66 @@ function ExamCard({
           Start Exam <ArrowRight className="ml-1 h-4 w-4" />
         </Button>
       </Link>
+    </div>
+  );
+}
+
+function VerificationBanner({
+  accountStatus,
+  emailVerified,
+}: {
+  accountStatus?: string;
+  emailVerified?: boolean;
+}) {
+  const navigate = useNavigate();
+
+  // Approved / active accounts need no banner.
+  if (accountStatus === "Approved" || accountStatus === "Active") return null;
+
+  // Not email verified yet.
+  if (!emailVerified) {
+    return (
+      <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-900 dark:bg-amber-950/20 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3">
+          <div className="rounded-full bg-amber-100 p-2 dark:bg-amber-900/50">
+            <Clock className="h-5 w-5 text-amber-600" />
+          </div>
+          <div>
+            <h3 className="font-display text-sm font-bold text-primary">Verify Your Email</h3>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Verify your email address to unlock referee verification.
+            </p>
+          </div>
+        </div>
+        <Button
+          size="sm"
+          onClick={() => navigate({ to: "/auth", search: { verify: "otp", email: "" } })}
+        >
+          Verify Email <ArrowRight className="ml-1 h-4 w-4" />
+        </Button>
+      </div>
+    );
+  }
+
+  // Waiting for admin review / AI processing.
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl border border-blue-200 bg-blue-50/70 p-5 dark:border-blue-900 dark:bg-blue-950/20 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-start gap-3">
+        <div className="rounded-full bg-blue-100 p-2 dark:bg-blue-900/50">
+          <Shield className="h-5 w-5 text-blue-600" />
+        </div>
+        <div>
+          <h3 className="font-display text-sm font-bold text-primary">
+            Referee Verification Pending
+          </h3>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Upload your referee card to complete AI verification and get approved.
+          </p>
+        </div>
+      </div>
+      <Button size="sm" onClick={() => navigate({ to: "/verify-documents" })}>
+        Complete Verification <ArrowRight className="ml-1 h-4 w-4" />
+      </Button>
     </div>
   );
 }

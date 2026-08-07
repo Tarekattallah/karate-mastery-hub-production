@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "karate-ai-engine"
+version = "0.1.0"
+description = "Enterprise AI Verification Engine for Karate Mastery Hub (Phase 1: architecture only)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "Karate Mastery Hub" }]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "python-multipart>=0.0.9",
+    "python-dotenv>=1.0.1",
+    "opencv-python-headless>=4.10.0",
+    "easyocr>=1.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+]
+
+# Future AI backends (NOT installed in Phase 1). These are declared so the
+# architecture is explicit about where models will plug in. Leave commented
+# until real model support is wired up.
+# torch>=2.3.0
+# tensorflow>=2.16.0
+# onnxruntime>=1.18.0
+# transformers>=4.43.0
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "api*", "services*", "models*", "dto*", "pipelines*", "providers*", "config*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+
+# numpy/cv2 ship PEP-695 style stubs that require Python 3.12+ syntax to parse.
+# The runtime is Python 3.14; we target 3.12 for mypy so vendored stubs parse.
+[[tool.mypy.overrides]]
+module = ["numpy", "numpy.*", "cv2", "cv2.*"]
+ignore_errors = true

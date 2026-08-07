@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
-import Tesseract from "tesseract.js";
 import { getMongoose } from "@/lib/mongodb";
+import { verifyCardWithAiEngine } from "@/lib/api/ai-engine";
 import { User, type IUser } from "@/models/User";
 import { VerificationRequest, type IVerificationRequest } from "@/models/VerificationRequest";
 import { ActivityLog } from "@/models/ActivityLog";
@@ -104,6 +104,99 @@ function publicUser(user: IUser) {
     emailVerified: user.emailVerified,
     accountStatus: user.accountStatus,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Serialization helpers.
+//
+// Server functions must return ONLY plain, JSON-serializable DTOs. Mongoose
+// documents and subdocuments are class instances (with methods, getters, and
+// internal state) that TanStack Start's seroval serializer cannot serialize —
+// it throws `SerovalUnsupportedTypeError`. These helpers strip any Mongoose
+// wrapper and return plain objects so the data can safely cross the wire.
+// ---------------------------------------------------------------------------
+
+function toPlain<T>(value: T | null | undefined): T | undefined {
+  if (value == null) return undefined;
+  // Mongoose subdocuments expose toObject(); plain objects pass through intact.
+  const candidate = value as unknown as { toObject?: () => unknown };
+  if (typeof candidate.toObject === "function") {
+    return candidate.toObject() as T;
+  }
+  return value as T;
+}
+
+type PlainSelfieCheck = {
+  cardDetected: boolean;
+  faceDetected: boolean;
+  confidence: number;
+  notes: string;
+};
+
+function toPlainSelfieCheck(value: unknown): PlainSelfieCheck | undefined {
+  const plain = toPlain(value) as
+    | { cardDetected?: boolean; faceDetected?: boolean; confidence?: number; notes?: string }
+    | undefined;
+  if (!plain) return undefined;
+  return {
+    cardDetected: !!plain.cardDetected,
+    faceDetected: !!plain.faceDetected,
+    confidence: plain.confidence ?? 0,
+    notes: plain.notes ?? "",
+  };
+}
+
+type PlainTamperingDetected = {
+  edited: boolean;
+  photoshop: boolean;
+  missingRegions: boolean;
+  suspiciousModifications: boolean;
+  notes: string;
+};
+
+function toPlainTamperingDetected(value: unknown): PlainTamperingDetected | undefined {
+  const plain = toPlain(value) as
+    | {
+        edited?: boolean;
+        photoshop?: boolean;
+        missingRegions?: boolean;
+        suspiciousModifications?: boolean;
+        notes?: string;
+      }
+    | undefined;
+  if (!plain) return undefined;
+  return {
+    edited: !!plain.edited,
+    photoshop: !!plain.photoshop,
+    missingRegions: !!plain.missingRegions,
+    suspiciousModifications: !!plain.suspiciousModifications,
+    notes: plain.notes ?? "",
+  };
+}
+
+type PlainStatusHistoryEntry = {
+  status: string;
+  changedAt: string;
+  changedBy?: string;
+  notes?: string;
+};
+
+function toPlainStatusHistory(value: unknown): PlainStatusHistoryEntry[] | undefined {
+  const plain = toPlain(value) as
+    | Array<{
+        status?: string;
+        changedAt?: Date | string;
+        changedBy?: string;
+        notes?: string;
+      }>
+    | undefined;
+  if (!plain || !Array.isArray(plain)) return undefined;
+  return plain.map((entry) => ({
+    status: entry.status ?? "",
+    changedAt: entry.changedAt ? new Date(entry.changedAt).toISOString() : new Date().toISOString(),
+    changedBy: entry.changedBy,
+    notes: entry.notes,
+  }));
 }
 
 // ---------------------------------------------------------------------------
@@ -294,6 +387,8 @@ export const submitVerificationRequest = createServerFn({ method: "POST" })
       existing.aiNotes = undefined;
       existing.selfieCheck = undefined;
       existing.tamperingDetected = undefined;
+      existing.aiReport = undefined;
+      existing.processedImage = undefined;
       existing.status = "AIProcessing";
       existing.statusHistory.push({
         status: "AIProcessing",
@@ -335,7 +430,7 @@ export const submitVerificationRequest = createServerFn({ method: "POST" })
     // AI runs in the background; it only reports, it NEVER approves.
     setTimeout(async () => {
       try {
-        await runAiVerification(request._id.toString());
+        await applyAiReport(request._id.toString());
       } catch (err) {
         console.error("Background AI verification failed:", err);
       }
@@ -345,38 +440,22 @@ export const submitVerificationRequest = createServerFn({ method: "POST" })
   });
 
 // ---------------------------------------------------------------------------
-// AI verification (OCR + data match + image quality + tampering + selfie)
+// AI verification (routed through the AI Engine REST API)
 // AI is an assistant only — it never approves or rejects.
 // ---------------------------------------------------------------------------
 
-function estimateBase64SizeMb(dataUrl: string): number {
-  // data:image/png;base64,.... -> count base64 chars * 3/4 bytes
-  const commaIdx = dataUrl.indexOf(",");
-  if (commaIdx < 0) return 0;
-  const b64 = dataUrl.slice(commaIdx + 1);
-  return (b64.length * 3) / 4 / (1024 * 1024);
-}
-
-function normalizeText(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function fuzzyIncludes(haystack: string, needle: string): boolean {
-  const h = normalizeText(haystack);
-  const n = normalizeText(needle);
-  if (!n) return false;
-  if (h.includes(n)) return true;
-  // Date field: allow 01/01/1990 style matching against 1990-01-01
-  const numericNeedle = n.replace(/\D/g, "");
-  if (numericNeedle.length >= 4 && h.replace(/\D/g, "").includes(numericNeedle)) return true;
-  return false;
-}
-
-async function runAiVerification(requestId: string) {
+/**
+ * Sends the front-card image + registration data to the AI Engine and stores
+ * the structured report on the VerificationRequest. The AI Engine is the single
+ * source of truth for image validation, document intelligence (OCR), field
+ * extraction, normalization, comparison, confidence and decision.
+ *
+ * The back card and selfie are NOT sent to the AI Engine yet — they are stored
+ * in MongoDB and will be consumed by future phases (face / fraud / tampering
+ * detection) without changing this architecture.
+ */
+async function applyAiReport(requestId: string) {
+  const startTotal = Date.now();
   const { conn } = await getMongoose();
   const request = await VerificationRequest.findById(requestId);
   if (!request) return;
@@ -384,182 +463,71 @@ async function runAiVerification(requestId: string) {
   const user = await User.findById(request.userId);
   if (!user) return;
 
-  // 1) OCR on the front of the card
-  let frontText = "";
-  let ocrConfidence = 0;
-  let ocrConfidenceCount = 0;
-  try {
-    if (request.frontCardImage) {
-      const { data } = await Tesseract.recognize(request.frontCardImage, "eng+ara");
-      frontText = data.text || "";
-      const conf = typeof data.confidence === "number" ? data.confidence : 0;
-      ocrConfidence += conf;
-      ocrConfidenceCount++;
-    }
-  } catch (err) {
-    console.error("Front OCR Error:", err);
+  if (!request.frontCardImage) {
+    throw new Error("Front card image is missing — cannot run AI verification");
   }
 
-  // 2) OCR on the selfie (detect whether the card is visible in it)
-  let selfieText = "";
-  try {
-    if (request.selfieImage) {
-      const { data } = await Tesseract.recognize(request.selfieImage, "eng+ara");
-      selfieText = data.text || "";
-      const conf = typeof data.confidence === "number" ? data.confidence : 0;
-      ocrConfidence += conf;
-      ocrConfidenceCount++;
-    }
-  } catch (err) {
-    console.error("Selfie OCR Error:", err);
-  }
+  // Decode the front card data URL into raw bytes for the AI Engine.
+  const base64 = request.frontCardImage.split(",")[1] || request.frontCardImage;
+  const imageBytes = Buffer.from(base64, "base64");
 
-  const ocrAccuracy =
-    ocrConfidenceCount > 0
-      ? Math.round(Math.min(100, Math.max(0, ocrConfidence / ocrConfidenceCount)))
-      : 0;
-
-  // 3) Compare OCR-extracted data with the user's submitted data
-  const expectedFields: Array<{ key: string; label: string; actual: string }> = [
-    { key: "fileNumber", label: "File Number", actual: user.fileNumber || "" },
-    { key: "fullName", label: "Full Name", actual: user.fullName || "" },
-    {
-      key: "birthDate",
-      label: "Birth Date",
-      actual: user.birthDate ? user.birthDate.toISOString().split("T")[0] : "",
-    },
-    { key: "belt", label: "Belt", actual: user.belt || "" },
-    { key: "cardSeason", label: "Card Season", actual: user.cardSeason || "" },
-    {
-      key: "renewalDate",
-      label: "Renewal Date",
-      actual: user.renewalDate ? user.renewalDate.toISOString().split("T")[0] : "",
-    },
-    { key: "refereeGrade", label: "Referee Grade", actual: user.refereeGrade || "" },
-  ];
-
-  let matchCount = 0;
-  let comparedCount = 0;
-  const ocrResult: Record<string, string> = {};
-
-  expectedFields.forEach((field) => {
-    if (!field.actual) {
-      ocrResult[field.key] = "N/A";
-      return;
-    }
-    comparedCount++;
-    if (fuzzyIncludes(frontText, field.actual)) {
-      matchCount++;
-      ocrResult[field.key] = field.actual;
-    } else {
-      ocrResult[field.key] = "NOT_FOUND";
-    }
-  });
-
-  const matchPercentage = comparedCount > 0 ? Math.round((matchCount / comparedCount) * 100) : 0;
-
-  // 4) Image quality — derived from OCR confidence (lower confidence => likely blurry/low-light)
-  const frontSizeMb = request.frontCardImage ? estimateBase64SizeMb(request.frontCardImage) : 0;
-  const backSizeMb = request.backCardImage ? estimateBase64SizeMb(request.backCardImage) : 0;
-  const selfieSizeMb = request.selfieImage ? estimateBase64SizeMb(request.selfieImage) : 0;
-  const allSizesOk = [frontSizeMb, backSizeMb, selfieSizeMb].every((s) => s > 0 && s <= 10);
-  const imageQuality = Math.round(
-    Math.min(100, Math.max(0, ocrAccuracy * 0.8 + (allSizesOk ? 20 : 5))),
-  );
-
-  // 5) Tampering detection (heuristic — limited without a CV pipeline).
-  // Flags possible issues based on OCR anomalies, missing expected regions and
-  // text density inconsistencies.
-  const tamperingFlags: string[] = [];
-  let tamperingScore = 0;
-  if (comparedCount > 0 && matchCount === 0) {
-    tamperingFlags.push("OCR could not find any submitted field on the card");
-    tamperingScore += 1;
-  }
-  if (frontText.trim().length < 8 && comparedCount > 0) {
-    tamperingFlags.push("Extracted text is suspiciously short for an official ID card");
-    tamperingScore += 1;
-  }
-  if (ocrAccuracy < 40) {
-    tamperingFlags.push("Low OCR confidence may indicate blur, editing, or a reproduction");
-    tamperingScore += 1;
-  }
-  const tamperingDetected = {
-    edited: tamperingScore >= 2,
-    photoshop: false,
-    missingRegions: matchCount < Math.ceil(comparedCount / 2),
-    suspiciousModifications: tamperingScore >= 1,
-    notes:
-      tamperingFlags.length > 0
-        ? tamperingFlags.join("; ")
-        : "No obvious signs of tampering detected (heuristic check only).",
+  const registrationData: Record<string, string> = {
+    fullName: user.fullName || "",
+    fileNumber: user.fileNumber || "",
+    belt: user.belt || "",
+    refereeGrade: user.refereeGrade || "",
+    region: user.region || "",
+    cardSeason: user.cardSeason || "",
   };
-  const forgeryRisk = Math.round(
-    Math.min(100, tamperingScore * 25 + (tamperingDetected.missingRegions ? 15 : 0)),
+  if (user.birthDate) registrationData.birthDate = user.birthDate.toISOString().split("T")[0];
+  if (user.renewalDate) registrationData.renewalDate = user.renewalDate.toISOString().split("T")[0];
+
+  const report = await verifyCardWithAiEngine(imageBytes, registrationData);
+
+  // Persist the AI Engine's structured report verbatim.
+  request.aiReport = report;
+  request.processedImage = report.documentIntelligence?.croppedImage ?? undefined;
+
+  // Surface the AI Engine's headline scores in the existing scalar fields so
+  // the existing admin UI and CSV export keep working without a rewrite.
+  request.aiScore = Math.round(report.overallConfidence);
+  request.aiNotes = report.errors
+    .map((e) => e.message)
+    .concat(report.warnings.map((w) => w.message))
+    .join("; ");
+  request.ocrAccuracy = Math.round(
+    report.documentIntelligence?.confidence ?? report.overallConfidence,
+  );
+  request.imageQuality = report.validationPassed ? 100 : 0;
+  request.matchPercentage = Math.round(
+    (() => {
+      const fields = Object.values(report.fields);
+      if (fields.length === 0) return 0;
+      const matched = fields.filter((f) => f.matched).length;
+      return (matched / fields.length) * 100;
+    })(),
   );
 
-  // 6) Selfie check — is the card visible in the selfie? Is a face present?
-  // Face detection is a heuristic here (OCR presence of card data + image sanity);
-  // the final decision always rests with the human admin.
-  const cardInSelfie = user.fileNumber
-    ? fuzzyIncludes(selfieText, user.fileNumber) || fuzzyIncludes(selfieText, user.fullName || "")
-    : false;
-  const selfieConfidence = Math.round(
-    Math.min(100, ocrAccuracy * 0.5 + (cardInSelfie ? 50 : 0) + (selfieSizeMb > 0 ? 10 : 0)),
-  );
-  const selfieCheck = {
-    cardDetected: cardInSelfie,
-    faceDetected: selfieSizeMb > 0, // heuristic: image present; real face detection is future work
-    confidence: selfieConfidence,
-    notes: cardInSelfie
-      ? "Card data detected in the selfie. A face-detection model will be added in a future AI upgrade."
-      : "Could not confidently detect the referee card in the selfie. Manual review required.",
-  };
-
-  // 7) Overall confidence score. AI NEVER approves — this is advisory only.
-  const aiScore = Math.round(
-    matchPercentage * 0.45 +
-      ocrAccuracy * 0.2 +
-      imageQuality * 0.15 +
-      selfieConfidence * 0.1 +
-      (100 - forgeryRisk) * 0.1,
-  );
-
-  const aiNotesParts: string[] = [];
-  aiNotesParts.push(
-    matchPercentage >= 80
-      ? "Strong data match between submitted information and card OCR."
-      : matchPercentage >= 50
-        ? "Partial data match detected by OCR. Manual review recommended."
-        : "Low data match. OCR could not detect many submitted fields.",
-  );
-  if (cardInSelfie) aiNotesParts.push("Referee card appears visible in the selfie.");
-  else aiNotesParts.push("Referee card was NOT confidently detected in the selfie.");
-  if (tamperingFlags.length > 0) aiNotesParts.push(`Tampering flags: ${tamperingFlags.join("; ")}`);
-  else aiNotesParts.push("No obvious tampering indicators detected.");
-  aiNotesParts.push(
-    "AI analysis is advisory only — final approval is always made by an administrator.",
-  );
-
-  request.ocrResult = ocrResult;
-  request.ocrAccuracy = ocrAccuracy;
-  request.matchPercentage = matchPercentage;
-  request.imageQuality = imageQuality;
-  request.forgeryRisk = forgeryRisk;
-  request.aiScore = aiScore;
-  request.aiNotes = aiNotesParts.join(" ");
-  request.selfieCheck = selfieCheck;
-  request.tamperingDetected = tamperingDetected;
   request.status = "PendingAdminReview";
   request.statusHistory.push({
     status: "PendingAdminReview",
     changedAt: new Date(),
-    notes: `AI verification complete. Confidence: ${aiScore}%, Data match: ${matchPercentage}%, Forgery risk: ${forgeryRisk}%`,
+    notes:
+      `AI verification complete. Decision: ${report.overallDecision}, ` +
+      `Confidence: ${report.overallConfidence}%, ` +
+      `Validation passed: ${report.validationPassed}, ` +
+      `Processing: ${report.processingTimeMs}ms`,
   });
 
   user.accountStatus = "PendingAdminReview";
   await user.save();
   await request.save();
+
+  console.log(
+    `[AI Engine verification] complete in ${Date.now() - startTotal}ms ` +
+      `(AI engine reported ${report.processingTimeMs}ms) — decision=${report.overallDecision}, ` +
+      `confidence=${report.overallConfidence}%`,
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -586,19 +554,21 @@ export const getMyVerificationRequest = createServerFn({ method: "GET" }).handle
     frontCardImage: request.frontCardImage,
     backCardImage: request.backCardImage,
     selfieImage: request.selfieImage,
-    ocrResult: request.ocrResult,
+    ocrResult: toPlain(request.ocrResult),
     ocrAccuracy: request.ocrAccuracy,
     matchPercentage: request.matchPercentage,
     imageQuality: request.imageQuality,
     forgeryRisk: request.forgeryRisk,
     aiScore: request.aiScore,
     aiNotes: request.aiNotes,
-    selfieCheck: request.selfieCheck,
-    tamperingDetected: request.tamperingDetected,
+    aiReport: toPlain(request.aiReport),
+    processedImage: request.processedImage,
+    selfieCheck: toPlainSelfieCheck(request.selfieCheck),
+    tamperingDetected: toPlainTamperingDetected(request.tamperingDetected),
     adminDecision: request.adminDecision,
     adminNotes: request.adminNotes,
     rejectionReason: request.rejectionReason,
-    statusHistory: request.statusHistory,
+    statusHistory: toPlainStatusHistory(request.statusHistory),
     createdAt: request.createdAt.toISOString(),
     updatedAt: request.updatedAt.toISOString(),
   };
@@ -697,8 +667,10 @@ export const listVerificationRequests = createServerFn({ method: "GET" })
       forgeryRisk: r.forgeryRisk,
       aiScore: r.aiScore,
       aiNotes: r.aiNotes,
-      selfieCheck: r.selfieCheck,
-      tamperingDetected: r.tamperingDetected,
+      aiReport: toPlain(r.aiReport),
+      processedImage: r.processedImage,
+      selfieCheck: toPlainSelfieCheck(r.selfieCheck),
+      tamperingDetected: toPlainTamperingDetected(r.tamperingDetected),
       adminDecision: r.adminDecision,
       adminNotes: r.adminNotes,
       rejectionReason: r.rejectionReason,

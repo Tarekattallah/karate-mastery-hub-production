@@ -18,6 +18,7 @@ import {
   RefreshCw,
   Scan,
   FileWarning,
+  FileText,
   Eye,
   UserCheck,
   Ban,
@@ -50,6 +51,29 @@ type VerificationRequestData = {
   aiScore?: number;
   aiNotes?: string;
   ocrAccuracy?: number;
+  aiReport?: {
+    overallDecision?: string;
+    overallConfidence?: number;
+    processingTimeMs?: number;
+    validationPassed?: boolean;
+    processingStage?: string;
+    documentIntelligence?: {
+      documentDetected?: boolean;
+      multipleDocuments?: boolean;
+      rotation?: number;
+      perspectiveCorrected?: boolean;
+      confidence?: number;
+      rawOcrText?: string;
+      croppedImage?: string | null;
+    };
+    fields?: Record<
+      string,
+      { entered?: string; detected?: string; matched?: boolean; confidence?: number }
+    >;
+    warnings?: Array<{ code?: string; message?: string; field?: string | null }>;
+    errors?: Array<{ code?: string; message?: string; field?: string | null }>;
+  };
+  processedImage?: string;
   selfieCheck?: {
     cardDetected?: boolean;
     faceDetected?: boolean;
@@ -400,8 +424,8 @@ function VerifyDocumentsPage() {
           AI Verification in Progress
         </h2>
         <p className="text-sm text-muted-foreground">
-          Our AI is analyzing your documents — running OCR, checking image quality, and verifying
-          the selfie. This usually takes a few seconds.
+          Our AI is analyzing your referee card — detecting the card, running OCR, and checking
+          image quality. This usually takes a few seconds.
         </p>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Loader2 className="h-3 w-3 animate-spin" />
@@ -545,6 +569,106 @@ function VerifyDocumentsPage() {
             </p>
           )}
         </div>
+
+        {/* AI Detailed Report — raw OCR text + field comparison + corrected image */}
+        {existingRequest?.aiReport &&
+          (() => {
+            const report = existingRequest.aiReport;
+            const di = report.documentIntelligence;
+            const errors = report.errors || [];
+            const warnings = report.warnings || [];
+            const fields = report.fields ? Object.entries(report.fields) : [];
+            return (
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+                <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-primary">
+                  <FileText className="h-5 w-5 text-[var(--gold)]" />
+                  AI Analysis Details
+                </h3>
+
+                {/* Corrected card image from the AI engine */}
+                {existingRequest.processedImage && (
+                  <div className="mt-4">
+                    <p className="text-xs text-muted-foreground">Corrected Card Image (by AI)</p>
+                    <img
+                      src={existingRequest.processedImage}
+                      alt="Corrected card"
+                      className="mt-1 max-h-48 rounded-lg border border-border object-contain"
+                    />
+                  </div>
+                )}
+
+                {/* Raw OCR text */}
+                {di?.rawOcrText && (
+                  <div className="mt-4">
+                    <p className="text-xs text-muted-foreground">Raw OCR Text</p>
+                    <pre className="mt-1 max-h-48 overflow-auto whitespace-pre-wrap rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+                      {di.rawOcrText}
+                    </pre>
+                  </div>
+                )}
+
+                {/* Field comparison table */}
+                {fields.length > 0 && (
+                  <div className="mt-4">
+                    <p className="text-xs text-muted-foreground">Field Comparison</p>
+                    <div className="mt-1 overflow-x-auto rounded-lg border border-border">
+                      <table className="w-full text-sm">
+                        <thead className="bg-muted/50 text-left text-xs uppercase tracking-wider text-muted-foreground">
+                          <tr>
+                            <th className="px-3 py-2 font-semibold">Field</th>
+                            <th className="px-3 py-2 font-semibold">Entered</th>
+                            <th className="px-3 py-2 font-semibold">Detected</th>
+                            <th className="px-3 py-2 font-semibold">Match</th>
+                            <th className="px-3 py-2 font-semibold">Confidence</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {fields.map(([key, field]) => (
+                            <tr key={key} className="border-t border-border">
+                              <td className="px-3 py-2 font-medium">{key}</td>
+                              <td className="px-3 py-2">{field.entered || "—"}</td>
+                              <td className="px-3 py-2">{field.detected || "—"}</td>
+                              <td className="px-3 py-2">
+                                {field.matched ? (
+                                  <span className="text-emerald-600">✓</span>
+                                ) : (
+                                  <span className="text-red-500">✗</span>
+                                )}
+                              </td>
+                              <td className="px-3 py-2">
+                                {field.confidence !== undefined ? `${field.confidence}%` : "—"}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
+                {errors.length > 0 && (
+                  <div className="mt-4 space-y-1">
+                    <p className="text-xs font-semibold text-red-600">AI Errors</p>
+                    {errors.map((e, i) => (
+                      <p key={i} className="text-xs text-red-600">
+                        • {e.message}
+                      </p>
+                    ))}
+                  </div>
+                )}
+                {warnings.length > 0 && (
+                  <div className="mt-4 space-y-1">
+                    <p className="text-xs font-semibold text-amber-600">AI Warnings</p>
+                    {warnings.map((w, i) => (
+                      <p key={i} className="text-xs text-amber-600">
+                        • {w.message}
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
         {/* Uploaded documents preview */}
         <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">

@@ -72,6 +72,30 @@ type VerificationRequestItem = {
   backCardImage?: string;
   selfieImage?: string;
   ocrResult?: Record<string, unknown>;
+  ocrAccuracy?: number;
+  aiReport?: {
+    overallDecision?: string;
+    overallConfidence?: number;
+    processingTimeMs?: number;
+    validationPassed?: boolean;
+    processingStage?: string;
+    documentIntelligence?: {
+      documentDetected?: boolean;
+      multipleDocuments?: boolean;
+      rotation?: number;
+      perspectiveCorrected?: boolean;
+      confidence?: number;
+      rawOcrText?: string;
+      croppedImage?: string | null;
+    } | null;
+    fields?: Record<
+      string,
+      { entered?: string; detected?: string; matched?: boolean; confidence?: number }
+    >;
+    warnings?: Array<{ code?: string; message?: string; field?: string | null }>;
+    errors?: Array<{ code?: string; message?: string; field?: string | null }>;
+  };
+  processedImage?: string;
   statusHistory: Array<{ status: string; changedAt: string; changedBy?: string; notes?: string }>;
   createdAt: string;
   updatedAt: string;
@@ -92,6 +116,7 @@ function AdminVerificationCenter() {
 
   const { data: stats } = useQuery({
     queryKey: ["verification-stats"],
+    refetchInterval: 10000,
     queryFn: async () => {
       const result = await listVerificationRequests({ data: { limit: 1000 } });
       const requests = result.requests as VerificationRequestItem[];
@@ -127,6 +152,7 @@ function AdminVerificationCenter() {
 
   const { data, isLoading, refetch } = useQuery({
     queryKey: ["verification-requests", statusFilter, search, sortBy, sortOrder, page],
+    refetchInterval: 5000,
     queryFn: async () => {
       return listVerificationRequests({
         data: {
@@ -403,12 +429,16 @@ function AdminVerificationCenter() {
                     <td className="px-4 py-3 font-medium whitespace-nowrap">{r.fullName}</td>
                     <td className="px-4 py-3 whitespace-nowrap">{r.fileNumber || "—"}</td>
                     <td className="px-4 py-3 whitespace-nowrap">{r.email}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">{r.birthDate ? new Date(r.birthDate).toLocaleDateString() : "—"}</td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      {r.birthDate ? new Date(r.birthDate).toLocaleDateString() : "—"}
+                    </td>
                     <td className="px-4 py-3 whitespace-nowrap">{r.belt || "—"}</td>
                     <td className="px-4 py-3 whitespace-nowrap">{r.refereeGrade || "—"}</td>
                     <td className="px-4 py-3 whitespace-nowrap">{r.region || "—"}</td>
                     <td className="px-4 py-3 whitespace-nowrap">{r.cardSeason || "—"}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">{r.renewalDate ? new Date(r.renewalDate).toLocaleDateString() : "—"}</td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      {r.renewalDate ? new Date(r.renewalDate).toLocaleDateString() : "—"}
+                    </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       {r.aiScore !== undefined ? (
                         <span
@@ -421,7 +451,11 @@ function AdminVerificationCenter() {
                       )}
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
-                      {r.ocrResult ? "Yes" : "No"}
+                      {r.ocrAccuracy !== undefined
+                        ? `${r.ocrAccuracy}%`
+                        : r.aiReport?.documentIntelligence?.confidence !== undefined
+                          ? `${r.aiReport.documentIntelligence.confidence}%`
+                          : "—"}
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       {r.matchPercentage !== undefined ? `${r.matchPercentage}%` : "—"}
@@ -432,9 +466,7 @@ function AdminVerificationCenter() {
                     <td className="px-4 py-3 whitespace-nowrap">
                       {r.forgeryRisk !== undefined ? `${r.forgeryRisk}%` : "—"}
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      {r.adminDecision || "—"}
-                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap">{r.adminDecision || "—"}</td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       <div className="flex gap-1">
                         <Button
@@ -565,7 +597,13 @@ function AdminVerificationCenter() {
                     </p>
                     <p>
                       <span className="text-muted-foreground">OCR Accuracy:</span>{" "}
-                      {selectedRequest.ocrResult ? "Yes" : "No"}
+                      {selectedRequest.ocrAccuracy !== undefined
+                        ? `${selectedRequest.ocrAccuracy}%`
+                        : selectedRequest.aiReport?.documentIntelligence?.confidence !== undefined
+                          ? `${selectedRequest.aiReport.documentIntelligence.confidence}%`
+                          : selectedRequest.ocrResult
+                            ? "Yes"
+                            : "No"}
                     </p>
                     <p>
                       <span className="text-muted-foreground">Data Match:</span>{" "}
@@ -585,6 +623,9 @@ function AdminVerificationCenter() {
                     </p>
                   </div>
                 </div>
+
+                {/* AI Detailed Report — corrected image + raw OCR + field comparison */}
+                <AiAnalysisDetails request={selectedRequest} />
               </div>
 
               <div className="space-y-4">
@@ -698,6 +739,102 @@ function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string
         <span className="text-sm">{label}</span>
       </div>
       <div className="mt-2 font-display text-3xl font-bold text-primary">{value}</div>
+    </div>
+  );
+}
+
+function AiAnalysisDetails({ request }: { request: VerificationRequestItem }) {
+  const report = request.aiReport;
+  if (!report) return null;
+
+  const di = report.documentIntelligence;
+  const correctedImage = request.processedImage || di?.croppedImage || "";
+  const rawOcrText = di?.rawOcrText || "";
+  const fields = report.fields ? Object.entries(report.fields) : [];
+  const errors = report.errors || [];
+  const warnings = report.warnings || [];
+
+  return (
+    <div>
+      <h3 className="font-semibold text-sm text-primary">AI Analysis Details</h3>
+      {correctedImage && (
+        <div className="mt-2">
+          <p className="text-xs text-muted-foreground">Corrected Card Image</p>
+          <img
+            src={correctedImage}
+            alt="Corrected card"
+            className="mt-1 max-h-40 rounded-lg border border-border"
+          />
+        </div>
+      )}
+
+      {rawOcrText && (
+        <div className="mt-2">
+          <p className="text-xs text-muted-foreground">Raw OCR Text</p>
+          <pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+            {rawOcrText}
+          </pre>
+        </div>
+      )}
+
+      {fields.length > 0 && (
+        <div className="mt-2">
+          <p className="text-xs text-muted-foreground">Field Comparison</p>
+          <div className="mt-1 overflow-x-auto rounded-lg border border-border">
+            <table className="w-full text-sm">
+              <thead className="bg-muted/50 text-left text-xs uppercase tracking-wider text-muted-foreground">
+                <tr>
+                  <th className="px-3 py-2 font-semibold">Field</th>
+                  <th className="px-3 py-2 font-semibold">Entered</th>
+                  <th className="px-3 py-2 font-semibold">Detected</th>
+                  <th className="px-3 py-2 font-semibold">Match</th>
+                  <th className="px-3 py-2 font-semibold">Confidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                {fields.map(([key, field]) => (
+                  <tr key={key} className="border-t border-border">
+                    <td className="px-3 py-2 font-medium">{key}</td>
+                    <td className="px-3 py-2">{field.entered || "—"}</td>
+                    <td className="px-3 py-2">{field.detected || "—"}</td>
+                    <td className="px-3 py-2">
+                      {field.matched ? (
+                        <span className="text-emerald-600">✓</span>
+                      ) : (
+                        <span className="text-red-500">✗</span>
+                      )}
+                    </td>
+                    <td className="px-3 py-2">
+                      {field.confidence !== undefined ? `${field.confidence}%` : "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {errors.length > 0 && (
+        <div className="mt-2 space-y-1">
+          <p className="text-xs font-semibold text-red-600">AI Errors</p>
+          {errors.map((err, i) => (
+            <p key={i} className="text-xs text-red-600">
+              • {err.message}
+            </p>
+          ))}
+        </div>
+      )}
+      {warnings.length > 0 && (
+        <div className="mt-2 space-y-1">
+          <p className="text-xs font-semibold text-amber-600">AI Warnings</p>
+          {warnings.map((w, i) => (
+            <p key={i} className="text-xs text-amber-600">
+              • {w.message}
+            </p>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

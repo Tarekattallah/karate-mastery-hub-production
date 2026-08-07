@@ -214,7 +214,45 @@ Run it once with `npm run setup:admin`. It:
 
 ---
 
-## 9. Troubleshooting
+## 9. AI Engine integration
+
+The platform delegates all referee-card verification (image validation,
+document detection, OCR, field extraction, normalization, comparison,
+confidence and decision) to the **Karate AI Verification Engine**, a separate
+microservice. The website only ever talks to it through the Node backend
+(`src/lib/api/ai-engine.ts`); the browser never sees the AI Engine URL or API
+key.
+
+```env
+# AI Engine REST API base URL (the engine runs on its own port).
+AI_ENGINE_URL=http://localhost:8000
+
+# Shared secret the website uses to authenticate to the AI Engine.
+# Must match the AI Engine's AI_API_KEY.
+AI_ENGINE_API_KEY=<shared-secret>
+```
+
+### Wiring
+
+1. Run the AI Engine (see `ai-engine/README.md`):
+   ```bash
+   cd ai-engine
+   pip install -r requirements.txt
+   uvicorn app.main:app --reload --port 8000
+   ```
+2. Set `AI_ENGINE_URL` and `AI_ENGINE_API_KEY` in `.env` to match the engine.
+3. The website's `submitVerificationRequest` server function stores the uploads
+   in MongoDB, then calls the AI Engine in the background. The structured AI
+   report (`aiReport`) and the corrected card image (`processedImage`) are saved
+   on the `VerificationRequest` document and surfaced in the admin verification
+   center and the user's verification page.
+
+> The AI Engine **only reports** — it never approves or rejects. Final approval
+> is always performed by an administrator in the Verification Center.
+
+---
+
+## 10. Troubleshooting
 
 **Build hangs after `[nitro:vercel]` log lines**
 

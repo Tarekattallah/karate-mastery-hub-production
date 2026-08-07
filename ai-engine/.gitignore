@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Env / secrets
+.env
+.env.local
+
+# Model artifacts (never commit binaries).
+# NOTE: the `models/` directory is the Python domain-models PACKAGE and MUST be
+# tracked. Only ignore model binary artifacts, not the source package.
+models/*.onnx
+models/*.pt
+models/*.pth
+models/*.safetensors
+models/*.h5
+models/*.joblib
+**/*.onnx
+**/*.pt
+**/*.pth
+**/*.safetensors
+**/*.h5
+**/*.joblib
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
