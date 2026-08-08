@@ -179,7 +179,11 @@ function RefereeRegisterPage() {
       });
 
       if (result.needsVerification) {
-        toast.success("Account created! Check your email for a verification code.");
+        toast.success(
+          (result as { emailConfigured?: boolean }).emailConfigured === false
+            ? "Account setup started. Check the server console for your verification code."
+            : "Account setup started! Check your email for a verification code.",
+        );
         navigate({
           to: "/auth",
           search: { verify: "otp", email: form.email.trim().toLowerCase() },

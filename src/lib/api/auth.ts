@@ -1,6 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getMongoose } from "@/lib/mongodb";
 import { User, type IUser } from "@/models/User";
+import {
+  PendingRegistration,
+  type IPendingRegistration,
+  type IRegistrationData,
+} from "@/models/PendingRegistration";
 import { hashPassword, verifyPassword } from "@/lib/auth";
 import {
   setSessionCookie,
@@ -26,11 +31,6 @@ import { sendEmail, logDevOtp, verificationEmailHtml, resetPasswordEmailHtml } f
 // ---------------------------------------------------------------------------
 
 type AuthInput = Record<string, unknown>;
-
-// [TRACE] Temporary diagnostic helper for correlating registration/email logs.
-function reqId(): string {
-  return `req-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-}
 
 /**
  * Backward compatibility: users created before the `emailVerified` field existed
@@ -58,53 +58,80 @@ async function issueSession(user: IUser, version?: number) {
   return publicUser(user);
 }
 
-async function sendVerificationEmail(
-  user: IUser,
-  traceId = reqId(),
+// ---------------------------------------------------------------------------
+// Pending-registration OTP helpers (pre-verification model)
+//
+// A user who submits the registration form gets a `PendingRegistration` record
+// plus a hashed OTP emailed to them. The real `User` document is only created
+// after the OTP is successfully verified (see `verifyEmail`). This keeps
+// unverified emails out of the `users` collection and lets the same email
+// register again if the OTP is never verified or expires.
+// ---------------------------------------------------------------------------
+
+/** Always returns the CURRENT expiry (last OTP send + TTL). */
+function pendingOtpExpiry(): Date {
+  return new Date(Date.now() + 10 * 60 * 1000);
+}
+
+/**
+ * Generates a fresh OTP, stores its hash on the pending registration, and
+ * emails the code. Handles resend cooldown, resend counting, and the
+ * "not configured" development fallback exactly like the old User-based flow.
+ */
+async function sendPendingVerificationEmail(
+  pending: IPendingRegistration,
 ): Promise<"sent" | "unconfigured"> {
-  console.log(
-    `[TRACE] [${traceId}] sendVerificationEmail ENTER email=${user.email} userId=${String(user._id)}`,
-  );
   const code = await generateOtp();
-  console.log(`[TRACE] [${traceId}] OTP generated (never logged) for email=${user.email}`);
   const codeHash = await hashOtp(code);
   const now = Date.now();
 
-  user.verificationCodeHash = codeHash;
-  user.verificationCodeExpiresAt = new Date(now + 10 * 60 * 1000);
-  user.verificationAttempts = 0;
-  user.verificationLastSentAt = new Date(now);
-  await user.save();
-  console.log(`[TRACE] [${traceId}] verification record saved`);
+  pending.hashedOtp = codeHash;
+  pending.otpExpiresAt = pendingOtpExpiry();
+  pending.verificationAttempts = 0;
+  pending.resendCount = (pending.resendCount ?? 0) + 1;
+  pending.lastSentAt = new Date(now);
+  await pending.save();
 
-  console.log(`[TRACE] [${traceId}] calling sendEmail to=${user.email}`);
   const result = await sendEmail({
-    to: user.email,
+    to: pending.email,
     subject: "Verify your email — Karate Learning Platform",
-    html: verificationEmailHtml(code, user.fullName),
-    text: `Your email verification code is ${code}. It expires in 10 minutes.`,
+    html: verificationEmailHtml(code, pending.registrationData.fullName),
+    text: `Your email verification code is ${code}. It expires in 10 minutes. Check your email to verify your new account.`,
   });
-  console.log(`[TRACE] [${traceId}] sendEmail returned: ${JSON.stringify(result)}`);
 
   if (result.ok === false && result.reason === "not_configured") {
-    console.log(`[TRACE] [${traceId}] sendVerificationEmail -> not_configured`);
     if (process.env.NODE_ENV !== "production") {
       // Development fallback: log the OTP to the server console for testing.
-      logDevOtp(user.email, code, "Email verification");
+      logDevOtp(pending.email, code, "Email verification");
     }
     return "unconfigured";
   }
 
   if (result.ok === false && result.reason === "smtp_failed") {
-    console.error(`[TRACE] [${traceId}] SMTP failed for ${user.email}: ${result.error}`);
+    console.error(`[email] SMTP failed for ${pending.email}: ${result.error}`);
     // The OTP is always sent to the user's email address. Never fall back to
     // the console for a configured-but-failing sender — the user must receive
     // the code. This is the production-ready behavior.
     throw new Error("Failed to send the verification email. Please try again later.");
   }
 
-  console.log(`[TRACE] [${traceId}] sendVerificationEmail -> sent`);
   return "sent";
+}
+
+/**
+ * Deletes any expired pending registration for the email so cleanup is
+ * immediate (in addition to the MongoDB TTL index). Returns true if it removed
+ * one. Never throws if none exists.
+ */
+async function cleanupExpiredPendingRegistration(email: string): Promise<boolean> {
+  const { conn } = await getMongoose();
+  const pending = await PendingRegistration.findOne({ email });
+  if (!pending) return false;
+  if (isOtpExpired(pending.otpExpiresAt)) {
+    await pending.deleteOne();
+    return true;
+  }
+  return false;
 }
 
 async function sendResetCode(user: IUser): Promise<"sent" | "unconfigured"> {
@@ -242,47 +269,76 @@ export const register = createServerFn({ method: "POST" })
     const { conn } = await getMongoose();
     const normalizedEmail = email.toLowerCase().trim();
 
-    const existing = await User.findOne({ email: normalizedEmail });
-    if (existing) {
+    // Duplicate-email rule: reject ONLY if a real (verified) User already
+    // exists. A pending registration that is expired or was never verified is
+    // NOT considered registered, and may be reused/overwritten.
+    const existingVerifiedUser = await User.findOne({ email: normalizedEmail });
+    if (existingVerifiedUser && isVerified(existingVerifiedUser as IUser)) {
       throw new Error("An account with this email already exists.");
     }
 
     const passwordHash = await hashPassword(password);
 
-    const user = new User({
+    // Store the submission as a temporary pending registration (pre-verification).
+    // No User document is created and no account is marked as registered here.
+    const registrationData: IRegistrationData = {
       fullName: fullName.trim(),
-      email: normalizedEmail,
-      passwordHash,
-      role: "referee",
       governorate: governorate || undefined,
       refereeGrade: refereeGrade || undefined,
       fileNumber: fileNumber ? fileNumber.trim() : undefined,
-      birthDate: birthDate ? new Date(birthDate) : undefined,
+      birthDate: birthDate || undefined,
       belt: belt ? belt.trim() : undefined,
       region: region ? region.trim() : undefined,
       cardSeason: cardSeason ? cardSeason.trim() : undefined,
-      renewalDate: renewalDate ? new Date(renewalDate) : undefined,
-      provider: "email",
-      emailVerified: false,
-      accountStatus: "Draft",
-      sessionVersion: 0,
-    });
+      renewalDate: renewalDate || undefined,
+    };
 
-    await user.save();
-
-    const traceId = reqId();
-    console.log(
-      `[TRACE] [${traceId}] register user saved, about to sendVerificationEmail email=${normalizedEmail}`,
-    );
-    try {
-      await sendVerificationEmail(user as IUser, traceId);
-      console.log(`[TRACE] [${traceId}] register sendVerificationEmail completed without throw`);
-    } catch (err) {
-      console.error(`[TRACE] [${traceId}] register sendVerificationEmail THREW:`, err);
-      throw err;
+    // Delete any previous (possibly expired) pending registration for this email.
+    const previous = await PendingRegistration.findOne({ email: normalizedEmail });
+    if (previous) {
+      await previous.deleteOne();
     }
 
-    return { user: publicUser(user as IUser), needsVerification: true };
+    // Generate + hash the OTP BEFORE persisting the pending registration so a
+    // failure to send the OTP means no record is left behind.
+    const code = await generateOtp();
+    const codeHash = await hashOtp(code);
+
+    const pending = new PendingRegistration({
+      email: normalizedEmail,
+      registrationData,
+      hashedPassword: passwordHash,
+      hashedOtp: codeHash,
+      otpExpiresAt: new Date(Date.now() + 10 * 60 * 1000),
+      verificationAttempts: 0,
+      resendCount: 1,
+      lastSentAt: new Date(),
+    });
+    await pending.save();
+
+    const result = await sendEmail({
+      to: normalizedEmail,
+      subject: "Verify your email — Karate Learning Platform",
+      html: verificationEmailHtml(code, registrationData.fullName),
+      text: `Your email verification code is ${code}. It expires in 10 minutes. Verify your email to create your account.`,
+    });
+
+    if (result.ok === false && result.reason === "not_configured") {
+      if (process.env.NODE_ENV !== "production") {
+        logDevOtp(normalizedEmail, code, "Email verification");
+      }
+      // The pending registration stores the hashed OTP, so the user can still
+      // complete verification. Return unconfigured so the client shows the OTP
+      // step (the code was logged to the console in dev).
+      return { needsVerification: true, emailConfigured: false as const };
+    }
+
+    if (result.ok === false && result.reason === "smtp_failed") {
+      console.error(`[email] SMTP failed for ${normalizedEmail}: ${result.error}`);
+      throw new Error("Failed to send the verification email. Please try again later.");
+    }
+
+    return { needsVerification: true, emailConfigured: true as const };
   });
 
 export const login = createServerFn({ method: "POST" })
@@ -318,12 +374,11 @@ export const login = createServerFn({ method: "POST" })
       throw new Error("Invalid email or password.");
     }
 
-    // Backward compatibility: users without an emailVerified flag are treated as verified.
+    // A real User with emailVerified !== true should not exist under the
+    // pre-verification model (accounts are only created after verification).
+    // Treat it as an invalid credential rather than silently re-verifying.
     if (!isVerified(user)) {
-      console.log(`[TRACE] login: unverified user ${normalizedEmail}, sending verification email`);
-      // Send a fresh verification code and ask the user to verify before signing in.
-      await sendVerificationEmail(user as IUser);
-      return { user: publicUser(user as IUser), needsVerification: true };
+      throw new Error("Invalid email or password.");
     }
 
     const accountStatus = user.accountStatus || "PendingAdminReview";
@@ -360,52 +415,67 @@ export const verifyEmail = createServerFn({ method: "POST" })
     const { conn } = await getMongoose();
     const normalizedEmail = email.toLowerCase().trim();
 
-    const user = await User.findOne({ email: normalizedEmail });
-    if (!user) throw new Error("Account not found.");
-
-    if (isVerified(user)) {
-      await issueSession(user as IUser);
-      return { user: publicUser(user as IUser), needsVerification: false };
+    // If a real (verified) User already exists, they are already registered.
+    const existingUser = await User.findOne({ email: normalizedEmail });
+    if (existingUser && isVerified(existingUser as IUser)) {
+      await issueSession(existingUser as IUser);
+      return { user: publicUser(existingUser as IUser), needsVerification: false };
     }
 
-    if (!user.verificationCodeHash || !user.verificationCodeExpiresAt) {
-      throw new Error("No verification code was requested. Please request a new code.");
+    // Nothing to verify if there is no pending registration.
+    const pending = await PendingRegistration.findOne({ email: normalizedEmail });
+    if (!pending) {
+      throw new Error("No registration in progress. Please register to receive a code.");
     }
 
-    if (isOtpExpired(user.verificationCodeExpiresAt)) {
-      throw new Error("This verification code has expired. Please request a new code.");
+    // Expired OTP → remove the pending registration and ask the user to re-register.
+    if (isOtpExpired(pending.otpExpiresAt)) {
+      await pending.deleteOne();
+      throw new Error("This verification code has expired. Please register again.");
     }
 
-    const attempts = user.verificationAttempts ?? 0;
+    const attempts = pending.verificationAttempts ?? 0;
     if (attempts >= OTP_MAX_ATTEMPTS) {
-      throw new Error("Too many incorrect attempts. Please request a new code.");
+      await pending.deleteOne();
+      throw new Error("Too many incorrect attempts. Please register again.");
     }
 
-    const valid = await verifyOtp(code, user.verificationCodeHash);
+    const valid = await verifyOtp(code, pending.hashedOtp);
     if (!valid) {
-      user.verificationAttempts = attempts + 1;
-      await user.save();
+      pending.verificationAttempts = attempts + 1;
+      await pending.save();
       const remaining = OTP_MAX_ATTEMPTS - (attempts + 1);
       throw new Error(
         remaining > 0
           ? `Incorrect code. ${remaining} attempt${remaining === 1 ? "" : "s"} remaining.`
-          : "Too many incorrect attempts. Please request a new code.",
+          : "Too many incorrect attempts. Please register again.",
       );
     }
 
-    // Success: mark verified and remove all OTP data immediately.
-    user.emailVerified = true;
-    user.verificationCodeHash = undefined;
-    user.verificationCodeExpiresAt = undefined;
-    user.verificationAttempts = undefined;
-    user.verificationLastSentAt = undefined;
-
-    // Email verification only. Account remains inactive until admin approval.
-    // Only move from Draft → EmailVerified (never downgrade further-along statuses).
-    if (user.accountStatus === "Draft" || !user.accountStatus) {
-      user.accountStatus = "EmailVerified";
-    }
+    // Success: create the real User account from the pending registration data.
+    const reg = pending.registrationData;
+    const user = new User({
+      fullName: reg.fullName,
+      email: pending.email,
+      passwordHash: pending.hashedPassword,
+      role: "referee",
+      governorate: reg.governorate || undefined,
+      refereeGrade: reg.refereeGrade || undefined,
+      fileNumber: reg.fileNumber || undefined,
+      birthDate: reg.birthDate ? new Date(reg.birthDate) : undefined,
+      belt: reg.belt || undefined,
+      region: reg.region || undefined,
+      cardSeason: reg.cardSeason || undefined,
+      renewalDate: reg.renewalDate ? new Date(reg.renewalDate) : undefined,
+      provider: "email",
+      emailVerified: true,
+      accountStatus: "EmailVerified",
+      sessionVersion: 0,
+    });
     await user.save();
+
+    // Delete the temporary pending registration — the email is now registered.
+    await pending.deleteOne();
 
     await issueSession(user as IUser);
 
@@ -434,23 +504,35 @@ export const resendVerification = createServerFn({ method: "POST" })
     const { conn } = await getMongoose();
     const normalizedEmail = email.toLowerCase().trim();
 
-    const user = await User.findOne({ email: normalizedEmail });
-    if (!user) throw new Error("Account not found.");
-
-    if (isVerified(user)) {
+    // If the email already belongs to a real verified User, there is nothing
+    // to re-verify.
+    const existingUser = await User.findOne({ email: normalizedEmail });
+    if (existingUser && isVerified(existingUser as IUser)) {
       return { sent: true, message: "Email is already verified." };
     }
 
+    // There must be an in-progress (unexpired) pending registration to resend.
+    const pending = await PendingRegistration.findOne({ email: normalizedEmail });
+    if (!pending) {
+      throw new Error("No registration in progress. Please register to receive a code.");
+    }
+
+    // Expired OTP → remove it so the user may register again cleanly.
+    if (isOtpExpired(pending.otpExpiresAt)) {
+      await pending.deleteOne();
+      throw new Error("This verification code has expired. Please register again.");
+    }
+
     // Resend cooldown
-    if (user.verificationLastSentAt) {
-      const elapsed = Date.now() - new Date(user.verificationLastSentAt).getTime();
+    if (pending.lastSentAt) {
+      const elapsed = Date.now() - new Date(pending.lastSentAt).getTime();
       if (elapsed < OTP_RESEND_COOLDOWN_MS) {
         const wait = Math.ceil((OTP_RESEND_COOLDOWN_MS - elapsed) / 1000);
         throw new Error(`Please wait ${wait}s before requesting a new code.`);
       }
     }
 
-    await sendVerificationEmail(user as IUser);
+    await sendPendingVerificationEmail(pending);
     return { sent: true, message: "A new verification code has been sent." };
   });
 
