@@ -6,6 +6,7 @@ import { isAdminRole } from "@/lib/rbac";
 import { listUsers, setUserStatus, getDashboardStats } from "@/lib/api/users";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import {
   Shield,
@@ -20,7 +21,24 @@ import {
   Users,
   AlertTriangle,
   Trash2,
+  MoreHorizontal,
 } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/_authenticated/admin/users")({
   component: AdminUsersPage,
@@ -49,6 +67,7 @@ type UserItem = {
     matchPercentage?: number;
     imageQuality?: number;
     forgeryRisk?: number;
+    adminDecision?: string;
   };
 };
 
@@ -64,6 +83,15 @@ const statusColors: Record<string, string> = {
   Suspended: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200",
 };
 
+type ActionModalState = {
+  open: boolean;
+  user?: UserItem;
+  action?: string;
+  title?: string;
+  requiresReason?: boolean;
+  isDestructive?: boolean;
+};
+
 function AdminUsersPage() {
   const { session, loading: sessionLoading } = useSession();
   const navigate = useNavigate();
@@ -71,7 +99,11 @@ function AdminUsersPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
+  const [pageSize] = useState(20);
+
+  const [modalState, setModalState] = useState<ActionModalState>({ open: false });
+  const [reasonInput, setReasonInput] = useState("");
+  const [actionSubmitting, setActionSubmitting] = useState(false);
 
   const isAdmin = !!session && isAdminRole(session.role);
 
@@ -88,7 +120,7 @@ function AdminUsersPage() {
     queryFn: getDashboardStats,
   });
 
-  const { data, isLoading, refetch } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     enabled: isAdmin,
     queryKey: ["admin-users", statusFilter, search, page, pageSize],
     queryFn: () =>
@@ -104,20 +136,74 @@ function AdminUsersPage() {
 
   const totalPages = data?.totalPages || 1;
 
-  const handleAction = async (id: string, action: string, promptText?: string) => {
-    let reason: string | undefined;
-    if (promptText) {
-      const answer = window.prompt(promptText);
-      if (answer === null) return;
-      reason = answer;
+  const openActionModal = (user: UserItem, action: string) => {
+    let title = "";
+    let requiresReason = false;
+    let isDestructive = false;
+
+    switch (action) {
+      case "approve":
+        title = `Approve ${user.fullName}`;
+        break;
+      case "reject":
+        title = `Reject ${user.fullName}`;
+        requiresReason = true;
+        isDestructive = true;
+        break;
+      case "request_more":
+        title = `Request More Documents from ${user.fullName}`;
+        requiresReason = true;
+        break;
+      case "suspend":
+        title = `Suspend Account: ${user.fullName}`;
+        requiresReason = true;
+        isDestructive = true;
+        break;
+      case "activate":
+        title = `Re-activate Account: ${user.fullName}`;
+        break;
+      case "delete":
+        title = `Delete User: ${user.fullName}`;
+        isDestructive = true;
+        break;
     }
+
+    setReasonInput("");
+    setModalState({
+      open: true,
+      user,
+      action,
+      title,
+      requiresReason,
+      isDestructive,
+    });
+  };
+
+  const handleExecuteModalAction = async () => {
+    if (!modalState.user || !modalState.action) return;
+
+    if (modalState.requiresReason && !reasonInput.trim()) {
+      toast.error("Notes / Reason are required for this action.");
+      return;
+    }
+
+    setActionSubmitting(true);
     try {
-      await setUserStatus({ data: { id, action, reason } });
-      toast.success("User updated");
+      await setUserStatus({
+        data: {
+          id: modalState.user.id,
+          action: modalState.action,
+          reason: reasonInput.trim() || undefined,
+        },
+      });
+      toast.success("User status updated successfully");
+      setModalState({ open: false });
       queryClient.invalidateQueries({ queryKey: ["admin-users"] });
       queryClient.invalidateQueries({ queryKey: ["admin-dashboard-stats"] });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Action failed");
+    } finally {
+      setActionSubmitting(false);
     }
   };
 
@@ -204,9 +290,18 @@ function AdminUsersPage() {
 
       <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)]">
         {isLoading ? (
-          <div className="p-6 text-center text-muted-foreground">Loading...</div>
+          <div className="p-12 text-center text-muted-foreground">
+            <RefreshCw className="mx-auto h-6 w-6 animate-spin mb-2" />
+            Loading users...
+          </div>
+        ) : isError ? (
+          <div className="p-12 text-center text-red-600">
+            Failed to load users: {error instanceof Error ? error.message : "Unknown error"}
+          </div>
         ) : data?.users.length === 0 ? (
-          <div className="p-6 text-center text-muted-foreground">No users found.</div>
+          <div className="p-12 text-center text-muted-foreground">
+            No users match the selected filters.
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -216,143 +311,161 @@ function AdminUsersPage() {
                   <th className="px-4 py-3 font-semibold whitespace-nowrap">Email</th>
                   <th className="px-4 py-3 font-semibold whitespace-nowrap">File #</th>
                   <th className="px-4 py-3 font-semibold whitespace-nowrap">Role</th>
-                  <th className="px-4 py-3 font-semibold whitespace-nowrap">Status</th>
-                  <th className="px-4 py-3 font-semibold whitespace-nowrap">AI Score</th>
-                  <th className="px-4 py-3 font-semibold whitespace-nowrap">Governorate</th>
+                  <th className="px-4 py-3 font-semibold whitespace-nowrap">Account Status</th>
+                  <th className="px-4 py-3 font-semibold whitespace-nowrap">AI Decision</th>
+                  <th className="px-4 py-3 font-semibold whitespace-nowrap">AI Confidence</th>
+                  <th className="px-4 py-3 font-semibold whitespace-nowrap">Verification Status</th>
+                  <th className="px-4 py-3 font-semibold whitespace-nowrap">Region</th>
                   <th className="px-4 py-3 font-semibold whitespace-nowrap">Grade</th>
                   <th className="px-4 py-3 font-semibold whitespace-nowrap">Joined</th>
-                  <th className="px-4 py-3 font-semibold whitespace-nowrap">Actions</th>
+                  <th className="px-4 py-3 font-semibold whitespace-nowrap text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
-                {data?.users.map((u: UserItem) => (
-                  <tr key={u.id} className="border-t border-border">
-                    <td className="px-4 py-3 font-medium whitespace-nowrap">{u.fullName}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">{u.email}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">{u.fileNumber || "—"}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <span
-                        className={`rounded-full px-2 py-1 text-[10px] font-semibold ${
-                          u.role === "admin" || u.role === "superadmin"
-                            ? "bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300"
-                            : "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300"
-                        }`}
-                      >
-                        {u.role}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <span
-                        className={`rounded-full px-2 py-1 text-xs font-medium ${
-                          statusColors[u.accountStatus] || "bg-gray-100"
-                        }`}
-                      >
-                        {u.accountStatus}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      {u.verification?.aiScore !== undefined ? (
+                {data?.users.map((u: UserItem) => {
+                  const aiDecision =
+                    u.verification?.adminDecision ||
+                    (u.verification?.aiScore !== undefined
+                      ? u.verification.aiScore >= 80
+                        ? "PASS"
+                        : u.verification.aiScore >= 50
+                          ? "REVIEW"
+                          : "FAIL"
+                      : "—");
+
+                  return (
+                    <tr key={u.id} className="border-t border-border hover:bg-muted/30 transition">
+                      <td className="px-4 py-3 font-medium whitespace-nowrap">{u.fullName}</td>
+                      <td className="px-4 py-3 whitespace-nowrap">{u.email}</td>
+                      <td className="px-4 py-3 whitespace-nowrap font-mono text-xs">
+                        {u.fileNumber || "—"}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
                         <span
-                          className={`font-semibold ${
-                            u.verification.aiScore >= 80
-                              ? "text-emerald-600"
-                              : u.verification.aiScore >= 50
-                                ? "text-yellow-600"
-                                : "text-red-600"
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                            u.role === "admin" || u.role === "superadmin"
+                              ? "bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300"
+                              : "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300"
                           }`}
                         >
-                          {u.verification.aiScore}%
+                          {u.role}
                         </span>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">{u.governorate || "—"}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">{u.refereeGrade || "—"}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      {new Date(u.createdAt).toLocaleDateString()}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <div className="flex gap-1">
-                        <Link to="/admin/users/$userId" params={{ userId: u.id }}>
-                          <Button variant="ghost" size="icon" title="View details">
-                            <Eye className="h-4 w-4" />
-                          </Button>
-                        </Link>
-                        {u.accountStatus === "PendingAdminReview" && (
-                          <>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              title="Approve"
-                              className="text-emerald-600"
-                              onClick={() => handleAction(u.id, "approve")}
-                            >
-                              <CheckCircle2 className="h-4 w-4" />
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              title="Reject"
-                              className="text-red-600"
-                              onClick={() => handleAction(u.id, "reject", "Rejection reason:")}
-                            >
-                              <XCircle className="h-4 w-4" />
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              title="Request more documents"
-                              className="text-amber-600"
-                              onClick={() =>
-                                handleAction(u.id, "request_more", "Notes for more documents:")
-                              }
-                            >
-                              <FileText className="h-4 w-4" />
-                            </Button>
-                          </>
-                        )}
-                        {u.accountStatus === "Approved" && (
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            title="Suspend"
-                            className="text-orange-600"
-                            onClick={() => handleAction(u.id, "suspend", "Suspend reason:")}
-                          >
-                            <Ban className="h-4 w-4" />
-                          </Button>
-                        )}
-                        {u.accountStatus === "Suspended" && (
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            title="Activate"
-                            className="text-blue-600"
-                            onClick={() => handleAction(u.id, "activate")}
-                          >
-                            <UserCheck className="h-4 w-4" />
-                          </Button>
-                        )}
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          title="Delete user"
-                          className="text-red-600"
-                          onClick={() => {
-                            if (
-                              window.confirm(`Delete user ${u.fullName}? This cannot be undone.`)
-                            ) {
-                              handleAction(u.id, "delete");
-                            }
-                          }}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <span
+                          className={`rounded-full px-2 py-1 text-xs font-medium ${
+                            statusColors[u.accountStatus] || "bg-gray-100"
+                          }`}
                         >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                          {u.accountStatus}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <span
+                          className={`font-semibold text-xs ${
+                            aiDecision === "PASS" || aiDecision === "Approved"
+                              ? "text-emerald-600"
+                              : aiDecision === "REVIEW"
+                                ? "text-amber-600"
+                                : aiDecision === "FAIL" || aiDecision === "Rejected"
+                                  ? "text-red-600"
+                                  : "text-muted-foreground"
+                          }`}
+                        >
+                          {aiDecision}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap font-mono text-xs">
+                        {u.verification?.aiScore !== undefined
+                          ? `${Math.round(u.verification.aiScore)}%`
+                          : "—"}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap text-xs text-muted-foreground">
+                        {u.verification?.status || "—"}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">{u.region || u.governorate || "—"}</td>
+                      <td className="px-4 py-3 whitespace-nowrap">{u.refereeGrade || "—"}</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-xs text-muted-foreground">
+                        {new Date(u.createdAt).toLocaleDateString()}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap text-right">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" title="Actions">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                            <DropdownMenuItem asChild>
+                              <Link to="/admin/users/$userId" params={{ userId: u.id }}>
+                                <Eye className="mr-2 h-4 w-4" /> View Profile
+                              </Link>
+                            </DropdownMenuItem>
+
+                            {(u.accountStatus === "PendingAdminReview" ||
+                              u.accountStatus === "NeedMoreDocuments" ||
+                              u.accountStatus === "AIProcessing") && (
+                              <>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem
+                                  className="text-emerald-600"
+                                  onClick={() => openActionModal(u, "approve")}
+                                >
+                                  <CheckCircle2 className="mr-2 h-4 w-4" /> Approve
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                  className="text-red-600"
+                                  onClick={() => openActionModal(u, "reject")}
+                                >
+                                  <XCircle className="mr-2 h-4 w-4" /> Reject
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                  className="text-amber-600"
+                                  onClick={() => openActionModal(u, "request_more")}
+                                >
+                                  <FileText className="mr-2 h-4 w-4" /> Request Re-upload
+                                </DropdownMenuItem>
+                              </>
+                            )}
+
+                            {u.accountStatus === "Approved" && (
+                              <>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem
+                                  className="text-orange-600"
+                                  onClick={() => openActionModal(u, "suspend")}
+                                >
+                                  <Ban className="mr-2 h-4 w-4" /> Suspend Account
+                                </DropdownMenuItem>
+                              </>
+                            )}
+
+                            {u.accountStatus === "Suspended" && (
+                              <>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem
+                                  className="text-blue-600"
+                                  onClick={() => openActionModal(u, "activate")}
+                                >
+                                  <UserCheck className="mr-2 h-4 w-4" /> Activate Account
+                                </DropdownMenuItem>
+                              </>
+                            )}
+
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                              className="text-red-600 focus:bg-red-50 focus:text-red-700 dark:focus:bg-red-950/30"
+                              onClick={() => openActionModal(u, "delete")}
+                            >
+                              <Trash2 className="mr-2 h-4 w-4" /> Delete User
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -382,6 +495,55 @@ function AdminUsersPage() {
           </Button>
         </div>
       )}
+
+      {/* Action Dialog Modal */}
+      <Dialog
+        open={modalState.open}
+        onOpenChange={(open) => {
+          if (!open) setModalState({ open: false });
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{modalState.title}</DialogTitle>
+            <DialogDescription>
+              {modalState.action === "delete"
+                ? "This action is permanent and cannot be undone. User records and verification requests will be permanently removed."
+                : `Are you sure you want to perform this action for ${modalState.user?.fullName}?`}
+            </DialogDescription>
+          </DialogHeader>
+
+          {modalState.requiresReason && (
+            <div className="space-y-2 py-2">
+              <Label htmlFor="action-reason">Reason / Notes</Label>
+              <Input
+                id="action-reason"
+                value={reasonInput}
+                onChange={(e) => setReasonInput(e.target.value)}
+                placeholder="Enter notes or reason for this decision..."
+                autoFocus
+              />
+            </div>
+          )}
+
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button
+              variant="outline"
+              onClick={() => setModalState({ open: false })}
+              disabled={actionSubmitting}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant={modalState.isDestructive ? "destructive" : "default"}
+              onClick={handleExecuteModalAction}
+              disabled={actionSubmitting}
+            >
+              {actionSubmitting ? "Processing..." : "Confirm Action"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

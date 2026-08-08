@@ -23,6 +23,7 @@ import {
   deleteExamAttempt,
   deleteAllExamAttempts,
 } from "@/lib/api/admin";
+import { getDashboardStats } from "@/lib/api/users";
 import {
   Shield,
   MessageSquare,
@@ -33,6 +34,14 @@ import {
   Trash2,
   RefreshCw,
   Clock,
+  UserCheck,
+  UserX,
+  AlertTriangle,
+  Ban,
+  BrainCircuit,
+  KeyRound,
+  ShieldAlert,
+  CheckCircle2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -201,6 +210,13 @@ function AdminPage() {
       const result = await listExamAttempts();
       return result as any[];
     },
+  });
+
+  const { data: stats } = useQuery({
+    enabled: !!isAdmin,
+    queryKey: ["admin-dashboard-stats"],
+    refetchInterval: 15000,
+    queryFn: getDashboardStats,
   });
 
   if (adminLoading || !isAdmin) {
@@ -383,15 +399,37 @@ function AdminPage() {
         </div>
       </div>
 
+      {/* System Statistics Overview */}
+      <div className="space-y-4">
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+          Platform & Referee System Overview
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <Stat icon={<Users className="h-5 w-5 text-blue-500" />} label="Total Users" value={stats?.totalUsers ?? 0} />
+          <Stat icon={<AlertTriangle className="h-5 w-5 text-amber-500" />} label="Pending Users" value={stats?.pendingReview ?? 0} />
+          <Stat icon={<UserCheck className="h-5 w-5 text-emerald-500" />} label="Approved Users" value={stats?.approved ?? 0} />
+          <Stat icon={<UserX className="h-5 w-5 text-red-500" />} label="Rejected Users" value={stats?.rejected ?? 0} />
+          <Stat icon={<Ban className="h-5 w-5 text-purple-500" />} label="Suspended Users" value={stats?.suspended ?? 0} />
+          <Stat icon={<CheckCircle2 className="h-5 w-5 text-cyan-500" />} label="Today's Registrations" value={stats?.todayRegistrations ?? 0} />
+          <Stat icon={<Users className="h-5 w-5 text-indigo-500" />} label="Today's Logins" value={stats?.todayLogins ?? 0} />
+          <Stat icon={<BrainCircuit className="h-5 w-5 text-[var(--gold)]" />} label="Today's AI Verifications" value={stats?.todayAiVerifications ?? 0} />
+          <Stat icon={<BrainCircuit className="h-5 w-5 text-emerald-500" />} label="Avg AI Confidence" value={`${stats?.avgAiConfidence ?? 0}%`} />
+          <Stat icon={<ShieldAlert className="h-5 w-5 text-orange-500" />} label="Failed Login Attempts" value={stats?.failedLoginAttempts ?? 0} />
+          <Stat icon={<KeyRound className="h-5 w-5 text-sky-500" />} label="OTP Requests" value={stats?.otpRequests ?? 0} />
+          <Stat icon={<ShieldAlert className="h-5 w-5 text-rose-500" />} label="OTP Failures" value={stats?.otpFailures ?? 0} />
+        </div>
+      </div>
+
+      {/* Course & Exam Quick Stats */}
       <div className="grid gap-4 md:grid-cols-3">
-        <Stat icon={<Users className="h-5 w-5" />} label="Students" value={students?.length ?? 0} />
+        <Stat icon={<Users className="h-5 w-5 text-primary" />} label="Students" value={students?.length ?? 0} />
         <Stat
-          icon={<ClipboardCheck className="h-5 w-5" />}
+          icon={<ClipboardCheck className="h-5 w-5 text-primary" />}
           label="Exam Attempts"
           value={attempts?.length ?? 0}
         />
         <Stat
-          icon={<MessageSquare className="h-5 w-5" />}
+          icon={<MessageSquare className="h-5 w-5 text-primary" />}
           label="Feedback Messages"
           value={feedback?.length ?? 0}
         />
@@ -842,7 +880,7 @@ function ClockWidget() {
   );
 }
 
-function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
+function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
       <div className="flex items-center gap-2 text-muted-foreground">

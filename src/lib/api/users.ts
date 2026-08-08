@@ -106,10 +106,10 @@ export const listUsers = createServerFn({ method: "GET" })
 
     // Fetch the latest verification request per user for AI data columns.
     const userIds = users.map((u: { _id: { toString(): string } }) => u._id.toString());
-    const requests = await VerificationRequest.find({ userId: { $in: userIds } })
+const requests = await VerificationRequest.find({ userId: { $in: userIds } })
       .sort({ createdAt: -1 })
       .select(
-        "userId status aiScore matchPercentage ocrAccuracy imageQuality forgeryRisk aiNotes adminNotes updatedAt",
+        "userId status aiScore matchPercentage ocrAccuracy imageQuality forgeryRisk aiNotes adminNotes adminDecision updatedAt",
       );
     const requestByUser = new Map<string, Record<string, unknown>>();
     for (const r of requests) {
@@ -124,6 +124,7 @@ export const listUsers = createServerFn({ method: "GET" })
           forgeryRisk: r.forgeryRisk,
           aiNotes: r.aiNotes,
           adminNotes: r.adminNotes,
+          adminDecision: r.adminDecision,
           updatedAt: r.updatedAt ? new Date(r.updatedAt as Date).toISOString() : undefined,
         });
       }
@@ -187,6 +188,7 @@ export const listUsers = createServerFn({ method: "GET" })
           forgeryRisk: vr.forgeryRisk,
           aiNotes: vr.aiNotes,
           adminNotes: vr.adminNotes,
+          adminDecision: vr.adminDecision,
           updatedAt: vr.updatedAt,
         },
       };
@@ -429,20 +431,57 @@ export const setUserStatus = createServerFn({ method: "POST" })
 export const getDashboardStats = createServerFn({ method: "GET" }).handler(async () => {
   await requireAdmin();
   const { conn } = await getMongoose();
+  const { AuditLog } = await import("@/models/AuditLog");
 
-  const [totalUsers, approved, pendingReview, rejected, suspended, needMore, aiProcessing, admins] =
-    await Promise.all([
-      User.countDocuments({}),
-      User.countDocuments({ accountStatus: "Approved" }),
-      User.countDocuments({ accountStatus: "PendingAdminReview" }),
-      User.countDocuments({ accountStatus: "Rejected" }),
-      User.countDocuments({ accountStatus: "Suspended" }),
-      User.countDocuments({ accountStatus: "NeedMoreDocuments" }),
-      User.countDocuments({ accountStatus: "AIProcessing" }),
-      User.countDocuments({ role: { $in: ["admin", "superadmin"] } }),
-    ]);
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
 
-  const totalVerificationRequests = await VerificationRequest.countDocuments({});
+  const [
+    totalUsers,
+    approved,
+    pendingReview,
+    rejected,
+    suspended,
+    needMore,
+    aiProcessing,
+    admins,
+    totalVerificationRequests,
+    todayRegistrations,
+    todayLogins,
+    todayAiVerifications,
+    failedLoginAttempts,
+    otpRequests,
+    otpFailures,
+  ] = await Promise.all([
+    User.countDocuments({}),
+    User.countDocuments({ accountStatus: "Approved" }),
+    User.countDocuments({ accountStatus: "PendingAdminReview" }),
+    User.countDocuments({ accountStatus: "Rejected" }),
+    User.countDocuments({ accountStatus: "Suspended" }),
+    User.countDocuments({ accountStatus: "NeedMoreDocuments" }),
+    User.countDocuments({ accountStatus: "AIProcessing" }),
+    User.countDocuments({ role: { $in: ["admin", "superadmin"] } }),
+    VerificationRequest.countDocuments({}),
+    AuditLog.countDocuments({
+      action: "registration_started",
+      createdAt: { $gte: startOfToday },
+    }),
+    AuditLog.countDocuments({ action: "login_success", createdAt: { $gte: startOfToday } }),
+    AuditLog.countDocuments({
+      action: "ai_verification_finished",
+      createdAt: { $gte: startOfToday },
+    }),
+    AuditLog.countDocuments({ action: "login_failed" }),
+    AuditLog.countDocuments({ action: "otp_sent" }),
+    AuditLog.countDocuments({ action: "otp_failed" }),
+  ]);
+
+  // Average AI confidence across verification requests that have an AI score.
+  const avgAgg = await VerificationRequest.aggregate<{ avg: number | null }>([
+    { $match: { aiScore: { $type: "number" } } },
+    { $group: { _id: null, avg: { $avg: "$aiScore" } } },
+  ]);
+  const avgAiConfidence = avgAgg.length > 0 ? Math.round(avgAgg[0].avg ?? 0) : 0;
 
   return {
     totalUsers,
@@ -454,6 +493,13 @@ export const getDashboardStats = createServerFn({ method: "GET" }).handler(async
     aiProcessing,
     admins,
     totalVerificationRequests,
+    todayRegistrations,
+    todayLogins,
+    todayAiVerifications,
+    avgAiConfidence,
+    failedLoginAttempts,
+    otpRequests,
+    otpFailures,
   };
 });
 

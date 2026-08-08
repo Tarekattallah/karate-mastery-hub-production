@@ -1,130 +1,53 @@
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
-import {
-  findUserByEmail,
-  createUser,
-  verifyPassword,
-  signJWT,
-  getUserRole,
-  getProfile,
-  upsertProfile,
-  getExamAttempts,
-  saveExamAttempt,
-  createFeedback,
-  getAdminStudents,
-  getAdminFeedback,
-  getAdminAttempts,
-  isAdmin,
-} from "@/lib/auth";
+import { login, register, getCurrentUser } from "@/lib/api/auth";
+import { listStudents, listFeedback, listExamAttempts } from "@/lib/api/admin";
+import { submitFeedback } from "@/lib/api/feedback";
 
 export const loginFn = createServerFn({ method: "POST" })
-  .inputValidator(
-    z.object({
-      email: z.string().email(),
-      password: z.string().min(1),
-    }),
-  )
+  .validator((input: unknown) => input)
   .handler(async ({ data }) => {
-    const user = await findUserByEmail(data.email);
-    if (!user) {
-      throw new Error("Invalid email or password");
-    }
-
-    const valid = await verifyPassword(data.password, user.password_hash);
-    if (!valid) {
-      throw new Error("Invalid email or password");
-    }
-
-    const token = await signJWT(user);
-    return { user: { id: user._id, email: user.email, full_name: user.full_name, role: user.role }, token };
+    return login({ data: data as any });
   });
 
 export const registerFn = createServerFn({ method: "POST" })
-  .inputValidator(
-    z.object({
-      fullName: z.string().min(1),
-      email: z.string().email(),
-      password: z.string().min(6),
-      confirm: z.string(),
-      governorate: z.string().min(1),
-      refereeGrade: z.string().min(1),
-    }),
-  )
+  .validator((input: unknown) => input)
   .handler(async ({ data }) => {
-    if (data.password !== data.confirm) {
-      throw new Error("Passwords do not match");
-    }
-
-    const existing = await findUserByEmail(data.email);
-    if (existing) {
-      throw new Error("An account with this email already exists");
-    }
-
-    const user = await createUser({
-      email: data.email,
-      password: data.password,
-      full_name: data.fullName,
-      governorate: data.governorate,
-      referee_grade: data.refereeGrade,
-    });
-
-    const token = await signJWT(user);
-    return { user: { id: user._id, email: user.email, full_name: user.full_name, role: user.role }, token };
+    return register({ data: data as any });
   });
 
 export const getProfileFn = createServerFn({ method: "GET" })
-  .inputValidator(z.object({ userId: z.string() }))
-  .handler(async ({ data }) => {
-    return getProfile(data.userId);
+  .validator((input: unknown) => input)
+  .handler(async () => {
+    return getCurrentUser();
   });
 
 export const getExamAttemptsFn = createServerFn({ method: "GET" })
-  .inputValidator(z.object({ userId: z.string() }))
-  .handler(async ({ data }) => {
-    return getExamAttempts(data.userId);
+  .validator((input: unknown) => input)
+  .handler(async () => {
+    return listExamAttempts();
   });
 
 export const getIsAdminFn = createServerFn({ method: "GET" })
-  .inputValidator(z.object({ userId: z.string() }))
-  .handler(async ({ data }) => {
-    return isAdmin(data.userId);
+  .validator((input: unknown) => input)
+  .handler(async () => {
+    const res = await getCurrentUser();
+    return res.user?.role === "admin" || res.user?.role === "superadmin";
   });
 
 export const submitFeedbackFn = createServerFn({ method: "POST" })
-  .inputValidator(
-    z.object({
-      userId: z.string(),
-      message: z.string().min(3).max(2000),
-    }),
-  )
+  .validator((input: unknown) => input)
   .handler(async ({ data }) => {
-    await createFeedback({ user_id: data.userId, message: data.message });
+    return submitFeedback({ data: data as any });
   });
 
-export const getAdminStudentsFn = createServerFn({ method: "GET" })
-  .handler(async () => {
-    return getAdminStudents();
-  });
+export const getAdminStudentsFn = createServerFn({ method: "GET" }).handler(async () => {
+  return listStudents();
+});
 
-export const getAdminFeedbackFn = createServerFn({ method: "GET" })
-  .handler(async () => {
-    return getAdminFeedback();
-  });
+export const getAdminFeedbackFn = createServerFn({ method: "GET" }).handler(async () => {
+  return listFeedback();
+});
 
-export const getAdminAttemptsFn = createServerFn({ method: "GET" })
-  .handler(async () => {
-    return getAdminAttempts();
-  });
-
-export const saveExamAttemptFn = createServerFn({ method: "POST" })
-  .inputValidator(
-    z.object({
-      userId: z.string(),
-      examType: z.enum(["kata", "kumite"]),
-      score: z.number().nullable(),
-      passed: z.boolean().nullable(),
-    }),
-  )
-  .handler(async ({ data }) => {
-    await saveExamAttempt(data);
-  });
+export const getAdminAttemptsFn = createServerFn({ method: "GET" }).handler(async () => {
+  return listExamAttempts();
+});

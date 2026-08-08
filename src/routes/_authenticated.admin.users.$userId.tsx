@@ -20,7 +20,11 @@ import {
   History,
   User as UserIcon,
   BrainCircuit,
+  Calendar,
+  Clock,
+  Laptop,
 } from "lucide-react";
+import { AiAnalysisDetails } from "@/components/admin/AiAnalysisDetails";
 
 export const Route = createFileRoute("/_authenticated/admin/users/$userId")({
   component: UserDetailPage,
@@ -59,7 +63,7 @@ function UserDetailPage() {
     }
   }, [sessionLoading, isAdmin, navigate]);
 
-  const { data, isLoading, refetch } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     enabled: isAdmin && !!userId,
     queryKey: ["admin-user-detail", userId],
     queryFn: () => getUserDetail({ data: { id: userId } }),
@@ -88,7 +92,7 @@ function UserDetailPage() {
     setActionLoading(true);
     try {
       await setUserStatus({ data: { id: userId, action, reason: reason || notes || undefined } });
-      toast.success("User updated");
+      toast.success("User status updated successfully");
       setNotes("");
       queryClient.invalidateQueries({ queryKey: ["admin-user-detail", userId] });
       queryClient.invalidateQueries({ queryKey: ["admin-users"] });
@@ -116,15 +120,32 @@ function UserDetailPage() {
     );
   }
 
-  if (!data) {
+  if (isError || !data) {
     return (
-      <div className="grid min-h-[60vh] place-items-center text-muted-foreground">
-        User not found.
+      <div className="grid min-h-[60vh] place-items-center text-muted-foreground space-y-3 text-center">
+        <p className="text-red-600 font-medium">
+          {error instanceof Error ? error.message : "User not found."}
+        </p>
+        <Link to="/admin/users">
+          <Button variant="outline">Back to Users</Button>
+        </Link>
       </div>
     );
   }
 
   const { user, verification, timeline } = data;
+
+  const approvedHistoryItem = verification?.statusHistory?.find(
+    (h: { status: string }) => h.status === "Approved",
+  );
+  const approvalDate = approvedHistoryItem?.changedAt
+    ? new Date(approvedHistoryItem.changedAt).toLocaleString()
+    : user.accountStatus === "Approved" && verification?.updatedAt
+      ? new Date(verification.updatedAt).toLocaleString()
+      : "—";
+
+  const lastLogin = user.lastActive ? new Date(user.lastActive).toLocaleString() : "—";
+  const registrationDate = user.createdAt ? new Date(user.createdAt).toLocaleString() : "—";
 
   return (
     <div className="mx-auto max-w-7xl space-y-6" dir="ltr">
@@ -142,31 +163,33 @@ function UserDetailPage() {
         </div>
         <div className="flex items-center gap-2">
           <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">{user.role}</span>
-          <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">
+          <span className="rounded-full bg-primary/10 text-primary px-3 py-1 text-xs font-semibold">
             {user.accountStatus}
           </span>
         </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Profile column */}
+        {/* Left Column: Personal Info & Admin Actions */}
         <div className="space-y-6">
           <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
             <div className="flex items-center gap-2 mb-4">
               <UserIcon className="h-5 w-5 text-[var(--gold)]" />
-              <h2 className="font-display text-lg font-bold text-primary">Profile</h2>
+              <h2 className="font-display text-lg font-bold text-primary">Personal Information</h2>
             </div>
             <dl className="space-y-2 text-sm">
-              <Row label="Name" value={user.fullName} />
+              <Row label="Full Name" value={user.fullName} />
               <Row label="Email" value={user.email} />
-              <Row label="Role" value={user.role} />
-              <Row label="Provider" value={user.provider} />
               <Row label="File Number" value={user.fileNumber || "—"} />
-              <Row label="Birth Date" value={user.birthDate || "—"} />
+              <Row label="Region" value={user.region || user.governorate || "—"} />
               <Row label="Belt" value={user.belt || "—"} />
               <Row label="Referee Grade" value={user.refereeGrade || "—"} />
-              <Row label="Region" value={user.region || "—"} />
-              <Row label="Governorate" value={user.governorate || "—"} />
+              <Row label="Account Status" value={user.accountStatus} />
+              <Row label="Registration Date" value={registrationDate} />
+              <Row label="Approval Date" value={approvalDate} />
+              <Row label="Last Login" value={lastLogin} />
+              <Row label="Provider" value={user.provider} />
+              <Row label="Birth Date" value={user.birthDate || "—"} />
               <Row label="Card Season" value={user.cardSeason || "—"} />
               <Row label="Renewal Date" value={user.renewalDate || "—"} />
               <Row
@@ -174,32 +197,32 @@ function UserDetailPage() {
                 value={user.rejectionReason || "—"}
                 highlight={!!user.rejectionReason}
               />
-              <Row label="Last Active" value={user.lastActive || "—"} />
-              <Row
-                label="Joined"
-                value={user.createdAt ? new Date(user.createdAt).toLocaleDateString() : "—"}
-              />
             </dl>
           </div>
 
-          {/* Admin actions */}
+          {/* Admin Management Actions */}
           <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-            <h2 className="font-display text-lg font-bold text-primary mb-4">Admin Actions</h2>
-            <div className="space-y-2">
-              <Label htmlFor="admin-notes">Notes / Reason</Label>
-              <Input
-                id="admin-notes"
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Optional notes for the action"
-              />
+            <h2 className="font-display text-lg font-bold text-primary mb-4">Admin Decision</h2>
+            <div className="space-y-3">
+              <div className="space-y-1">
+                <Label htmlFor="admin-notes">Notes / Reason</Label>
+                <Input
+                  id="admin-notes"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Enter administrative decision notes..."
+                />
+              </div>
+
               <div className="flex flex-wrap gap-2 pt-2">
-                {user.accountStatus === "PendingAdminReview" && (
+                {(user.accountStatus === "PendingAdminReview" ||
+                  user.accountStatus === "NeedMoreDocuments" ||
+                  user.accountStatus === "AIProcessing") && (
                   <>
                     <Button
                       onClick={() => handleAction("approve")}
                       disabled={actionLoading}
-                      className="gap-1"
+                      className="gap-1 bg-emerald-600 hover:bg-emerald-700 text-white"
                     >
                       <CheckCircle2 className="h-4 w-4" /> Approve
                     </Button>
@@ -215,9 +238,9 @@ function UserDetailPage() {
                       onClick={() => handleAction("request_more")}
                       disabled={actionLoading}
                       variant="outline"
-                      className="gap-1"
+                      className="gap-1 border-amber-500 text-amber-600 hover:bg-amber-50"
                     >
-                      <FileText className="h-4 w-4" /> Request More Docs
+                      <FileText className="h-4 w-4" /> Request Re-upload
                     </Button>
                   </>
                 )}
@@ -235,7 +258,7 @@ function UserDetailPage() {
                   <Button
                     onClick={() => handleAction("activate")}
                     disabled={actionLoading}
-                    className="gap-1"
+                    className="gap-1 bg-blue-600 hover:bg-blue-700 text-white"
                   >
                     <UserCheck className="h-4 w-4" /> Activate
                   </Button>
@@ -244,136 +267,80 @@ function UserDetailPage() {
                   onClick={() => handleAction("delete")}
                   disabled={actionLoading}
                   variant="outline"
-                  className="gap-1 text-red-600"
+                  className="gap-1 text-red-600 border-red-200 hover:bg-red-50"
                 >
-                  <Trash2 className="h-4 w-4" /> Delete
+                  <Trash2 className="h-4 w-4" /> Delete Account
                 </Button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Verification column */}
+        {/* Right Column: AI Verification Report & Timeline */}
         <div className="lg:col-span-2 space-y-6">
+          {/* Complete AI Verification Report */}
           <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-            <div className="flex items-center gap-2 mb-4">
-              <BrainCircuit className="h-5 w-5 text-[var(--gold)]" />
-              <h2 className="font-display text-lg font-bold text-primary">Verification</h2>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <BrainCircuit className="h-5 w-5 text-[var(--gold)]" />
+                <h2 className="font-display text-lg font-bold text-primary">Verification Details</h2>
+              </div>
+              {verification?.status && (
+                <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-primary">
+                  {verification.status}
+                </span>
+              )}
             </div>
-            {!verification ? (
-              <p className="text-sm text-muted-foreground">No verification request found.</p>
+
+            {verification ? (
+              <AiAnalysisDetails verification={verification} />
             ) : (
-              <div className="space-y-4">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-border bg-muted/40 p-4">
-                    <p className="text-xs text-muted-foreground">Status</p>
-                    <p className="mt-1 font-semibold text-primary">{verification.status}</p>
-                  </div>
-                  <div className="rounded-xl border border-border bg-muted/40 p-4">
-                    <p className="text-xs text-muted-foreground">AI Score</p>
-                    <p className="mt-1 font-semibold text-primary">
-                      {verification.aiScore !== undefined ? `${verification.aiScore}%` : "—"}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-border bg-muted/40 p-4">
-                    <p className="text-xs text-muted-foreground">OCR Accuracy</p>
-                    <p className="mt-1 font-semibold text-primary">
-                      {verification.ocrAccuracy !== undefined
-                        ? `${verification.ocrAccuracy}%`
-                        : "—"}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-border bg-muted/40 p-4">
-                    <p className="text-xs text-muted-foreground">Data Match</p>
-                    <p className="mt-1 font-semibold text-primary">
-                      {verification.matchPercentage !== undefined
-                        ? `${verification.matchPercentage}%`
-                        : "—"}
-                    </p>
-                  </div>
-                </div>
+              <p className="text-sm text-muted-foreground">No verification record submitted yet.</p>
+            )}
 
-                {verification.frontCardImage && (
-                  <div>
-                    <p className="text-xs text-muted-foreground">Front Card</p>
-                    <img
-                      src={verification.frontCardImage}
-                      alt="Front card"
-                      className="mt-1 max-h-48 rounded-lg border border-border"
-                    />
-                  </div>
-                )}
-                {verification.processedImage && (
-                  <div>
-                    <p className="text-xs text-muted-foreground">Corrected (AI) Card Image</p>
-                    <img
-                      src={verification.processedImage}
-                      alt="Corrected card"
-                      className="mt-1 max-h-48 rounded-lg border border-border"
-                    />
-                  </div>
-                )}
-
-                {verification.aiReport && (
-                  <div className="rounded-xl border border-border p-4">
-                    <p className="text-xs font-semibold text-muted-foreground mb-2">
-                      AI Report & Field Comparison
-                    </p>
-                    <pre className="max-h-72 overflow-auto whitespace-pre-wrap rounded-lg bg-muted/40 p-3 text-xs text-muted-foreground">
-                      {JSON.stringify(verification.aiReport, null, 2)}
-                    </pre>
-                  </div>
-                )}
-
-                {verification.adminNotes && (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/20">
-                    <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">
-                      Admin Notes
-                    </p>
-                    <p className="mt-1 text-sm text-primary">{verification.adminNotes}</p>
-                  </div>
-                )}
-
-                {verification.statusHistory && verification.statusHistory.length > 0 && (
-                  <div>
-                    <p className="text-xs text-muted-foreground mb-2">Status History</p>
-                    <div className="space-y-2">
-                      {verification.statusHistory.map((h, i) => (
-                        <div
-                          key={i}
-                          className="flex items-start gap-2 rounded-lg border border-border bg-muted/40 p-3 text-xs"
-                        >
-                          <span className="font-semibold text-primary">{h.status}</span>
-                          <span className="text-muted-foreground">
-                            {h.changedAt ? new Date(h.changedAt).toLocaleString() : ""}
-                          </span>
-                          {h.notes && <span className="text-muted-foreground">— {h.notes}</span>}
-                        </div>
-                      ))}
+            {/* Status History */}
+            {verification?.statusHistory && verification.statusHistory.length > 0 && (
+              <div className="mt-6 border-t border-border pt-4">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                  Verification Status History
+                </h4>
+                <div className="space-y-2">
+                  {verification.statusHistory.map((h, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start justify-between rounded-lg border border-border bg-muted/30 p-3 text-xs"
+                    >
+                      <div>
+                        <span className="font-semibold text-primary">{h.status}</span>
+                        {h.notes && <span className="ml-2 text-muted-foreground">— {h.notes}</span>}
+                      </div>
+                      <span className="text-muted-foreground">
+                        {h.changedAt ? new Date(h.changedAt).toLocaleString() : ""}
+                      </span>
                     </div>
-                  </div>
-                )}
+                  ))}
+                </div>
               </div>
             )}
           </div>
 
-          {/* Timeline */}
+          {/* Activity Timeline */}
           <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
             <div className="flex items-center gap-2 mb-4">
               <History className="h-5 w-5 text-[var(--gold)]" />
-              <h2 className="font-display text-lg font-bold text-primary">Activity Timeline</h2>
+              <h2 className="font-display text-lg font-bold text-primary">Audit Log Activity Timeline</h2>
             </div>
             {!timeline || timeline.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No audit events recorded yet.</p>
+              <p className="text-sm text-muted-foreground">No audit activity recorded yet.</p>
             ) : (
               <div className="space-y-3">
                 {(timeline as AuditEntry[]).map((entry) => (
                   <div
                     key={entry.id}
-                    className="flex items-start gap-3 rounded-lg border border-border bg-muted/40 p-3"
+                    className="flex items-start gap-3 rounded-lg border border-border bg-muted/30 p-3"
                   >
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                      {new Date(entry.createdAt).toLocaleDateString().slice(0, 2)}
+                      <Clock className="h-4 w-4 text-[var(--gold)]" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -390,13 +357,26 @@ function UserDetailPage() {
                         )}
                       </div>
                       <p className="mt-1 text-sm text-muted-foreground">{entry.description}</p>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground/70">
-                        <span>{new Date(entry.createdAt).toLocaleString()}</span>
-                        {entry.ipAddress && <span>• {entry.ipAddress}</span>}
-                        {entry.browser && <span>• {entry.browser}</span>}
-                        {entry.operatingSystem && <span>• {entry.operatingSystem}</span>}
-                        {entry.device && <span>• {entry.device}</span>}
-                        {entry.country && <span>• {entry.country}</span>}
+                      <div className="mt-2 flex flex-wrap items-center gap-3 text-[10px] text-muted-foreground">
+                        <span className="flex items-center gap-1">
+                          <Calendar className="h-3 w-3" />
+                          {new Date(entry.createdAt).toLocaleString()}
+                        </span>
+                        {entry.ipAddress && (
+                          <span className="flex items-center gap-1">
+                            <Laptop className="h-3 w-3" />
+                            {entry.ipAddress}
+                          </span>
+                        )}
+                        {[entry.browser, entry.operatingSystem, entry.device]
+                          .filter(Boolean)
+                          .join(" • ") && (
+                          <span>
+                            {[entry.browser, entry.operatingSystem, entry.device]
+                              .filter(Boolean)
+                              .join(" • ")}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>

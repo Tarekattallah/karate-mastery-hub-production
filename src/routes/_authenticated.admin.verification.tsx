@@ -2,6 +2,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect, useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "@/lib/use-session";
+import { isAdminRole } from "@/lib/rbac";
+import { AiAnalysisDetails } from "@/components/admin/AiAnalysisDetails";
 import {
   listVerificationRequests,
   approveVerification,
@@ -168,7 +170,7 @@ function AdminVerificationCenter() {
   });
 
   useEffect(() => {
-    if (session && session.role !== "admin") {
+    if (session && !isAdminRole(session.role)) {
       navigate({ to: "/dashboard", replace: true });
     }
   }, [session, navigate]);
@@ -624,8 +626,8 @@ function AdminVerificationCenter() {
                   </div>
                 </div>
 
-                {/* AI Detailed Report — corrected image + raw OCR + field comparison */}
-                <AiAnalysisDetails request={selectedRequest} />
+                {/* Shared AI Detailed Report */}
+                <AiAnalysisDetails verification={selectedRequest} />
               </div>
 
               <div className="space-y-4">
@@ -739,102 +741,6 @@ function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string
         <span className="text-sm">{label}</span>
       </div>
       <div className="mt-2 font-display text-3xl font-bold text-primary">{value}</div>
-    </div>
-  );
-}
-
-function AiAnalysisDetails({ request }: { request: VerificationRequestItem }) {
-  const report = request.aiReport;
-  if (!report) return null;
-
-  const di = report.documentIntelligence;
-  const correctedImage = request.processedImage || di?.croppedImage || "";
-  const rawOcrText = di?.rawOcrText || "";
-  const fields = report.fields ? Object.entries(report.fields) : [];
-  const errors = report.errors || [];
-  const warnings = report.warnings || [];
-
-  return (
-    <div>
-      <h3 className="font-semibold text-sm text-primary">AI Analysis Details</h3>
-      {correctedImage && (
-        <div className="mt-2">
-          <p className="text-xs text-muted-foreground">Corrected Card Image</p>
-          <img
-            src={correctedImage}
-            alt="Corrected card"
-            className="mt-1 max-h-40 rounded-lg border border-border"
-          />
-        </div>
-      )}
-
-      {rawOcrText && (
-        <div className="mt-2">
-          <p className="text-xs text-muted-foreground">Raw OCR Text</p>
-          <pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
-            {rawOcrText}
-          </pre>
-        </div>
-      )}
-
-      {fields.length > 0 && (
-        <div className="mt-2">
-          <p className="text-xs text-muted-foreground">Field Comparison</p>
-          <div className="mt-1 overflow-x-auto rounded-lg border border-border">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left text-xs uppercase tracking-wider text-muted-foreground">
-                <tr>
-                  <th className="px-3 py-2 font-semibold">Field</th>
-                  <th className="px-3 py-2 font-semibold">Entered</th>
-                  <th className="px-3 py-2 font-semibold">Detected</th>
-                  <th className="px-3 py-2 font-semibold">Match</th>
-                  <th className="px-3 py-2 font-semibold">Confidence</th>
-                </tr>
-              </thead>
-              <tbody>
-                {fields.map(([key, field]) => (
-                  <tr key={key} className="border-t border-border">
-                    <td className="px-3 py-2 font-medium">{key}</td>
-                    <td className="px-3 py-2">{field.entered || "—"}</td>
-                    <td className="px-3 py-2">{field.detected || "—"}</td>
-                    <td className="px-3 py-2">
-                      {field.matched ? (
-                        <span className="text-emerald-600">✓</span>
-                      ) : (
-                        <span className="text-red-500">✗</span>
-                      )}
-                    </td>
-                    <td className="px-3 py-2">
-                      {field.confidence !== undefined ? `${field.confidence}%` : "—"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {errors.length > 0 && (
-        <div className="mt-2 space-y-1">
-          <p className="text-xs font-semibold text-red-600">AI Errors</p>
-          {errors.map((err, i) => (
-            <p key={i} className="text-xs text-red-600">
-              • {err.message}
-            </p>
-          ))}
-        </div>
-      )}
-      {warnings.length > 0 && (
-        <div className="mt-2 space-y-1">
-          <p className="text-xs font-semibold text-amber-600">AI Warnings</p>
-          {warnings.map((w, i) => (
-            <p key={i} className="text-xs text-amber-600">
-              • {w.message}
-            </p>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
