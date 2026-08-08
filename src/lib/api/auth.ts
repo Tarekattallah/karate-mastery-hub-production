@@ -453,6 +453,17 @@ export const verifyEmail = createServerFn({ method: "POST" })
     }
 
     // Success: create the real User account from the pending registration data.
+    //
+    // Under the pre-verification model no unverified User should exist for this
+    // email. However, legacy accounts created before this refactor (or a
+    // concurrent write) may still have a leftover `User` with emailVerified
+    // !== true. Its unique `email` index would otherwise throw an E11000
+    // duplicate-key error when we create the verified account below. Delete
+    // that leftover first so verification always succeeds.
+    if (existingUser && !isVerified(existingUser as IUser)) {
+      await existingUser.deleteOne();
+    }
+
     const reg = pending.registrationData;
     const user = new User({
       fullName: reg.fullName,

@@ -22,4 +22,6 @@ until the email OTP is verified. Use a temporary `PendingRegistration` record.
 - [x] Remove/replace temporary [TRACE] logs
 - [x] Run TypeScript build (`npx tsc --noEmit`) — only pre-existing unrelated errors
 - [x] Run lint (`npx eslint`) — clean
+- [x] Fix E11000 duplicate-key on `users.email_1` during verify: delete any leftover
+  unverified `User` before creating the verified account (legacy/concurrent data)
 - [ ] Run tests / smoke test
