@@ -28,6 +28,9 @@ type SmtpConfig = {
 function getSmtpConfig(): SmtpConfig | null {
   const user = process.env.EMAIL_USER;
   const pass = process.env.EMAIL_PASS;
+  console.log(
+    `[TRACE] getSmtpConfig: EMAIL_USER present=${!!user} EMAIL_PASS present=${!!pass} EMAIL_HOST=${process.env.EMAIL_HOST || "(default smtp.gmail.com)"} EMAIL_PORT=${process.env.EMAIL_PORT || 465} EMAIL_SECURE=${process.env.EMAIL_SECURE || "true"}`,
+  );
   if (!user || !pass) return null;
   return {
     host: process.env.EMAIL_HOST || "smtp.gmail.com",
@@ -152,8 +155,12 @@ export async function sendViaSmtp(opts: {
 }): Promise<SmtpResult> {
   const config = getSmtpConfig();
   if (!config) {
+    console.log(`[TRACE] sendViaSmtp -> SMTP NOT CONFIGURED`);
     return { ok: false, error: "SMTP is not configured (EMAIL_USER / EMAIL_PASS missing)." };
   }
+  console.log(
+    `[TRACE] sendViaSmtp connecting to ${config.host}:${config.port} secure=${config.secure} to=${opts.to}`,
+  );
 
   const socket: Socket = await new Promise<Socket>((resolve, reject) => {
     if (config.secure) {
@@ -172,24 +179,31 @@ export async function sendViaSmtp(opts: {
     }
   });
 
+  console.log(`[TRACE] sendViaSmtp socket CONNECTED`);
   try {
     await expectCode(socket, 220, "greeting");
+    console.log(`[TRACE] SMTP greeting 220 OK`);
 
     writeCommand(socket, `EHLO ${config.host}`);
     await expectCode(socket, 250, "EHLO");
+    console.log(`[TRACE] SMTP EHLO 250 OK`);
 
     const authToken = Buffer.from(`\u0000${config.user}\u0000${config.pass}`).toString("base64");
     writeCommand(socket, `AUTH PLAIN ${authToken}`);
     await expectCode(socket, 235, "AUTH PLAIN");
+    console.log(`[TRACE] SMTP AUTH 235 OK`);
 
     writeCommand(socket, `MAIL FROM:<${config.from}>`);
     await expectCode(socket, 250, "MAIL FROM");
+    console.log(`[TRACE] SMTP MAIL FROM 250 OK`);
 
     writeCommand(socket, `RCPT TO:<${opts.to}>`);
     await expectCode(socket, 250, "RCPT TO");
+    console.log(`[TRACE] SMTP RCPT TO 250 OK`);
 
     writeCommand(socket, "DATA");
     await expectCode(socket, 354, "DATA");
+    console.log(`[TRACE] SMTP DATA 354 OK`);
 
     socket.write(
       buildMimeMessage({
@@ -202,13 +216,16 @@ export async function sendViaSmtp(opts: {
     );
     socket.write("\r\n.\r\n");
     await expectCode(socket, 250, "message body");
+    console.log(`[TRACE] SMTP message body 250 OK`);
 
     writeCommand(socket, "QUIT");
     await expectCode(socket, 221, "QUIT");
+    console.log(`[TRACE] SMTP QUIT 221 OK`);
 
     return { ok: true };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
+    console.log(`[TRACE] sendViaSmtp FAILED: ${message}`);
     return { ok: false, error: message };
   } finally {
     socket.destroy();

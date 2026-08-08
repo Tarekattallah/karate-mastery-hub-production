@@ -27,6 +27,11 @@ import { sendEmail, logDevOtp, verificationEmailHtml, resetPasswordEmailHtml } f
 
 type AuthInput = Record<string, unknown>;
 
+// [TRACE] Temporary diagnostic helper for correlating registration/email logs.
+function reqId(): string {
+  return `req-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
 /**
  * Backward compatibility: users created before the `emailVerified` field existed
  * have `undefined` and are treated as verified. Only an explicit `false` requires
@@ -53,8 +58,15 @@ async function issueSession(user: IUser, version?: number) {
   return publicUser(user);
 }
 
-async function sendVerificationEmail(user: IUser): Promise<"sent" | "unconfigured"> {
+async function sendVerificationEmail(
+  user: IUser,
+  traceId = reqId(),
+): Promise<"sent" | "unconfigured"> {
+  console.log(
+    `[TRACE] [${traceId}] sendVerificationEmail ENTER email=${user.email} userId=${String(user._id)}`,
+  );
   const code = await generateOtp();
+  console.log(`[TRACE] [${traceId}] OTP generated (never logged) for email=${user.email}`);
   const codeHash = await hashOtp(code);
   const now = Date.now();
 
@@ -63,15 +75,19 @@ async function sendVerificationEmail(user: IUser): Promise<"sent" | "unconfigure
   user.verificationAttempts = 0;
   user.verificationLastSentAt = new Date(now);
   await user.save();
+  console.log(`[TRACE] [${traceId}] verification record saved`);
 
+  console.log(`[TRACE] [${traceId}] calling sendEmail to=${user.email}`);
   const result = await sendEmail({
     to: user.email,
     subject: "Verify your email — Karate Learning Platform",
     html: verificationEmailHtml(code, user.fullName),
     text: `Your email verification code is ${code}. It expires in 10 minutes.`,
   });
+  console.log(`[TRACE] [${traceId}] sendEmail returned: ${JSON.stringify(result)}`);
 
   if (result.ok === false && result.reason === "not_configured") {
+    console.log(`[TRACE] [${traceId}] sendVerificationEmail -> not_configured`);
     if (process.env.NODE_ENV !== "production") {
       // Development fallback: log the OTP to the server console for testing.
       logDevOtp(user.email, code, "Email verification");
@@ -80,13 +96,14 @@ async function sendVerificationEmail(user: IUser): Promise<"sent" | "unconfigure
   }
 
   if (result.ok === false && result.reason === "smtp_failed") {
-    console.error(`[email] SMTP failed for ${user.email}: ${result.error}`);
+    console.error(`[TRACE] [${traceId}] SMTP failed for ${user.email}: ${result.error}`);
     // The OTP is always sent to the user's email address. Never fall back to
     // the console for a configured-but-failing sender — the user must receive
     // the code. This is the production-ready behavior.
     throw new Error("Failed to send the verification email. Please try again later.");
   }
 
+  console.log(`[TRACE] [${traceId}] sendVerificationEmail -> sent`);
   return "sent";
 }
 
@@ -253,7 +270,17 @@ export const register = createServerFn({ method: "POST" })
 
     await user.save();
 
-    await sendVerificationEmail(user as IUser);
+    const traceId = reqId();
+    console.log(
+      `[TRACE] [${traceId}] register user saved, about to sendVerificationEmail email=${normalizedEmail}`,
+    );
+    try {
+      await sendVerificationEmail(user as IUser, traceId);
+      console.log(`[TRACE] [${traceId}] register sendVerificationEmail completed without throw`);
+    } catch (err) {
+      console.error(`[TRACE] [${traceId}] register sendVerificationEmail THREW:`, err);
+      throw err;
+    }
 
     return { user: publicUser(user as IUser), needsVerification: true };
   });
@@ -293,6 +320,7 @@ export const login = createServerFn({ method: "POST" })
 
     // Backward compatibility: users without an emailVerified flag are treated as verified.
     if (!isVerified(user)) {
+      console.log(`[TRACE] login: unverified user ${normalizedEmail}, sending verification email`);
       // Send a fresh verification code and ask the user to verify before signing in.
       await sendVerificationEmail(user as IUser);
       return { user: publicUser(user as IUser), needsVerification: true };

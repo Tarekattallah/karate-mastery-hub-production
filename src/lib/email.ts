@@ -38,19 +38,35 @@ export async function sendEmail({
   html,
   text,
 }: SendEmailInput): Promise<SendEmailResult> {
-  const result = await sendViaSmtp({ to, subject, html, text });
+  // [TRACE] correlated with the requestId from auth.ts
+  console.log(
+    `[TRACE] sendEmail ENTER to=${to} subject=${subject} | configured(EMAIL_USER=${!!process.env.EMAIL_USER}, EMAIL_PASS=${!!process.env.EMAIL_PASS}, EMAIL_HOST=${process.env.EMAIL_HOST || "smtp.gmail.com"})`,
+  );
+
+  let result;
+  try {
+    result = await sendViaSmtp({ to, subject, html, text });
+  } catch (err) {
+    console.error(`[TRACE] sendEmail THREW: ${err instanceof Error ? err.message : String(err)}`);
+    throw err;
+  }
+
+  console.log(`[TRACE] sendEmail sendViaSmtp RESULT: ${JSON.stringify(result)}`);
 
   if (result.ok) {
+    console.log(`[TRACE] sendEmail OK`);
     return { ok: true };
   }
 
   // Treat "not configured" (missing EMAIL_USER / EMAIL_PASS) as not_configured
   // so callers can fall back to the dev console OTP.
   if (result.error.includes("not configured")) {
+    console.log(`[TRACE] sendEmail -> not_configured`);
     return { ok: false, reason: "not_configured" };
   }
 
   console.error(`[email] SMTP error: ${result.error}`);
+  console.log(`[TRACE] sendEmail -> smtp_failed`);
   return { ok: false, reason: "smtp_failed", error: result.error };
 }
 
