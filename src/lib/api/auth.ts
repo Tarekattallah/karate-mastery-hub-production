@@ -25,6 +25,8 @@ import {
   OTP_RESEND_COOLDOWN_MS,
 } from "@/lib/otp";
 import { sendEmail, logDevOtp, verificationEmailHtml, resetPasswordEmailHtml } from "@/lib/email";
+import { isAdminRole } from "@/lib/rbac";
+import { emitAuditLog } from "@/lib/audit-log-service";
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -189,7 +191,7 @@ export const getCurrentUser = createServerFn({ method: "GET" }).handler(async ()
     const currentVersion = (user.sessionVersion ?? 0) as number;
     if (tokenVersion !== currentVersion) return { user: null };
 
-    if (user.accountStatus !== "Approved" && user.role !== "admin") {
+    if (user.accountStatus !== "Approved" && !isAdminRole(user.role)) {
       return {
         user: publicUser(user as IUser),
         accountStatus: user.accountStatus || "PendingAdminReview",
@@ -316,6 +318,16 @@ export const register = createServerFn({ method: "POST" })
     });
     await pending.save();
 
+    await emitAuditLog({
+      userId: pending._id.toString(),
+      performedByRole: "referee",
+      action: "registration_started",
+      category: "authentication",
+      description: `Registration started for ${fullName.trim()} (${normalizedEmail})`,
+      requestId: pending._id.toString(),
+      afterData: { email: normalizedEmail, fullName: fullName.trim() },
+    });
+
     const result = await sendEmail({
       to: normalizedEmail,
       subject: "Verify your email — Karate Learning Platform",
@@ -382,7 +394,7 @@ export const login = createServerFn({ method: "POST" })
     }
 
     const accountStatus = user.accountStatus || "PendingAdminReview";
-    if (accountStatus !== "Approved" && user.role !== "admin") {
+    if (accountStatus !== "Approved" && !isAdminRole(user.role)) {
       return {
         user: publicUser(user as IUser),
         needsVerification: false,
@@ -390,6 +402,14 @@ export const login = createServerFn({ method: "POST" })
         accessBlocked: true,
       };
     }
+
+    await emitAuditLog({
+      userId: user._id.toString(),
+      performedByRole: isAdminRole(user.role) ? "admin" : "referee",
+      action: "login_success",
+      category: "authentication",
+      description: `User signed in (${user.email})`,
+    });
 
     await issueSession(user as IUser);
     return { user: publicUser(user as IUser), needsVerification: false };
@@ -488,10 +508,19 @@ export const verifyEmail = createServerFn({ method: "POST" })
     // Delete the temporary pending registration — the email is now registered.
     await pending.deleteOne();
 
+    await emitAuditLog({
+      userId: user._id.toString(),
+      performedByRole: "referee",
+      action: "email_verified",
+      category: "authentication",
+      description: `Email verified and account created for ${user.email}`,
+      requestId: pending._id?.toString(),
+    });
+
     await issueSession(user as IUser);
 
     const accountStatus = user.accountStatus || "PendingAdminReview";
-    if (accountStatus !== "Approved" && user.role !== "admin") {
+    if (accountStatus !== "Approved" && !isAdminRole(user.role)) {
       return {
         user: publicUser(user as IUser),
         needsVerification: false,
@@ -815,6 +844,6 @@ export const googleCallback = createServerFn({ method: "POST" })
     return {
       user: publicUser(user as IUser),
       needsVerification: false,
-      accessBlocked: user.accountStatus !== "Approved" && user.role !== "admin",
+      accessBlocked: user.accountStatus !== "Approved" && !isAdminRole(user.role),
     };
   });

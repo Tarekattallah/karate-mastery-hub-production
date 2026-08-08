@@ -5,6 +5,7 @@ import { ChatMessage } from "@/models/ChatMessage";
 import { ChatRequest } from "@/models/ChatRequest";
 import { User } from "@/models/User";
 import { getServerSessionCookie } from "@/lib/session-cookie";
+import { isAdminRole } from "@/lib/rbac";
 
 async function requireUserId(): Promise<string> {
   const token = await getServerSessionCookie();
@@ -16,7 +17,7 @@ async function requireAdmin(): Promise<string> {
   const userId = await requireUserId();
   const { conn } = await getMongoose();
   const user = await User.findById(userId);
-  if (!user || user.role !== "admin") throw new Error("Admin access required");
+  if (!user || !isAdminRole(user.role)) throw new Error("Admin access required");
   return userId;
 }
 
@@ -47,7 +48,7 @@ export const getChatStatuses = createServerFn({ method: "POST" })
     const participantIds = (chat.participants as any[]).map((p: any) => p.toString());
     // Return status for all participants except admin if current user is not admin
     const currentUser = (await User.findById(userId).select("role").lean()) as any;
-    const isViewerAdmin = currentUser?.role === "admin";
+    const isViewerAdmin = isAdminRole(currentUser?.role);
 
     const users = (await User.find({
       _id: { $in: participantIds.map((id: string) => new Types.ObjectId(id)) },
@@ -64,7 +65,7 @@ export const getChatStatuses = createServerFn({ method: "POST" })
         // Don't include self
         if (uid === userId) return false;
         // If viewer is not admin, hide admin status
-        if (!isViewerAdmin && u.role === "admin") return false;
+        if (!isViewerAdmin && isAdminRole(u.role)) return false;
         return true;
       })
       .map((u: any) => {
@@ -119,7 +120,7 @@ export const sendChatRequest = createServerFn({ method: "POST" })
 
     // Block sending requests to admin
     const targetUser = (await User.findById(toUserId).select("role").lean()) as any;
-    if (targetUser?.role === "admin") throw new Error("Cannot send chat request to admin");
+    if (isAdminRole(targetUser?.role)) throw new Error("Cannot send chat request to admin");
 
     // Check if already exists
     const existing = await ChatRequest.findOne({
@@ -397,7 +398,7 @@ export const sendMessage = createServerFn({ method: "POST" })
     // Check if chat is muted (read-only mode by admin)
     if (chat.settings?.isMuted) {
       const user = (await User.findById(userId).select("role").lean()) as any;
-      if (user?.role !== "admin") throw new Error("Chat is in read-only mode by admin");
+      if (!isAdminRole(user?.role)) throw new Error("Chat is in read-only mode by admin");
     }
 
     const message = new ChatMessage({

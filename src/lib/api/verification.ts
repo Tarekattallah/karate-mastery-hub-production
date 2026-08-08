@@ -15,6 +15,8 @@ import {
   reactivatedEmailHtml,
 } from "@/lib/email";
 import { hashPassword } from "@/lib/auth";
+import { isAdminRole } from "@/lib/rbac";
+import { emitAuditLog } from "@/lib/audit-log-service";
 
 type AccountStatus = IUser["accountStatus"];
 type VerificationStatus = IVerificationRequest["status"];
@@ -79,7 +81,7 @@ async function requireAdmin(): Promise<string> {
   if (!token?.userId) throw new Error("Unauthorized");
   const { conn } = await getMongoose();
   const user = await User.findById(token.userId);
-  if (!user || user.role !== "admin") {
+  if (!user || !isAdminRole(user.role)) {
     throw new Error("Forbidden: Admin access required");
   }
   return token.userId;
@@ -397,6 +399,18 @@ export const submitVerificationRequest = createServerFn({ method: "POST" })
         notes: "Documents re-uploaded",
       });
       await existing.save();
+
+      await emitAuditLog({
+        userId: refereeId,
+        performedBy: refereeId,
+        performedByRole: "referee",
+        action: "documents_uploaded",
+        category: "verification",
+        description: `Referee ${user.fullName} re-uploaded verification documents`,
+        requestId: existing._id.toString(),
+        afterData: { fullName: user.fullName, fileNumber: user.fileNumber },
+      });
+
       return { requestId: existing._id.toString() };
     }
 
@@ -426,6 +440,17 @@ export const submitVerificationRequest = createServerFn({ method: "POST" })
     });
 
     await request.save();
+
+    await emitAuditLog({
+      userId: refereeId,
+      performedBy: refereeId,
+      performedByRole: "referee",
+      action: "documents_uploaded",
+      category: "verification",
+      description: `Referee ${user.fullName} uploaded verification documents`,
+      requestId: request._id.toString(),
+      afterData: { fullName: user.fullName, fileNumber: user.fileNumber },
+    });
 
     // AI runs in the background; it only reports, it NEVER approves.
     setTimeout(async () => {
@@ -522,6 +547,25 @@ async function applyAiReport(requestId: string) {
   user.accountStatus = "PendingAdminReview";
   await user.save();
   await request.save();
+
+  await emitAuditLog({
+    userId: user._id.toString(),
+    performedBy: user._id.toString(),
+    performedByRole: "referee",
+    action: "ai_verification_finished",
+    category: "verification",
+    description:
+      `AI verification complete for ${user.fullName}. ` +
+      `Decision: ${report.overallDecision}, Confidence: ${report.overallConfidence}%, ` +
+      `Validation passed: ${report.validationPassed}`,
+    requestId: request._id.toString(),
+    afterData: {
+      decision: report.overallDecision,
+      confidence: report.overallConfidence,
+      validationPassed: report.validationPassed,
+      processingTimeMs: report.processingTimeMs,
+    },
+  });
 
   console.log(
     `[AI Engine verification] complete in ${Date.now() - startTotal}ms ` +
@@ -757,6 +801,18 @@ export const approveVerification = createServerFn({ method: "POST" })
       notes,
     });
 
+    await emitAuditLog({
+      userId: user._id.toString(),
+      performedBy: adminId,
+      performedByRole: "admin",
+      action: "approved",
+      category: "verification",
+      description: `Admin approved verification for ${user.fullName}`,
+      requestId: request._id.toString(),
+      beforeData: { status: oldStatus },
+      afterData: { status: "Approved", notes: notes || "" },
+    });
+
     try {
       await sendEmail({
         to: user.email,
@@ -819,6 +875,18 @@ export const rejectVerification = createServerFn({ method: "POST" })
       notes: reason,
     });
 
+    await emitAuditLog({
+      userId: user._id.toString(),
+      performedBy: adminId,
+      performedByRole: "admin",
+      action: "rejected",
+      category: "verification",
+      description: `Admin rejected verification for ${user.fullName}`,
+      requestId: request._id.toString(),
+      beforeData: { status: oldStatus },
+      afterData: { status: "Rejected", reason },
+    });
+
     try {
       await sendEmail({
         to: user.email,
@@ -876,6 +944,18 @@ export const requestMoreDocuments = createServerFn({ method: "POST" })
       oldStatus,
       newStatus: "NeedMoreDocuments",
       notes,
+    });
+
+    await emitAuditLog({
+      userId: user._id.toString(),
+      performedBy: adminId,
+      performedByRole: "admin",
+      action: "request_more_documents",
+      category: "verification",
+      description: `Admin requested more documents from ${user.fullName}`,
+      requestId: request._id.toString(),
+      beforeData: { status: oldStatus },
+      afterData: { status: "NeedMoreDocuments", notes },
     });
 
     try {
@@ -937,6 +1017,18 @@ export const suspendAccount = createServerFn({ method: "POST" })
       notes,
     });
 
+    await emitAuditLog({
+      userId: user._id.toString(),
+      performedBy: adminId,
+      performedByRole: "admin",
+      action: "suspended",
+      category: "verification",
+      description: `Admin suspended account for ${user.fullName}`,
+      requestId: request._id.toString(),
+      beforeData: { status: oldStatus },
+      afterData: { status: "Suspended", notes: notes || "" },
+    });
+
     try {
       await sendEmail({
         to: user.email,
@@ -994,6 +1086,18 @@ export const reactivateAccount = createServerFn({ method: "POST" })
       oldStatus,
       newStatus: "Approved",
       notes,
+    });
+
+    await emitAuditLog({
+      userId: user._id.toString(),
+      performedBy: adminId,
+      performedByRole: "admin",
+      action: "reactivated",
+      category: "verification",
+      description: `Admin reactivated account for ${user.fullName}`,
+      requestId: request._id.toString(),
+      beforeData: { status: oldStatus },
+      afterData: { status: "Approved", notes: notes || "" },
     });
 
     try {

@@ -9,6 +9,7 @@ import {
 import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession, type Session } from "@/lib/use-session";
+import { isAdminRole } from "@/lib/rbac";
 import { getCurrentUser } from "@/lib/api/auth";
 import {
   listStudents,
@@ -102,7 +103,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
       context.queryClient.setQueryData(["session"], session);
     }
 
-    if (!session || session.role !== "admin") {
+    if (!session || !isAdminRole(session.role)) {
       throw redirect({ to: "/dashboard" });
     }
   },
@@ -166,7 +167,7 @@ function AdminPage() {
     null,
   );
 
-  const isAdmin = user?.role === "admin";
+  const isAdmin = !!user && isAdminRole(user.role);
   const adminLoading = sessionLoading;
 
   useEffect(() => {

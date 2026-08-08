@@ -3,6 +3,7 @@ import { getMongoose } from "@/lib/mongodb";
 import { CalendarEvent } from "@/models/CalendarEvent";
 import { getServerSessionCookie } from "@/lib/session-cookie";
 import { User } from "@/models/User";
+import { isAdminRole } from "@/lib/rbac";
 
 async function requireUserContext(): Promise<{ userId: string; isAdmin: boolean }> {
   const token = await getServerSessionCookie();
@@ -10,7 +11,7 @@ async function requireUserContext(): Promise<{ userId: string; isAdmin: boolean 
   const { conn } = await getMongoose();
   const user = await User.findById(token.userId).select("role");
   if (!user) throw new Error("Unauthorized");
-  return { userId: token.userId, isAdmin: user.role === "admin" };
+  return { userId: token.userId, isAdmin: isAdminRole(user.role) };
 }
 
 export const listCalendarEvents = createServerFn({ method: "GET" }).handler(async () => {

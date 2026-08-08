@@ -5,6 +5,8 @@ import { ExamAttempt } from "@/models/ExamAttempt";
 import { Feedback } from "@/models/Feedback";
 import { hashPassword } from "@/lib/auth";
 import { getServerSessionCookie } from "@/lib/session-cookie";
+import { isAdminRole } from "@/lib/rbac";
+import { emitAuditLog } from "@/lib/audit-log-service";
 
 async function requireAdmin(): Promise<string> {
   if (typeof window !== "undefined") throw new Error("Unauthorized");
@@ -14,7 +16,7 @@ async function requireAdmin(): Promise<string> {
 
   const { conn } = await getMongoose();
   const user = await User.findById(token.userId);
-  if (!user || user.role !== "admin") {
+  if (!user || !isAdminRole(user.role)) {
     throw new Error("Forbidden: Admin access required");
   }
 
@@ -27,19 +29,28 @@ export const listStudents = createServerFn({ method: "GET" }).handler(async () =
   const students = await User.find({ role: "student" })
     .select("_id fullName email governorate refereeGrade createdAt")
     .sort({ createdAt: -1 });
-  return students.map((s: any) => ({
-    id: s._id.toString(),
-    full_name: s.fullName,
-    email: s.email,
-    governorate: s.governorate,
-    referee_grade: s.refereeGrade,
-    created_at: s.createdAt.toISOString(),
-  }));
+  return students.map(
+    (s: {
+      _id: { toString(): string };
+      fullName: string;
+      email: string;
+      governorate?: string;
+      refereeGrade?: string;
+      createdAt: Date;
+    }) => ({
+      id: s._id.toString(),
+      full_name: s.fullName,
+      email: s.email,
+      governorate: s.governorate,
+      referee_grade: s.refereeGrade,
+      created_at: s.createdAt.toISOString(),
+    }),
+  );
 });
 
 export const createStudent = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
-    const data = input as any;
+    const data = input as Record<string, unknown>;
     if (!data?.fullName || typeof data.fullName !== "string" || data.fullName.length < 3)
       throw new Error("Full name is required");
     if (!data?.email || typeof data.email !== "string" || !data.email.includes("@"))
@@ -84,12 +95,22 @@ export const createStudent = createServerFn({ method: "POST" })
     });
 
     await user.save();
+
+    await emitAuditLog({
+      userId: user._id.toString(),
+      performedByRole: "admin",
+      action: "admin_created_user",
+      category: "administration",
+      description: `Admin created student account for ${user.fullName} (${user.email})`,
+      afterData: { fullName: user.fullName, email: user.email, role: user.role },
+    });
+
     return { id: user._id.toString(), fullName: user.fullName, email: user.email };
   });
 
 export const updateStudent = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
-    const data = input as any;
+    const data = input as Record<string, unknown>;
     if (!data?.id || typeof data.id !== "string") throw new Error("Student ID is required");
     return input;
   })
@@ -108,18 +129,41 @@ export const updateStudent = createServerFn({ method: "POST" })
     const user = await User.findById(id);
     if (!user) throw new Error("Student not found");
 
+    const beforeData = {
+      fullName: user.fullName,
+      email: user.email,
+      governorate: user.governorate,
+      refereeGrade: user.refereeGrade,
+    };
+
     user.fullName = fullName.trim();
     user.email = email.toLowerCase().trim();
     if (governorate !== undefined) user.governorate = governorate;
     if (refereeGrade !== undefined) user.refereeGrade = refereeGrade;
 
     await user.save();
+
+    await emitAuditLog({
+      userId: user._id.toString(),
+      performedByRole: "admin",
+      action: "admin_updated_user",
+      category: "administration",
+      description: `Admin updated student account for ${user.fullName} (${user.email})`,
+      beforeData,
+      afterData: {
+        fullName: user.fullName,
+        email: user.email,
+        governorate: user.governorate,
+        refereeGrade: user.refereeGrade,
+      },
+    });
+
     return { id: user._id.toString(), fullName: user.fullName, email: user.email };
   });
 
 export const deleteStudent = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
-    const data = input as any;
+    const data = input as Record<string, unknown>;
     if (!data?.id || typeof data.id !== "string") throw new Error("Student ID is required");
     return input;
   })
@@ -129,13 +173,27 @@ export const deleteStudent = createServerFn({ method: "POST" })
     const { conn } = await getMongoose();
     const mongoose = await import("mongoose");
 
+    const user = await User.findById(id);
+
     await User.findByIdAndDelete(id);
+
+    if (user) {
+      await emitAuditLog({
+        userId: user._id.toString(),
+        performedByRole: "admin",
+        action: "admin_deleted_user",
+        category: "administration",
+        description: `Admin deleted student account for ${user.fullName} (${user.email})`,
+        beforeData: { fullName: user.fullName, email: user.email, role: user.role },
+      });
+    }
+
     return { success: true };
   });
 
 export const deleteFeedback = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
-    const data = input as any;
+    const data = input as Record<string, unknown>;
     if (!data?.id || typeof data.id !== "string") throw new Error("Feedback ID is required");
     return input;
   })
@@ -156,7 +214,7 @@ export const deleteAllFeedback = createServerFn({ method: "POST" }).handler(asyn
 
 export const deleteExamAttempt = createServerFn({ method: "POST" })
   .validator((input: unknown) => {
-    const data = input as any;
+    const data = input as Record<string, unknown>;
     if (!data?.id || typeof data.id !== "string") throw new Error("Attempt ID is required");
     return input;
   })

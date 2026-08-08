@@ -1,6 +1,6 @@
 import mongoose, { Schema, model, Document } from "mongoose";
 
-export type UserRole = "admin" | "referee";
+export type UserRole = "superadmin" | "admin" | "referee";
 export type AuthProvider = "email" | "google";
 export type AccountStatus =
   | "Draft"
@@ -51,7 +51,12 @@ const UserSchema = new Schema<IUser>(
     fullName: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, default: "" },
-    role: { type: String, enum: ["admin", "referee"], required: true, default: "referee" },
+    role: {
+      type: String,
+      enum: ["superadmin", "admin", "referee"],
+      required: true,
+      default: "referee",
+    },
     provider: { type: String, enum: ["email", "google"], default: "email" },
     googleId: { type: String, sparse: true },
     emailVerified: { type: Boolean, default: false },

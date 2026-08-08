@@ -17,7 +17,7 @@ export function getDb(): Db {
   return db;
 }
 
-export function getCollection<T>(name: string): Collection<T> {
+export function getCollection<T extends Document>(name: string): Collection<T> {
   return getDb().collection<T>(name);
 }
 

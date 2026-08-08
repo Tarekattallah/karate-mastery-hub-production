@@ -5,6 +5,7 @@ import { useSession } from "@/lib/use-session";
 import { getCurrentUser } from "@/lib/api/auth";
 import { AppShell } from "@/components/AppShell";
 import { LanguageProvider } from "@/lib/language-provider";
+import { isAdminRole } from "@/lib/rbac";
 import type { Session } from "@/lib/use-session";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/_authenticated")({
       throw redirect({ to: "/auth" });
     }
 
-    if (session.accountStatus !== "Approved" && session.role !== "admin") {
+    if (session.accountStatus !== "Approved" && !isAdminRole(session.role)) {
       // Non-approved users (pending docs / AI processing / pending review /
       // rejected / suspended) are sent to the verification page so they can see
       // their status or continue onboarding. Their account is NOT active.
@@ -42,6 +43,7 @@ function AuthenticatedLayout() {
   const [ready, setReady] = useState(false);
   const [checkingRole, setCheckingRole] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
 
   useEffect(() => {
     if (serverUser && !session) {
@@ -60,7 +62,8 @@ function AuthenticatedLayout() {
 
   useEffect(() => {
     if (!ready || !session) return;
-    setIsAdmin(session.role === "admin");
+    setIsAdmin(isAdminRole(session.role));
+    setIsSuperAdmin(session.role === "superadmin");
     setCheckingRole(false);
   }, [ready, session]);
 
@@ -83,7 +86,7 @@ function AuthenticatedLayout() {
 
   return (
     <LanguageProvider>
-      <AppShell userName={name} isAdmin={isAdmin} onLogout={signOut}>
+      <AppShell userName={name} isAdmin={isAdmin} isSuperAdmin={isSuperAdmin} onLogout={signOut}>
         <Outlet />
       </AppShell>
     </LanguageProvider>

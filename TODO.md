@@ -1,27 +1,47 @@
-# TODO — Registration Flow Refactor (Pre-Verification)
+# Phase 4 — Admin User Management & Enterprise Audit Log System
 
 ## Goal
-Refactor registration to a **pre-verification** model: do NOT create a `User`
-until the email OTP is verified. Use a temporary `PendingRegistration` record.
+Implement enterprise-grade Admin User Management and an immutable Audit Logging
+system. Introduce a dedicated `SuperAdmin` role (only super admins may export
+audit logs). Keep `ActivityLog` for legacy/general activity; add a new
+append-only `AuditLog` collection for enterprise security/business auditing.
 
 ## Steps
-- [x] Create `PendingRegistration` model (`src/models/PendingRegistration.ts`)
-  - email, registrationData, hashedPassword, hashedOtp, otpExpiresAt,
-    verificationAttempts, resendCount, lastSentAt, createdAt
-  - MongoDB TTL index on `otpExpiresAt` for automatic cleanup
-- [x] Read latest `src/lib/api/auth.ts` (current state with [TRACE] logs)
-- [x] Refactor `src/lib/api/auth.ts`:
-  - [x] Rewrite `register` to create/update a `PendingRegistration` + send OTP
-    (reject ONLY if a verified `User` already exists)
-  - [x] Rewrite `verifyEmail` to verify against `PendingRegistration`, then
-    create the real `User` + related records, then delete the pending record
-  - [x] Rewrite `resendVerification` to work against `PendingRegistration`
-  - [x] Add cleanup of expired pending registrations (in handlers + TTL)
-- [x] Preserve login/forgot-password (unchanged upstream)
-- [x] Update `src/routes/register.tsx` wording (emailConfigured-aware message)
-- [x] Remove/replace temporary [TRACE] logs
-- [x] Run TypeScript build (`npx tsc --noEmit`) — only pre-existing unrelated errors
-- [x] Run lint (`npx eslint`) — clean
-- [x] Fix E11000 duplicate-key on `users.email_1` during verify: delete any leftover
-  unverified `User` before creating the verified account (legacy/concurrent data)
-- [ ] Run tests / smoke test
+
+### Backend / Models / Services
+- [x] Create `src/models/AuditLog.ts` — append-only enterprise audit model
+      (userId, performedBy, performedByRole, action, category, description,
+      requestId, ipAddress, userAgent, browser, operatingSystem, device,
+      country, beforeData, afterData, createdAt)
+- [x] Add `superadmin` role + `lastLoginAt` + `approvedAt` to `User` model
+- [x] Create `src/lib/audit-log-service.ts` — centralized AuditLogService
+      (UA parsing → browser/OS/device, IP capture, emit/persist)
+- [x] Wire audit events into auth flows (`src/lib/api/auth.ts`)
+      Registration Started, OTP Sent, OTP Verified, Account Created, Login,
+      Logout, Failed Login, Password Reset
+- [x] Wire audit events into verification flow (`src/lib/api/verification.ts`)
+      Documents Uploaded, AI Started, Image Validation, OCR Completed, Field
+      Extraction, Matching Completed, Verification Finished, Approved,
+      Rejected, Request Re-upload, Suspended, Activated, Deleted, Updated
+- [x] Wire audit events into profile update / password change
+      Updated Profile, Changed Password
+
+### Admin API (`src/lib/api/admin.ts` extended)
+- [x] `listUsers` — full referee list with all requested columns + AI data
+- [x] `getUserDetail` — complete profile + verification + AI report + timeline
+- [x] `setUserStatus` — approve/reject/request re-upload/suspend/activate/delete
+- [x] `listAuditLogs` — filtering + search
+- [x] `exportAuditLogs` — SuperAdmin only
+- [x] `getDashboardStats` — extended admin dashboard statistics
+
+### Frontend Routes
+- [x] `_authenticated.admin.users.tsx` — Users Management page
+- [x] `_authenticated.admin.users.$id.tsx` — User Details + timeline
+- [x] `_authenticated.admin.audit-logs.tsx` — Audit Logs page
+- [x] Extend `_authenticated.dashboard.tsx` admin stats
+- [x] Add nav links in `AppShell.tsx` (Users, Audit Logs)
+
+### Verification
+- [x] Run `npx tsc --noEmit`
+- [x] Run `npx eslint`
+- [x] Verify no regressions in existing workflows

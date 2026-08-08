@@ -3,6 +3,7 @@ import { getMongoose } from "@/lib/mongodb";
 import { ActivityLog } from "@/models/ActivityLog";
 import { User } from "@/models/User";
 import { getServerSessionCookie } from "@/lib/session-cookie";
+import { isAdminRole } from "@/lib/rbac";
 
 async function requireAdmin(): Promise<string> {
   if (typeof window !== "undefined") throw new Error("Unauthorized");
@@ -12,7 +13,7 @@ async function requireAdmin(): Promise<string> {
 
   const { conn } = await getMongoose();
   const user = await User.findById(token.userId);
-  if (!user || user.role !== "admin") {
+  if (!user || !isAdminRole(user.role)) {
     throw new Error("Forbidden: Admin access required");
   }
 

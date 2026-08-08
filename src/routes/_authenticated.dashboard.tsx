@@ -5,6 +5,7 @@ import { useSession } from "@/lib/use-session";
 import { getCurrentUser } from "@/lib/api/auth";
 import { listCalendarEvents } from "@/lib/api/calendar";
 import { listIncomingRequests } from "@/lib/api/chat";
+import { getDashboardStats } from "@/lib/api/users";
 import {
   BookOpen,
   Swords,
@@ -17,6 +18,8 @@ import {
   X,
   Users,
   Shield,
+  UserCheck,
+  Ban,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -88,6 +91,13 @@ function Dashboard() {
     queryKey: ["incomingRequests", user?.userId],
     queryFn: listIncomingRequests,
     refetchInterval: 5000,
+  });
+
+  const { data: adminStats } = useQuery({
+    enabled: !!user && (user.role === "admin" || user.role === "superadmin"),
+    queryKey: ["dashboard-admin-stats"],
+    refetchInterval: 15000,
+    queryFn: getDashboardStats,
   });
 
   const firstName = (profile?.full_name || user?.fullName || "").split(" ")[0] || "Referee";
@@ -212,6 +222,35 @@ function Dashboard() {
         </div>
       )}
 
+      {/* Admin Dashboard Stats */}
+      {user && (user.role === "admin" || user.role === "superadmin") && (
+        <div className="space-y-4">
+          <h2 className="font-display text-2xl font-bold text-primary">Admin Overview</h2>
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+            <AdminStat
+              icon={<Users className="h-5 w-5" />}
+              label="Total Users"
+              value={adminStats?.totalUsers || 0}
+            />
+            <AdminStat
+              icon={<UserCheck className="h-5 w-5" />}
+              label="Approved"
+              value={adminStats?.approved || 0}
+            />
+            <AdminStat
+              icon={<Shield className="h-5 w-5" />}
+              label="Pending Review"
+              value={adminStats?.pendingReview || 0}
+            />
+            <AdminStat
+              icon={<Ban className="h-5 w-5" />}
+              label="Suspended"
+              value={adminStats?.suspended || 0}
+            />
+          </div>
+        </div>
+      )}
+
       {/* Rules & Exams Grid */}
       <div className="space-y-4">
         <h2 className="font-display text-2xl font-bold text-primary">
@@ -328,7 +367,7 @@ function Dashboard() {
             desc="Send suggestions or reports directly to the administrators."
             cta="Send Feedback"
           />
-          {user?.role === "admin" && (
+          {(user?.role === "admin" || user?.role === "superadmin") && (
             <RulesCard
               to="/admin"
               emoji="👑"
@@ -339,6 +378,26 @@ function Dashboard() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function AdminStat({
+  icon,
+  label,
+  value,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: number;
+}) {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+      <div className="flex items-center gap-2 text-muted-foreground">
+        {icon}
+        <span className="text-sm">{label}</span>
+      </div>
+      <div className="mt-2 font-display text-3xl font-bold text-primary">{value}</div>
     </div>
   );
 }

@@ -5,7 +5,7 @@ export interface Session {
   userId: string;
   email: string;
   fullName: string;
-  role: "admin" | "student" | "referee";
+  role: "superadmin" | "admin" | "student" | "referee";
   emailVerified?: boolean;
   accountStatus?: string;
   accountActive?: boolean;

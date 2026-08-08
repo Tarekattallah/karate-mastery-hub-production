@@ -19,12 +19,14 @@ import {
   Moon,
   Info,
   UserCheck,
+  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { Logo } from "@/components/Logo";
 import { CreditFooter } from "@/components/CreditFooter";
 import { useTheme } from "@/lib/use-theme";
+import { isSuperAdminRole } from "@/lib/rbac";
 
 const baseNav = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -60,11 +62,13 @@ export function AppShell({
   children,
   userName,
   isAdmin = false,
+  isSuperAdmin = false,
   onLogout,
 }: {
   children: React.ReactNode;
   userName: string;
   isAdmin?: boolean;
+  isSuperAdmin?: boolean;
   onLogout?: () => void;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -116,6 +120,8 @@ export function AppShell({
             ...(isAdmin
               ? [
                   { to: "/admin", label: "Admin", icon: Shield } as const,
+                  { to: "/admin/users", label: "Users", icon: UserCheck } as const,
+                  { to: "/admin/audit-logs", label: "Audit Logs", icon: ShieldCheck } as const,
                   { to: "/admin/verification", label: "Verification", icon: UserCheck } as const,
                 ]
               : []),

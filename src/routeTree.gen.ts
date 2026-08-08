@@ -38,7 +38,10 @@ import { Route as AuthenticatedReferencesGuideKumiteRulesRouteImport } from './r
 import { Route as AuthenticatedReferencesGuideKataRulesRouteImport } from './routes/_authenticated.references.guide-kata-rules'
 import { Route as AuthenticatedReferencesGuideJudgingSystemRouteImport } from './routes/_authenticated.references.guide-judging-system'
 import { Route as AuthenticatedAdminVerificationRouteImport } from './routes/_authenticated.admin.verification'
+import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated.admin.users'
+import { Route as AuthenticatedAdminAuditLogsRouteImport } from './routes/_authenticated.admin.audit-logs'
 import { Route as AuthenticatedAdminActivityLogsRouteImport } from './routes/_authenticated.admin.activity-logs'
+import { Route as AuthenticatedAdminUsersUserIdRouteImport } from './routes/_authenticated.admin.users.$userId'
 
 const VerifyDocumentsRoute = VerifyDocumentsRouteImport.update({
   id: '/verify-documents',
@@ -195,11 +198,28 @@ const AuthenticatedAdminVerificationRoute =
     path: '/verification',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminAuditLogsRoute =
+  AuthenticatedAdminAuditLogsRouteImport.update({
+    id: '/audit-logs',
+    path: '/audit-logs',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminActivityLogsRoute =
   AuthenticatedAdminActivityLogsRouteImport.update({
     id: '/activity-logs',
     path: '/activity-logs',
     getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminUsersUserIdRoute =
+  AuthenticatedAdminUsersUserIdRouteImport.update({
+    id: '/$userId',
+    path: '/$userId',
+    getParentRoute: () => AuthenticatedAdminUsersRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -225,6 +245,8 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/references': typeof AuthenticatedReferencesRouteWithChildren
   '/admin/activity-logs': typeof AuthenticatedAdminActivityLogsRoute
+  '/admin/audit-logs': typeof AuthenticatedAdminAuditLogsRoute
+  '/admin/users': typeof AuthenticatedAdminUsersRouteWithChildren
   '/admin/verification': typeof AuthenticatedAdminVerificationRoute
   '/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
   '/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
@@ -232,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/references/guide-para-karate-rules': typeof AuthenticatedReferencesGuideParaKarateRulesRoute
   '/references/para-karate-kata': typeof AuthenticatedReferencesParaKarateKataRoute
   '/auth/google/callback': typeof AuthGoogleCallbackRoute
+  '/admin/users/$userId': typeof AuthenticatedAdminUsersUserIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -256,6 +279,8 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/references': typeof AuthenticatedReferencesRouteWithChildren
   '/admin/activity-logs': typeof AuthenticatedAdminActivityLogsRoute
+  '/admin/audit-logs': typeof AuthenticatedAdminAuditLogsRoute
+  '/admin/users': typeof AuthenticatedAdminUsersRouteWithChildren
   '/admin/verification': typeof AuthenticatedAdminVerificationRoute
   '/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
   '/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
@@ -263,6 +288,7 @@ export interface FileRoutesByTo {
   '/references/guide-para-karate-rules': typeof AuthenticatedReferencesGuideParaKarateRulesRoute
   '/references/para-karate-kata': typeof AuthenticatedReferencesParaKarateKataRoute
   '/auth/google/callback': typeof AuthGoogleCallbackRoute
+  '/admin/users/$userId': typeof AuthenticatedAdminUsersUserIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -289,6 +315,8 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/references': typeof AuthenticatedReferencesRouteWithChildren
   '/_authenticated/admin/activity-logs': typeof AuthenticatedAdminActivityLogsRoute
+  '/_authenticated/admin/audit-logs': typeof AuthenticatedAdminAuditLogsRoute
+  '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRouteWithChildren
   '/_authenticated/admin/verification': typeof AuthenticatedAdminVerificationRoute
   '/_authenticated/references/guide-judging-system': typeof AuthenticatedReferencesGuideJudgingSystemRoute
   '/_authenticated/references/guide-kata-rules': typeof AuthenticatedReferencesGuideKataRulesRoute
@@ -296,6 +324,7 @@ export interface FileRoutesById {
   '/_authenticated/references/guide-para-karate-rules': typeof AuthenticatedReferencesGuideParaKarateRulesRoute
   '/_authenticated/references/para-karate-kata': typeof AuthenticatedReferencesParaKarateKataRoute
   '/auth/google/callback': typeof AuthGoogleCallbackRoute
+  '/_authenticated/admin/users/$userId': typeof AuthenticatedAdminUsersUserIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -322,6 +351,8 @@ export interface FileRouteTypes {
     | '/profile'
     | '/references'
     | '/admin/activity-logs'
+    | '/admin/audit-logs'
+    | '/admin/users'
     | '/admin/verification'
     | '/references/guide-judging-system'
     | '/references/guide-kata-rules'
@@ -329,6 +360,7 @@ export interface FileRouteTypes {
     | '/references/guide-para-karate-rules'
     | '/references/para-karate-kata'
     | '/auth/google/callback'
+    | '/admin/users/$userId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -353,6 +385,8 @@ export interface FileRouteTypes {
     | '/profile'
     | '/references'
     | '/admin/activity-logs'
+    | '/admin/audit-logs'
+    | '/admin/users'
     | '/admin/verification'
     | '/references/guide-judging-system'
     | '/references/guide-kata-rules'
@@ -360,6 +394,7 @@ export interface FileRouteTypes {
     | '/references/guide-para-karate-rules'
     | '/references/para-karate-kata'
     | '/auth/google/callback'
+    | '/admin/users/$userId'
   id:
     | '__root__'
     | '/'
@@ -385,6 +420,8 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/_authenticated/references'
     | '/_authenticated/admin/activity-logs'
+    | '/_authenticated/admin/audit-logs'
+    | '/_authenticated/admin/users'
     | '/_authenticated/admin/verification'
     | '/_authenticated/references/guide-judging-system'
     | '/_authenticated/references/guide-kata-rules'
@@ -392,6 +429,7 @@ export interface FileRouteTypes {
     | '/_authenticated/references/guide-para-karate-rules'
     | '/_authenticated/references/para-karate-kata'
     | '/auth/google/callback'
+    | '/_authenticated/admin/users/$userId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -607,6 +645,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminVerificationRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/users': {
+      id: '/_authenticated/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/audit-logs': {
+      id: '/_authenticated/admin/audit-logs'
+      path: '/audit-logs'
+      fullPath: '/admin/audit-logs'
+      preLoaderRoute: typeof AuthenticatedAdminAuditLogsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/activity-logs': {
       id: '/_authenticated/admin/activity-logs'
       path: '/activity-logs'
@@ -614,16 +666,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminActivityLogsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/users/$userId': {
+      id: '/_authenticated/admin/users/$userId'
+      path: '/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof AuthenticatedAdminUsersUserIdRouteImport
+      parentRoute: typeof AuthenticatedAdminUsersRoute
+    }
   }
 }
 
+interface AuthenticatedAdminUsersRouteChildren {
+  AuthenticatedAdminUsersUserIdRoute: typeof AuthenticatedAdminUsersUserIdRoute
+}
+
+const AuthenticatedAdminUsersRouteChildren: AuthenticatedAdminUsersRouteChildren =
+  {
+    AuthenticatedAdminUsersUserIdRoute: AuthenticatedAdminUsersUserIdRoute,
+  }
+
+const AuthenticatedAdminUsersRouteWithChildren =
+  AuthenticatedAdminUsersRoute._addFileChildren(
+    AuthenticatedAdminUsersRouteChildren,
+  )
+
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminActivityLogsRoute: typeof AuthenticatedAdminActivityLogsRoute
+  AuthenticatedAdminAuditLogsRoute: typeof AuthenticatedAdminAuditLogsRoute
+  AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRouteWithChildren
   AuthenticatedAdminVerificationRoute: typeof AuthenticatedAdminVerificationRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminActivityLogsRoute: AuthenticatedAdminActivityLogsRoute,
+  AuthenticatedAdminAuditLogsRoute: AuthenticatedAdminAuditLogsRoute,
+  AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRouteWithChildren,
   AuthenticatedAdminVerificationRoute: AuthenticatedAdminVerificationRoute,
 }
 
