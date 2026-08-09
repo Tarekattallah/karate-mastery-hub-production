@@ -151,3 +151,24 @@ export function reactivatedEmailHtml(fullName: string, notes?: string): string {
     ${notes ? `<p style="color:#047857;font-weight:bold;">Admin Notes: ${notes}</p>` : ""}
   </div>`;
 }
+
+export function chatDigestEmailHtml(unreadCount: number, chatNames: string[]): string {
+  const displayNames = chatNames.slice(0, 3).join(", ");
+  const moreText = chatNames.length > 3 ? ` and ${chatNames.length - 3} more` : "";
+  
+  return `
+    <div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;">
+      <h2 style="margin:0 0 8px;color:#d4af37;">You have ${unreadCount} unread message(s)</h2>
+      <p style="color:#475569;">Hello,</p>
+      <p style="color:#475569;">You have new unread messages in conversations with: <strong>${displayNames}${moreText}</strong>.</p>
+      <p style="margin-top:20px;">
+        <a href="https://karate-mastery-hub.vercel.app/chat" style="display:inline-block;background-color:#d4af37;color:white;padding:10px 20px;text-decoration:none;border-radius:6px;font-weight:bold;">
+          View Messages
+        </a>
+      </p>
+      <p style="font-size:12px;color:#94a3b8;margin-top:30px;">
+        This is an automated digest from Karate Mastery Hub.
+      </p>
+    </div>
+  `;
+}

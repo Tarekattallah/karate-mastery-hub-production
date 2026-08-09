@@ -42,6 +42,7 @@ export interface IUser extends Document {
   refereeGrade?: string;
   rejectionReason?: string;
   lastActive?: Date;
+  lastDigestSentAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -96,6 +97,7 @@ const UserSchema = new Schema<IUser>(
     refereeGrade: { type: String },
     rejectionReason: { type: String },
     lastActive: { type: Date },
+    lastDigestSentAt: { type: Date },
   },
   { timestamps: true, collection: "users" },
 );

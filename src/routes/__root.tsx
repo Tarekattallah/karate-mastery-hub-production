@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import "@uploadthing/react/styles.css";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {

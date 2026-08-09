@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useChatMessages } from "@/hooks/useChatMessages";
+import { useRealtime } from "@/hooks/useRealtime";
 import { useSession } from "@/lib/use-session";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,7 +24,12 @@ import {
   deleteChat,
   updateLastActive,
   getChatStatuses,
+  editMessage,
+  deleteMessage,
+  reactToMessage,
 } from "@/lib/api/chat";
+import { ChatMessageBubble } from "@/components/chat/ChatMessageBubble";
+import { UploadButton } from "@/lib/uploadthing-client";
 import {
   MessageSquare,
   Send,
@@ -61,6 +68,7 @@ function ChatPage() {
   const [showAdminPanel, setShowAdminPanel] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [localPending, setLocalPending] = useState<Record<string, { requestId: string }>>({});
+  const [replyingTo, setReplyingTo] = useState<any>(null);
   const [groupNameInput, setGroupNameInput] = useState("");
   const [groupSearchQuery, setGroupSearchQuery] = useState("");
   const [selectedGroupMembers, setSelectedGroupMembers] = useState<string[]>([]);
@@ -70,22 +78,37 @@ function ChatPage() {
   const inputRef = useRef<HTMLInputElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const { data: chats = [] } = useQuery({
+  const { data: chatsData } = useQuery({
     enabled: !!user,
     queryKey: ["chats", user?.userId],
-    queryFn: listChats,
+    queryFn: () => listChats({ data: { page: 1 } }),
     refetchInterval: 5000,
   });
+  const chats = chatsData?.chats || [];
 
-  const { data: messages = [] } = useQuery({
-    enabled: !!activeChatId,
-    queryKey: ["messages", activeChatId],
-    queryFn: async () => {
-      if (!activeChatId) return [];
-      return await getMessages({ data: { chatId: activeChatId } });
-    },
-    refetchInterval: 3000,
-  });
+  const {
+    messages,
+    hasMore: hasMoreMessages,
+    loadOlder: loadOlderMessages,
+    isLoadingOlder,
+    sendMessage: handleSendMessage,
+    isSending,
+  } = useChatMessages(activeChatId);
+
+  const { isConnected: isRealtimeConnected, emitTypingStart, emitTypingStop, typingUsers } = useRealtime(user?.userId, activeChatId);
+  const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleTyping = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setMessageText(e.target.value);
+    if (!activeChatId || !user) return;
+    
+    emitTypingStart(activeChatId, user.fullName);
+    
+    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    typingTimeoutRef.current = setTimeout(() => {
+      emitTypingStop(activeChatId);
+    }, 2000);
+  };
 
   const { data: referees = [] } = useQuery({
     enabled: !!user,
@@ -194,14 +217,40 @@ function ChatPage() {
 
   async function handleSend() {
     if (!messageText.trim() || !activeChatId) return;
+    const textToSend = replyingTo ? `> Replying to: ${replyingTo.text.substring(0, 50)}...\n\n${messageText}` : messageText;
+    await handleSendMessage(textToSend); // using basic quote reply for now
+    setMessageText("");
+    setReplyingTo(null);
+  }
+
+  async function handleEditMessage(messageId: string, text: string) {
     try {
-      await sendMessage({ data: { chatId: activeChatId, text: messageText.trim() } });
-      setMessageText("");
-      qc.invalidateQueries({ queryKey: ["messages", activeChatId] });
-      qc.invalidateQueries({ queryKey: ["chats", user?.userId] });
-    } catch {
-      // silent
+      await editMessage({ data: { messageId, text } });
+    } catch (err) {
+      console.error(err);
     }
+  }
+
+  async function handleDeleteMessage(messageId: string) {
+    if (!window.confirm("Are you sure you want to delete this message?")) return;
+    try {
+      await deleteMessage({ data: { messageId } });
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  async function handleReactToMessage(messageId: string, emoji: string) {
+    try {
+      await reactToMessage({ data: { messageId, emoji } });
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  function handleReplyToMessage(msg: any) {
+    setReplyingTo(msg);
+    inputRef.current?.focus();
   }
 
   async function handleSendRequest(refereeId: string) {
@@ -544,6 +593,9 @@ function ChatPage() {
                   {activeChat?.isAdminGroup && (
                     <Shield className="h-4 w-4 shrink-0 text-amber-500" />
                   )}
+                  {isRealtimeConnected && (
+                    <span className="ml-2 flex h-2 w-2 rounded-full bg-green-500" title="Connected to Realtime Server" />
+                  )}
                   {!activeChat?.isAdminGroup && activeChat?.type === "direct" && (
                     <span
                       className={`inline-block h-2.5 w-2.5 rounded-full ${otherIsOnline ? "bg-green-400" : "bg-gray-400"}`}
@@ -618,6 +670,19 @@ function ChatPage() {
                   </p>
                 </div>
               )}
+              {hasMoreMessages && messages.length > 0 && (
+                <div className="flex justify-center mb-4">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={loadOlderMessages}
+                    disabled={isLoadingOlder}
+                    className="text-xs text-muted-foreground hover:text-primary"
+                  >
+                    {isLoadingOlder ? "Loading..." : "Load older messages"}
+                  </Button>
+                </div>
+              )}
               {messages.map((msg: any) => {
                 const isMe = msg.senderId === user?.userId;
                 const otherParticipants = activeChat?.participantIds || [];
@@ -631,90 +696,103 @@ function ChatPage() {
                 const allSeen =
                   totalOtherParticipants > 0 && otherReadCount >= totalOtherParticipants;
                 return (
-                  <div key={msg.id} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
-                    <div
-                      className={`max-w-[80%] rounded-2xl px-4 py-2.5 ${
-                        isMe ? "rounded-br-md" : "rounded-bl-md"
-                      }`}
-                      style={
-                        isMe
-                          ? { background: "var(--gradient-gold)", color: "var(--gold-foreground)" }
-                          : { backgroundColor: "var(--muted)", color: "var(--foreground)" }
-                      }
-                    >
-                      {!isMe && (
-                        <div
-                          className="mb-0.5 text-xs font-semibold"
-                          style={{ color: "var(--gold)" }}
-                        >
-                          {msg.senderName}
-                        </div>
-                      )}
-                      <div className="text-sm whitespace-pre-wrap break-words leading-relaxed">
-                        {msg.text}
-                      </div>
-                      <div
-                        className={`mt-1 flex items-center gap-1 ${isMe ? "justify-end" : "justify-start"}`}
-                      >
-                        <span className="text-[10px] opacity-60">
-                          {new Date(msg.createdAt).toLocaleTimeString(undefined, {
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })}
-                        </span>
-                        {isMe && (
-                          <span
-                            className="text-[10px] flex items-center"
-                            title={
-                              allSeen
-                                ? "Seen by all"
-                                : otherReadCount > 0
-                                  ? `Seen by ${otherReadCount}`
-                                  : "Sent"
-                            }
-                          >
-                            {allSeen ? (
-                              <div className="flex">
-                                <CheckCircle className="h-3 w-3 text-blue-400" />
-                              </div>
-                            ) : otherReadCount > 0 ? (
-                              <div className="flex">
-                                <CheckCircle className="h-3 w-3 text-muted-foreground/60" />
-                              </div>
-                            ) : (
-                              <Check className="h-3 w-3 text-muted-foreground/40" />
-                            )}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+                  <ChatMessageBubble
+                    key={msg.id}
+                    msg={msg}
+                    isMe={isMe}
+                    isAdmin={isAdmin}
+                    allSeen={allSeen}
+                    otherReadCount={otherReadCount}
+                    onEdit={handleEditMessage}
+                    onDelete={handleDeleteMessage}
+                    onReact={handleReactToMessage}
+                    onReply={handleReplyToMessage}
+                  />
                 );
               })}
+              
+              {/* Typing Indicator */}
+              {activeChatId && typingUsers[activeChatId] && typingUsers[activeChatId].length > 0 && (
+                <div className="flex items-center gap-2 px-2 text-xs text-muted-foreground italic">
+                  <div className="flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 bg-muted-foreground/50 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <span className="h-1.5 w-1.5 bg-muted-foreground/50 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <span className="h-1.5 w-1.5 bg-muted-foreground/50 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                  </div>
+                  {typingUsers[activeChatId].join(", ")} is typing...
+                </div>
+              )}
+              
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="flex items-center gap-2 border-t border-border pt-3">
-              <Input
+            <div className="flex flex-col border-t border-border pt-3">
+              {replyingTo && (
+                <div className="flex items-center justify-between bg-muted/50 rounded-t-xl px-3 py-2 mb-2 text-sm border-l-2 border-[var(--gold)]">
+                  <div className="truncate">
+                    <span className="font-semibold text-xs text-[var(--gold)] block">Replying to {replyingTo.senderName}</span>
+                    <span className="text-muted-foreground truncate block">{replyingTo.text}</span>
+                  </div>
+                  <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => setReplyingTo(null)}>
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+                {!isMuted || isAdmin ? (
+                  <UploadButton
+                    endpoint="chatAttachment"
+                    onClientUploadComplete={async (res) => {
+                      if (res && res.length > 0) {
+                        const attachments = res.map((f) => ({
+                          url: f.url,
+                          filename: f.name,
+                          mimeType: f.type,
+                          sizeBytes: f.size,
+                        }));
+                        const isImage = attachments.some(a => a.mimeType.startsWith("image/"));
+                        await handleSendMessage(messageText || "", isImage ? "image" : "file", attachments);
+                        setMessageText("");
+                        setReplyingTo(null);
+                      }
+                    }}
+                    onUploadError={(error: Error) => {
+                      alert(`ERROR! ${error.message}`);
+                    }}
+                    appearance={{
+                      button: "h-10 px-3 bg-muted text-muted-foreground hover:bg-muted/80 rounded-xl transition text-xs font-semibold border-none cursor-pointer",
+                      allowedContent: "hidden",
+                    }}
+                    content={{
+                      button({ ready, isUploading }) {
+                        if (isUploading) return "Uploading...";
+                        if (ready) return "+ Attach";
+                        return "Loading...";
+                      },
+                    }}
+                  />
+                ) : null}
+                <Input
                 ref={inputRef}
                 placeholder={isMuted && !isAdmin ? "Chat is read-only..." : "Type a message..."}
                 value={messageText}
-                onChange={(e) => setMessageText(e.target.value)}
+                onChange={handleTyping}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") handleSend();
+                  if (e.key === "Enter" && !isSending) handleSend();
                 }}
-                disabled={isMuted && !isAdmin}
-                className="flex-1"
+                disabled={(isMuted && !isAdmin) || isSending}
+                className="flex-1 rounded-xl"
               />
               <Button
                 size="icon"
                 onClick={handleSend}
-                disabled={!messageText.trim() || (isMuted && !isAdmin)}
-                className="shrink-0"
+                disabled={!messageText.trim() || (isMuted && !isAdmin) || isSending}
+                className="h-10 w-10 shrink-0 rounded-xl p-0 transition-transform active:scale-95"
                 style={{ backgroundColor: "var(--gold)", color: "var(--gold-foreground)" }}
               >
-                <Send className="h-4 w-4" />
+                <Send className={`h-4 w-4 ${isSending ? "opacity-50" : ""}`} />
               </Button>
+              </div>
             </div>
           </>
         ) : view === "referees" ? (

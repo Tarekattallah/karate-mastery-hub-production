@@ -11,6 +11,10 @@ export interface IChat extends Document {
     isMuted: boolean;
     mutedBy?: mongoose.Types.ObjectId;
   };
+  // B5 — last-message denormalization (optional, backward compatible)
+  lastMessageText?: string;
+  lastMessageAt?: Date;
+  lastMessageSenderId?: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -25,11 +29,19 @@ const ChatSchema = new Schema<IChat>(
       isMuted: { type: Boolean, default: false },
       mutedBy: { type: Schema.Types.ObjectId, ref: "User" },
     },
+    // B5 — optional last-message cache
+    lastMessageText: { type: String },
+    lastMessageAt: { type: Date },
+    lastMessageSenderId: { type: Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true, collection: "chats" },
 );
 
+// Participant lookup (existing)
 ChatSchema.index({ participants: 1 });
+
+// B5 — sorted conversation list by most-recent activity
+ChatSchema.index({ participants: 1, lastMessageAt: -1 });
 
 let Chat: mongoose.Model<IChat>;
 try {
