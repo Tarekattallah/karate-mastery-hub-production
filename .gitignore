@@ -40,3 +40,5 @@ dist-ssr
 .secret-stack
 
 .vercel/
+analyze-eslint.cjs
+eslint-report.json
